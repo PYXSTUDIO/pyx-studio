@@ -1,0 +1,115 @@
+// Run from the project directory with Node.js 24 after render.mjs.
+import {globSync, readFileSync, statSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+import assert from 'node:assert/strict';
+import policy from './policy.cjs';
+const root=resolve('dist');
+assert.equal(readFileSync(join(root,'_headers'),'utf8'),policy.headers);
+const pages=new Map();
+const localOrigin='https://local.invalid';
+const references=[];
+const attrs=(markup,key)=>[...markup.matchAll(new RegExp('\\s'+key+'="([^"]*)"','g'))].map(m=>m[1]);
+const count=s=>s.length;
+for(const name of globSync('**/*.html',{cwd:root})){
+ const html=readFileSync(join(root,name),'utf8');
+ assert(html.includes(policy.meta())&&html.indexOf(policy.meta())<html.indexOf('<link'),name+' head order');
+ assert.deepEqual([...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]),[policy.arrival],name+' startup script');
+ for(const [,css] of html.matchAll(/<style>([\s\S]*?)<\/style>/g))assert([policy.labFallback,policy.briefFallback].includes(css),name+' fallback style');
+ const ids=attrs(html,'id');
+ const idsSet=new Set(ids);
+ assert.equal(ids.length,idsSet.size,name+' duplicate id');
+ assert.equal(count(html.match(/<h1\b/g)||[]),1,name+' h1');
+ const signs=[...html.matchAll(/<a class="phone-only signoff"([^>]*)>([\s\S]*?)<\/a>/g)];
+ assert.equal(signs.length,1,name+' mobile footer logo');
+ assert.equal(attrs(signs[0][1],'href')[0],name.startsWith('en/')?'/en/':'/',name+' footer home link');
+ assert.equal(count(signs[0][2].match(/<path\b/g)||[]),3,name+' PYX letter paths');
+ assert(html.includes('/pyx-assets/mobile.js')&&html.includes('/pyx-assets/mobile.css'),name+' mobile assets');
+ for(const [a] of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)){
+  const rel=attrs(a,'rel')[0]?.split(/\s+/)||[];
+  assert(rel.includes('noopener')||rel.includes('noreferrer'),name+' new tab link');
+ }
+ for(const [img] of html.matchAll(/<img\b[^>]*\ssrc="[^"]+"[^>]*>/g)){
+  for(const key of ['width','height'])assert(Number(attrs(img,key)[0])>0,name+' image '+key);
+  if(!img.includes(' srcset='))continue;
+  assert(img.includes(' sizes='),name+' missing sizes');
+  for(const candidate of attrs(img,'srcset')[0].split(',')){
+   const [file,width]=candidate.trim().split(/\s+/);
+   assert(/^\d+w$/.test(width),name+' srcset descriptor');
+   references.push({name,url:new URL(file,localOrigin)});
+  }
+ }
+ if(html.includes('class="lab '))assert(html.includes('/pyx-assets/automation.css'),name+' lab CSS');
+ if(html.includes('class="try '))assert(html.includes('/pyx-assets/concepts.css'),name+' concept CSS');
+ for(const attr of ['aria-controls','aria-labelledby','aria-describedby','for']){
+  for(const list of attrs(html,attr)){
+   for(const id of list.split(/\s+/))assert(idsSet.has(id),name+' missing '+attr+' target '+id);
+  }
+ }
+ const home=name==='index.html'||name==='en/index.html';
+ const about=name==='about/index.html'||name==='en/about/index.html';
+ if(home){
+  const cards=[...html.matchAll(/<a class="work-tile(?: wide-work)?" href="([^"]+)"/g)];
+  assert.equal(new Set(cards.map(m=>m[1])).size,8,name+' featured selection');
+  assert.equal(count(html.match(/class="work-tile wide-work"/g)||[]),2,name+' wide covers');
+  const portfolio=readFileSync(join(root,dirname(name),'projects/index.html'),'utf8');
+  const total=count(portfolio.match(/class="work-tile"/g)||[]);
+  assert(total>=cards.length&&html.includes('class="portfolio-count">('+total+')</span>'),name+' portfolio count');
+ }
+ if(about)assert(!/studio-lock|studio-wordmark/.test(html)&&html.includes('class="studio-show"'),name+' studio heading');
+ if(name==='faq/index.html'||name==='en/faq/index.html'){
+  assert(html.includes('class="faq-contact"')&&!html.includes('class="question-actions"'),name+' single contact link');
+ }
+ assert(!/Получить оценку|Запросить оценку/.test(html),name+' outdated CTA');
+ if(home||about){
+  assert(!/quick-demo|sample-answer|data-assistant|data-query/.test(html),name+' unexpected chat widget');
+  const reel=html.match(/<video\b[^>]*data-film[^>]*>/)?.[0]||'';
+  for(const key of ['autoplay','muted','loop','playsinline','data-portrait','data-wide']){
+   assert(reel.includes(' '+key),name+' missing video attribute '+key);
+  }
+  assert(!/film-dialog|film-button|aria-haspopup="dialog"|0:18/.test(html)&&!reel.includes(' controls'),name+' obsolete video controls');
+  assert.equal(count(html.match(/fetchpriority="high"/g)||[]),1,name+' only the poster has high priority');
+  for(const key of ['data-wide','data-portrait']){
+   const url=new URL(attrs(reel,key)[0],localOrigin);
+   assert(url.pathname.includes(about?'pyx-film':'reel-preview'),name+' correct film');
+   const limit=about?6200000:key==='data-wide'?2300000:1300000;
+   assert(statSync(join(root,url.pathname)).size<=limit,name+' video exceeds '+limit+' bytes');
+  }
+ }
+ for(const [marker,script] of [['data-assistant','automation'],['data-pipeline','automation'],['class="try ','concepts'],['data-film','opening']]){
+  if(html.includes(marker))assert(html.includes('/pyx-assets/'+script+'.js'),name+' script '+script);
+ }
+ if(!name.startsWith('en/')&&name.endsWith('index.html')){
+  assert(statSync(join(root,'en',name)).isFile(),name+' missing translation');
+ }
+ pages.set(name,{idsSet,html});
+ for(const key of ['href','src','poster','data-zoom','data-portrait','data-wide']){
+  for(const path of attrs(html,key)){
+   const url=new URL(path.replaceAll('&amp;','&'),localOrigin+'/'+name);
+   if(url.origin===localOrigin)references.push({name,url});
+  }
+ }
+}
+for(const {name,url} of references){
+ let relative=decodeURIComponent(url.pathname.slice(1));
+ if(url.pathname.endsWith('/'))relative+='index.html';
+ const target=pages.get(relative);
+ const origin=name+' -> '+url.pathname+url.search+url.hash;
+ assert(target||statSync(join(root,relative),{throwIfNoEntry:false})?.isFile(),origin);
+ if(url.hash)assert(target?.idsSet.has(decodeURIComponent(url.hash.slice(1))),origin);
+ for(const [key,value] of url.searchParams){
+  const k={service:'value',case:'data-reference',type:'data-filter',scope:'data-option',screen:'data-screen',view:'data-layout'}[key];
+  if(!k)continue;
+  const v=key==='scope'?url.searchParams.get('service')+'-'+value:value;
+  assert(attrs(target.html,k).includes(v),origin);
+ }
+}
+for(const name of globSync('**/*.css',{cwd:root})){
+ const file=join(root,name);
+ const css=readFileSync(file,'utf8');
+ assert.equal(css.split('{').length,css.split('}').length,name+' brackets');
+ for(const [,url] of css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)){
+  if(!url.startsWith('data:'))assert(statSync(resolve(dirname(file),url)).isFile(),name+' '+url);
+ }
+}
+assert(!readFileSync(join(root,'pyx-assets/mobile.js'),'utf8').includes('signoff-pixels'),'animated footer');
+console.log(pages.size+' pages, '+references.length+' local references checked.');

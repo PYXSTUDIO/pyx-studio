@@ -1,0 +1,5 @@
+/*
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-1KKMNI2jhbLSRL2LvXWrOMM6/VUmG5vNgPfWWPZgjTM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-RFzp08mUVWtg8J59BwUYxOW1G2+EXE6A6Faq6XXCPbE=' 'sha256-oRPNHtBZrJjLOl+XbxH1JkE7roa6BDn2/UPLQGweFk0='; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
