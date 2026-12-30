@@ -3,6 +3,7 @@ import {globSync, readFileSync, statSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
 import assert from 'node:assert/strict';
 import policy from './policy.cjs';
+import {email} from './content.mjs';
 const root=resolve('dist');
 assert.equal(readFileSync(join(root,'_headers'),'utf8'),policy.headers);
 const pages=new Map();
@@ -15,6 +16,10 @@ for(const name of globSync('**/*.html',{cwd:root})){
  assert(html.includes(policy.meta())&&html.indexOf(policy.meta())<html.indexOf('<link'),name+' head order');
  assert.deepEqual([...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]),[policy.arrival],name+' startup script');
  for(const [,css] of html.matchAll(/<style>([\s\S]*?)<\/style>/g))assert([policy.labFallback,policy.briefFallback].includes(css),name+' fallback style');
+ const recipients=attrs(html,'href').filter(h=>h.startsWith('mailto:')).map(h=>h.slice(7).split('?')[0]);
+ assert(recipients.length>0&&recipients.every(v=>v===email),name+' mail links');
+ assert(attrs(html,'data-email').every(v=>v===email),name+' email drafts');
+ assert(html.includes('<span>'+email+'</span>'),name+' visible email');
  const ids=attrs(html,'id');
  const idsSet=new Set(ids);
  assert.equal(ids.length,idsSet.size,name+' duplicate id');
@@ -51,12 +56,19 @@ for(const name of globSync('**/*.html',{cwd:root})){
   const cards=[...html.matchAll(/<a class="work-tile(?: wide-work)?" href="([^"]+)"/g)];
   assert.equal(new Set(cards.map(m=>m[1])).size,8,name+' featured selection');
   assert.equal(count(html.match(/class="work-tile wide-work"/g)||[]),2,name+' wide covers');
+  const homeFAQ=html.match(/<section[^>]*id="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert(homeFAQ,name+' home FAQ');
+  const faqPath=name.startsWith('en/')?'/en/faq/':'/faq/';
+  assert.equal(attrs(homeFAQ,'href').filter(h=>h===faqPath).length,1,name+' single FAQ link');
+  assert(!homeFAQ.includes('more-questions'),name+' duplicate FAQ control');
   const portfolio=readFileSync(join(root,dirname(name),'projects/index.html'),'utf8');
   const total=count(portfolio.match(/class="work-tile"/g)||[]);
   assert(total>=cards.length&&html.includes('class="portfolio-count">('+total+')</span>'),name+' portfolio count');
  }
  if(about)assert(!/studio-lock|studio-wordmark/.test(html)&&html.includes('class="studio-show"'),name+' studio heading');
  if(name==='faq/index.html'||name==='en/faq/index.html'){
+  const titles=[...html.matchAll(/<summary>([^<]+)/g)].map(m=>m[1]);
+  assert.equal(new Set(titles).size,titles.length,name+' duplicate question');
   assert(html.includes('class="faq-contact"')&&!html.includes('class="question-actions"'),name+' single contact link');
  }
  assert(!/Получить оценку|Запросить оценку/.test(html),name+' outdated CTA');

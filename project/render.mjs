@@ -8,7 +8,7 @@ import {articleArt,routeArt,studioSteps,questionArt} from './handheld.mjs';
 import {websiteExtras,groups,presets as scopes,catalogue,introduction,formatList,detail,motion} from './offers.mjs';
 import {proof,outcome,floorPlans,featured,cornerMark} from './showcase.mjs';
 import {sources,labels,outside,brandTitle,caseFigure} from './details.mjs';
-import {about,directory,landing} from './home.mjs';
+import {about,directory,landing,studioFAQ} from './home.mjs';
 import {localize} from './languages.mjs';
 import {copyFileSync,mkdirSync,readdirSync,writeFileSync} from 'node:fs';
 import {email,telegram,projects,services,articles,basicFAQ} from './content.mjs';
@@ -176,7 +176,7 @@ ${meta()}
 <link rel="stylesheet" href="${base}projects.css?v=19">
 <link rel="stylesheet" href="${base}studio.css?v=19">
 <link rel="stylesheet" href="/pyx-assets/revision.css?v=23">
-<link rel="stylesheet" href="/pyx-assets/mobile.css?v=23">
+<link rel="stylesheet" href="/pyx-assets/mobile.css?v=24">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=22">
@@ -187,7 +187,7 @@ ${path==='about'?'<script defer src="/pyx-assets/editor.js"></script>':''}
 <script defer src="/pyx-assets/features.js?v=22"></script>
 ${path==='about'?'<script defer src="/pyx-assets/company.js"></script><script defer src="/pyx-assets/card.js"></script>':''}
 <script defer src="${base}main.js"></script>
-<script defer src="${base}mobile.js?v=22"></script>
+<script defer src="${base}mobile.js?v=24"></script>
 ${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'?'<script defer src="/pyx-assets/concepts.js"></script>':''}
 <script>${arrival}</script>
 <script defer src="${base}transitions.js"></script>
@@ -305,13 +305,16 @@ for(const [key,s] of Object.entries(services)){
 }
 
 
-const api={motion,logo,briefFields,draftDialog,media,display,go,services,projects,tile,faqs,direct,nextRows};
+const api={email,motion,logo,briefFields,draftDialog,media,display,go,services,projects,tile,faqs,direct,nextRows};
 render('','Дизайн, разработка и автоматизация','Создаём сайты, бренды и цифровые продукты. Внедряем ИИ-ассистентов и чат-ботов, подключаем CRM и 1С.',landing(api),{active:'home',cta:false,cover:'sloi'});
 render('about','О студии','Как работает команда PYX Studio, чем мы занимаемся, как с нами связаться и получить реквизиты компании.',about(api),{cta:false,cover:'meeting'});
 render('articles','Статьи','Практические материалы PYX Studio о брендинге, дизайне, подготовке и продвижении сайта.',
  `${display('Статьи')}
  <div class="reading journal">${articles.map(([theme,title,slug,desc],i)=>`<a href="${home}/${slug}.html" target="_blank" rel="noopener">${articleArt(i)}<span class="topic">${theme}</span><div><h2>${title}</h2><p>${desc}</p></div><span class="under">Читать</span></a>`).join('')}</div>`,{cta:'Обсудим вашу задачу?'});
-const faqList=[['general','Начало работы',basicFAQ],...Object.entries(services).map(([k,s])=>[k,s.short,s.questions])];
+const faqList=[
+ ['general','Начало работы',[...basicFAQ,studioFAQ.tasks,studioFAQ.industries,studioFAQ.pricing,studioFAQ.international]],
+ ...Object.entries(services).map(([k,s])=>[k,s.short,k==='websites'?[...s.questions,studioFAQ.responsive]:s.questions])
+];
 render('faq','Вопросы и ответы','Что нужно для начала работы со студией, как мы оцениваем проекты и что передаём после запуска.',
  `${display('FAQ')}<div class="pills jump">${faqList.map(([k,t])=>go('#'+k,t)).join('')}</div>
  ${faqList.map(([k,t,answers])=>`<section class="section split faq-group" id="${k}">${questionArt(k)}<h2>${t}</h2>${faqs(answers,k,k==='general')}</section>`).join('')}

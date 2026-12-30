@@ -1,6 +1,6 @@
 import {automationService} from './automation.mjs';
 import {concepts} from './concepts.mjs';
-export const email='pyxstudio@yandex.ru';
+export const email='Info@pyxstudio.ru';
 export const telegram='pyx_st';
 
 export const services = {
