@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'sha256-1KKMNI2jhbLSRL2LvXWrOMM6/VUmG5vNgPfWWPZgjTM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-RFzp08mUVWtg8J59BwUYxOW1G2+EXE6A6Faq6XXCPbE=' 'sha256-oRPNHtBZrJjLOl+XbxH1JkE7roa6BDn2/UPLQGweFk0='; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>XPORT · Escrow service — PYX Studio</title>
+<meta name="description" content="Some XPORT users have already agreed a deal and need a fee estimate. Others need a buying agent to help with the purchase.">
+<link rel="alternate" hreflang="ru" href="https://pyxstudio.github.io/pyx-studio/projects/xport/"><link rel="alternate" hreflang="en" href="https://pyxstudio.github.io/pyx-studio/en/projects/xport/">
+<link rel="canonical" href="https://pyxstudio.github.io/pyx-studio/en/projects/xport/"><meta name="theme-color" content="#111414">
+<meta property="og:title" content="XPORT · Escrow service — PYX Studio"><meta property="og:description" content="Some XPORT users have already agreed a deal and need a fee estimate. Others need a buying agent to help with the purchase.">
+<meta property="og:image" content="https://pyxstudio.github.io/pyx-studio/pyx-assets/xp-display.webp">
+<link rel="icon" href="../../../pyx-assets/favicon.svg" type="image/svg+xml">
+
+<link rel="preload" href="../../../pyx-assets/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../pyx-assets/style.css">
+<link rel="stylesheet" href="../../../pyx-assets/projects.css?v=19">
+<link rel="stylesheet" href="../../../pyx-assets/studio.css?v=19">
+<link rel="stylesheet" href="../../../pyx-assets/revision.css?v=23">
+<link rel="stylesheet" href="../../../pyx-assets/mobile.css?v=23">
+<link rel="stylesheet" href="../../../pyx-assets/concepts.css">
+
+<link rel="stylesheet" href="../../../pyx-assets/opening.css?v=22">
+
+<script defer src="../../../pyx-assets/studio.js"></script>
+
+<script defer src="../../../pyx-assets/features.js?v=22"></script>
+
+<script defer src="../../../pyx-assets/main.js"></script>
+<script defer src="../../../pyx-assets/mobile.js?v=22"></script>
+
+<script>
+try{
+ const key='pyx-arrival', local=location.protocol==='file:';
+ const next=local?null:JSON.parse(sessionStorage.getItem(key));
+ if(!local)sessionStorage.removeItem(key);
+ if((local || (next && next.url===location.pathname+location.search && Date.now()-next.time<12000)) && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.documentElement.dataset.travel='in';
+}catch{}
+</script>
+<script defer src="../../../pyx-assets/transitions.js"></script>
+</head><body data-page="projects/xport">
+<div class="page-transition" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<a class="skip" href="#main">Skip to content</a>
+ <header class="topbar"><div class="wrap head">
+   <a class="brand" aria-label="PYX Studio home" href="../../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143.525 42.95" aria-hidden="true" fill="currentColor">
+  <path fill-rule="evenodd" d="M42.9492 34.002H25.0527V42.9492H0V0H42.9492ZM17 8.05371V25.9492H34.8955V8.05371H17Z"/>
+  <path d="M64.6035 14.3164H78.9199V0H93.2363V32.2119H82.502V42.9492H61.0244V32.2119H50.2871V0H64.6035V14.3164Z"/>
+  <path d="M117.576 8.94824H126.524V0H143.525V17.001H134.576V25.9492H143.525V42.9492H126.524V34.002H117.576V42.9492H100.576V25.9492H109.523V17.001H100.576V0H117.576Z"/>
+</svg></a>
+   <nav class="navigation" id="nav" aria-label="Main navigation">
+     <a class="nav-link" href="../" aria-current="page">Work</a>
+     <div class="drop"><div class="drop-label"><a class="nav-link" href="../../services/" >Services</a>
+      <button aria-controls="service-menu" aria-label="Service menu" aria-expanded="false" class="chevron"><svg width="15" height="10" viewBox="0 0 15 10" fill="none" aria-hidden="true"><path d="M1 1L7.5 7.5L14 1" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+      <div class="dropbox" id="service-menu"><a href="../../services/">All services</a><a href="../../style_logo/" >Brand identity and logo</a><a href="../../websites/" aria-current="page">Web development</a><a href="../../ux_ui/" >UX/UI design</a><a href="../../packages/" >Packaging design</a><a href="../../automation/" >AI and automation</a></div>
+     </div>
+     <a class="nav-link" href="../../about/" >About</a>
+     <div class="mobile-faq"><a class="nav-link" href="../../articles/" >Journal</a></div>
+     <div class="mobile-faq"><a class="nav-link" href="../../faq/" >FAQ</a></div>
+   </nav>
+   <div class="side"><a class="language" lang="ru" hreflang="ru" href="../../../projects/xport/" aria-label="Русский">RU</a><a class="pill connect" href="../../contacts/?service=websites">Start a project <svg class="corner-mark" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
+   <button id="hamburger" class="burger" aria-controls="nav" aria-label="Menu" aria-expanded="false"><span></span><span></span></button></div>
+ </div></header>
+<main class="wrap" id="main"><article class="case"><h1 class="display case-title" >XPORT</h1>
+ <div class="case-intro"><dl class="facts"><dt>Services</dt><dd><ul><li><a href="../../websites/">Web development</a></li><li><a href="../../style_logo/">Brand identity and logo</a></li><li><a href="../../ux_ui/">UX/UI design</a></li></ul></dd>
+ <dt>Industry</dt><dd>Digital services</dd></dl><div class="intro-text"><h2 class="case-question">How do you find the right buying agent?</h2><p>Some XPORT users have already agreed a deal and need a fee estimate. Others need a buying agent to help with the purchase.</p><p>We designed the identity and website. A quick start for transactions sits on the homepage. A directory with filters and recommendations helps visitors choose an agent.</p><a class="pill outgoing" href="https://www.behance.net/gallery/241851787/Catalog-Web-site" target="_blank" rel="noopener noreferrer">Case on Behance</a></div></div>
+ <div class="case-cover"><button type="button" class="zoom" data-zoom="../../../pyx-assets/xp-display.webp" aria-label="Enlarge XPORT on three displays"><span class="media media-xp-display" >
+    <img alt="XPORT website across three displays" src="../../../pyx-assets/xp-display.webp" width="1400" height="861" fetchpriority="high" decoding="async">
+
+    </span></button></div>
+ <section class="case-row"><div><h2>Starting a transaction</h2><p>A calculator sits beside an explanation of the escrow provider’s role. People can enter the amount, choose a category and calculate the fee.</p></div><figure><span class="media media-xport-top" >
+    <img alt="XPORT homepage" src="../../../pyx-assets/xport.webp" width="1920" height="7477" loading="lazy" decoding="async" srcset="../../../pyx-assets/xport.avif 800w, ../../../pyx-assets/xport.webp 1920w" sizes="auto, 100vw">
+
+    </span></figure></section><section class="case-row"><div><h2>Colour and navigation</h2><p>Bright green marks primary actions. Mint highlights key words and outlines. Similar dark tones separate cards from the page background.</p></div><figure><div class="xport-palette" role="img" aria-label="XPORT palette of black, emerald and mint"><i></i><i></i><i></i></div></figure></section><section class="case-row"><div><h2>Categories</h2><p>A house, a car, a watch and a handshake represent different transactions. A fine line keeps each icon distinct on the dark surface.</p></div><figure><span class="media media-xport-grid" >
+    <img alt="XPORT category icons" src="../../../pyx-assets/xport.webp" width="1920" height="7477" loading="lazy" decoding="async" srcset="../../../pyx-assets/xport.avif 800w, ../../../pyx-assets/xport.webp 1920w" sizes="auto, 100vw">
+
+    </span></figure></section><section class="case-row"><div><h2>Finding a buying agent</h2><p>The property section explains the process. Visitors can filter specialists, compare ratings and open profiles. Similar cards appear in account recommendations.</p></div><figure><button type="button" class="zoom" data-zoom="../../../pyx-assets/xp-catalog.webp" aria-label="Enlarge the directory and account recommendations"><span class="media media-xp-catalog" >
+    <img alt="XPORT agent directory and account recommendations" src="../../../pyx-assets/xp-catalog.webp" width="1400" height="1446" loading="lazy" decoding="async" srcset="../../../pyx-assets/responsive/xp-catalog.webp 828w, ../../../pyx-assets/xp-catalog.webp 1400w" sizes="auto, 100vw">
+
+    </span></button><figcaption>Agent directory and account</figcaption></figure></section><section class="case-row"><div><h2>Mobile sign-in</h2><p>Sign-in has two fields. Registration adds a first and last name. A link below the heading switches between the two forms.</p></div><figure><button type="button" class="zoom" data-zoom="../../../pyx-assets/xp-mobile.webp" aria-label="Enlarge the mobile sign-in and registration screens"><span class="media media-xp-mobile" >
+    <img alt="Mobile sign-in and registration for XPORT" src="../../../pyx-assets/xp-mobile.webp" width="1400" height="861" loading="lazy" decoding="async">
+
+    </span></button></figure></section>
+ <section class="case-result section" data-proof="xport">
+   <div><h2>Outcome</h2><p>One route starts with a fee estimate. The other starts by choosing an agent. The same profile format appears in the directory and personal recommendations.</p></div>
+   <div><p class="meta">Our role</p><p>Brand identity, buying agent directory and account area</p><div data-case-facts></div>
+   <a class="pill accent" href="../../contacts/?service=websites&amp;case=xport">Discuss a digital service</a></div>
+ </section>
+ </article>
+ <section class="next-work section"><div><p class="meta">Next project</p><a class="next-title" href="../talve/">TALVE</a><p class="meta">Woodland retreat website</p><a class="pill " href="../">All projects</a></div>
+ <a href="../talve/" aria-label="TALVE" class="tile-visual"><span class="media media-talve" >
+    <img alt="TALVE, a lakeside cabin with warmly lit windows in the trees" src="../../../pyx-assets/talve.webp" width="1086" height="717" loading="lazy" decoding="async" srcset="../../../pyx-assets/responsive/talve.webp 828w, ../../../pyx-assets/talve.webp 1086w" sizes="auto, 100vw">
+    <span class="web-face lake-face" aria-hidden="true">
+  <span class="face-nav"><span>60° N</span><span>THE CABINS　　 STAY　　 CONTACT</span><i></i></span>
+  <span class="lake-title">TALVE</span><span class="face-lead">Cabins by the lake</span>
+  <span class="face-base"><span>Plan your stay</span><span>01　/　03</span></span></span>
+
+    </span><div class="page-scroll run-talve" aria-hidden="true"><div class="page-strip"><span class="media media-talve" >
+    <img alt="TALVE, a lakeside cabin with warmly lit windows in the trees" src="../../../pyx-assets/talve.webp" width="1086" height="717" loading="lazy" decoding="async" srcset="../../../pyx-assets/responsive/talve.webp 828w, ../../../pyx-assets/talve.webp 1086w" sizes="auto, 100vw">
+    <span class="web-face lake-face" aria-hidden="true">
+  <span class="face-nav"><span>60° N</span><span>THE CABINS　　 STAY　　 CONTACT</span><i></i></span>
+  <span class="lake-title">TALVE</span><span class="face-lead">Cabins by the lake</span>
+  <span class="face-base"><span>Plan your stay</span><span>01　/　03</span></span></span>
+
+    </span><div class="strip-copy"><span>TALVE　/　01</span><b>East-facing windows</b><span>Two guests　·　Stove　·　Deck</span></div><span class="media media-talve-detail" >
+    <img alt="A bed and a stove beside a picture window overlooking the lake" src="../../../pyx-assets/talve-detail.webp" width="1086" height="725" loading="lazy" decoding="async" srcset="../../../pyx-assets/responsive/talve-detail.webp 828w, ../../../pyx-assets/talve-detail.webp 1086w" sizes="auto, 100vw">
+
+    </span></div></div></a></section></main>
+<footer class="wrap">
+ <a class="phone-only signoff" href="../../" aria-label="PYX Studio home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143.525 42.95" aria-hidden="true" fill="currentColor">
+  <path fill-rule="evenodd" d="M42.9492 34.002H25.0527V42.9492H0V0H42.9492ZM17 8.05371V25.9492H34.8955V8.05371H17Z"/>
+  <path d="M64.6035 14.3164H78.9199V0H93.2363V32.2119H82.502V42.9492H61.0244V32.2119H50.2871V0H64.6035V14.3164Z"/>
+  <path d="M117.576 8.94824H126.524V0H143.525V17.001H134.576V25.9492H143.525V42.9492H126.524V34.002H117.576V42.9492H100.576V25.9492H109.523V17.001H100.576V0H117.576Z"/>
+</svg></a>
+ <div class="end"><div class="direct"><a href="mailto:pyxstudio@yandex.ru"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M2 5h20v14H2zm1.5 1.7L12 13l8.5-6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>pyxstudio@yandex.ru</span></a>
+  <a href="https://t.me/pyx_st" rel="noopener" target="_blank" aria-label="Telegram @pyx_st"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M21.7 2.4 2.6 9.8c-1.6.7-1.5 1.6-.3 2l4.8 1.5L18.3 6c.5-.3.8-.1.4.3L9.6 14.7l-.3 4.9c.5 0 .7-.2 1-.5l2.4-2.4 5 3.7c1 .6 1.7.3 2-.9l3.2-15.7c.2-1.1-.4-1.7-1.2-1.4Z"/></svg><span>@pyx_st</span></a></div><div class="legal"><nav aria-label="Footer navigation"><a class="nav-link" href="../" >Work</a><a class="nav-link" href="../../services/" >Services</a><a class="nav-link" href="../../about/" >About</a><a class="nav-link" href="../../contacts/" >Contact</a><a class="nav-link" href="../../articles/" >Journal</a><a class="nav-link" href="../../faq/" >FAQ</a></nav><p>© 2026 PYX Studio <span>All rights reserved</span> <a href="../../about/#requisites">Company details</a> <a href="https://pyxstudio.ru/privacy" target="_blank" rel="noopener">Privacy policy</a></p></div></div>
+ </footer>
+<dialog id="lightbox" class="lightbox" aria-label="View design"><form method="dialog"><button class="x-close" aria-label="Close"></button></form><img alt=""></dialog>
+</body></html>
