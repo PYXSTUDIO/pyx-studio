@@ -10,7 +10,7 @@ const langMap=(html,fn)=>html.replace(/(<[^>]+>)|([^<]+)/g,(all,tag,txt)=>{
  return txt.trim()?txt.replace(txt.trim(),()=>fn(txt.trim())):txt;
 });
 const rus=/[А-Яа-яЁё]/;
-const sanitize=s=>s.replace(/<section class="section split" id="studio"[\s\S]*?(?=<section class="section split"><h2>Связаться)/,'').replace('<script defer src="/pyx-assets/editor.js"></script>','');
+const sanitize=s=>s.replace(/<section class="section split" id="studio"[\s\S]*?(?=<section class="section split"><h2>Связаться)/,'').replace(/<script defer src="\/pyx-assets\/editor\.js(?:\?v=\d+)?"><\/script>/,'');
 export function inventory(){
  const strings=new Set();
  for(const name of pages())langMap(sanitize(file(name)),t=>{if(rus.test(t))strings.add(t);return t});

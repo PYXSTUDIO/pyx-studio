@@ -131,6 +131,8 @@ function direct(){
 }
 const entry=(p,active)=>`<a class="nav-link" href="/${p}/" ${active===p?'aria-current="page"':''}>${pages[p]}</a>`;
 function header(active,service='',path=''){
+ const project=path.startsWith('projects/')?path.slice(9):'';
+ const enquiry=active==='contacts'?'#brief':contactLink(service)+(project?'&amp;case='+project:'');
  return `<a class="skip" href="#main">К содержанию</a>
  <header class="topbar"><div class="wrap head">
    <a class="brand" aria-label="PYX Studio, главная" href="/">${logo}</a>
@@ -144,7 +146,7 @@ function header(active,service='',path=''){
      <div class="mobile-faq">${entry('articles',active)}</div>
      <div class="mobile-faq">${entry('faq',active)}</div>
    </nav>
-   <div class="side"><a class="language" lang="en" hreflang="en" href="/en/${path?path+'/':''}" aria-label="English">EN</a>${go(active==='contacts'?'#brief':contactLink(service),'Обсудить проект '+cornerMark,'connect')}
+   <div class="side"><a class="language" lang="en" hreflang="en" href="/en/${path?path+'/':''}" aria-label="English">EN</a>${go(enquiry,'Обсудить проект '+cornerMark,'connect')}
    <button id="hamburger" class="burger" aria-controls="nav" aria-label="Меню" aria-expanded="false"><span></span><span></span></button></div>
  </div></header>`;
 }
@@ -172,22 +174,22 @@ ${meta()}
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${base}style.css">
-<link rel="stylesheet" href="${base}projects.css?v=19">
-<link rel="stylesheet" href="${base}studio.css?v=19">
-<link rel="stylesheet" href="/pyx-assets/revision.css?v=25">
-<link rel="stylesheet" href="/pyx-assets/mobile.css?v=26">
+<link rel="stylesheet" href="${base}style.css?v=27">
+<link rel="stylesheet" href="${base}projects.css?v=27">
+<link rel="stylesheet" href="${base}studio.css?v=27">
+<link rel="stylesheet" href="/pyx-assets/revision.css?v=27">
+<link rel="stylesheet" href="/pyx-assets/mobile.css?v=27">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
-<link rel="stylesheet" href="/pyx-assets/opening.css?v=25">
-${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=22"></script>':''}
-${service==='automation'?'<script defer src="/pyx-assets/automation.js"></script><noscript><style>'+labFallback+'</style></noscript>':''}
+<link rel="stylesheet" href="/pyx-assets/opening.css?v=27">
+${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"></script>':''}
+${service==='automation'?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
-${path==='about'?'<script defer src="/pyx-assets/editor.js"></script>':''}
-<script defer src="/pyx-assets/features.js?v=22"></script>
+${path==='about'?'<script defer src="/pyx-assets/editor.js?v=27"></script>':''}
+<script defer src="/pyx-assets/features.js?v=27"></script>
 ${path==='about'?'<script defer src="/pyx-assets/company.js"></script><script defer src="/pyx-assets/card.js"></script>':''}
-<script defer src="${base}main.js"></script>
-<script defer src="${base}mobile.js?v=24"></script>
+<script defer src="${base}main.js?v=27"></script>
+<script defer src="${base}mobile.js?v=27"></script>
 ${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'?'<script defer src="/pyx-assets/concepts.js"></script>':''}
 <script>${arrival}</script>
 <script defer src="${base}transitions.js?v=25"></script>
@@ -206,7 +208,7 @@ function display(text,cn='',size=''){
  return `<h1 class="display ${cn}" ${size?'style="--size:'+size+'vw"':''}>${text}</h1>`;
 }
 const filters=[['all','Все'],['websites','Веб-разработка'],['style_logo','Фирменный стиль и логотип'],['ux_ui','UX/UI-дизайн'],['packages','Упаковка товара'],['automation','ИИ и автоматизация']];
-const choices=(list,sel,action)=>list.map(([key,name])=>`<button class="pill choice" data-${action}="${key}" aria-pressed="${key===sel}" >${action==='filter'&&['style_logo','ux_ui','packages'].includes(key)?`<span class="long-label">${name}</span><span class="phone-only">${({style_logo:'Брендинг',ux_ui:'UX/UI',packages:'Упаковка'})[key]}</span>`:name}</button>`).join('');
+const choices=(list,sel,action)=>list.map(([key,name])=>`<button type="button" class="pill choice" data-${action}="${key}" aria-pressed="${key===sel}" >${action==='filter'&&['style_logo','ux_ui','packages'].includes(key)?`<span class="long-label">${name}</span><span class="phone-only">${({style_logo:'Брендинг',ux_ui:'UX/UI',packages:'Упаковка'})[key]}</span>`:name}</button>`).join('');
 const projectLink=(id,hash='')=>'/projects/'+id+'/'+hash;
 function tile(id,p,i,small=false){
  return `<a class="work-tile" href="${projectLink(id)}" data-tags="${p.tags.join(' ')}">
@@ -253,7 +255,7 @@ function casePage(id,p,i){
  ${p.sections.map(([t,d,img,caption])=>`<section class="case-row"><div><h2>${t}</h2><p>${d}</p></div><figure>${img==='mir-plans'?floorPlans():automationDemo(img)||conceptFigure(img)||caseFigure(img,media,light)}${caption?`<figcaption>${caption}</figcaption>`:''}</figure></section>`).join('')}
  ${outcome(id,p)}
  </article>
- <section class="next-work section"><div><p class="meta">Следующий проект</p><a class="next-title" href="${projectLink(next)}">${n.name}</a><p class="meta">${n.label}</p>${go('/projects/','Все проекты')}</div>
+ <section class="next-work section"><div><p class="meta">Следующий проект</p><a class="next-title" data-next="${next}" href="${projectLink(next)}">${n.name}</a><p class="meta">${n.label}</p>${go('/projects/','Все проекты')}</div>
  <a href="${projectLink(next)}" aria-label="${n.name}" class="tile-visual">${media(n.cover,{small:true})}${motion(next,media)}</a></section>`,
  {active:'projects',service:p.tags[0],cover:id==='arh'?'arh-laptop':id==='miracon'?'mir-cover':id==='nastoyashchiy-pozitiv'?p.cover:p.hero,cta:false});
 }
@@ -352,7 +354,7 @@ function draftDialog(){return `<dialog id="draft" aria-labelledby="draft-title">
    <button class="x-close" type="button" aria-label="Закрыть черновик" data-close></button>
    <h2 id="draft-title">Бриф готов</h2>
    <p>Проверьте текст и выберите, где его отправить.</p>
-   <textarea aria-label="Текст сообщения" id="message" rows="9" maxlength="1600"></textarea>
+   <textarea aria-label="Текст сообщения" id="message" rows="9"></textarea>
    <div class="pills"><a class="pill accent" id="mail-draft" data-email="${email}">Открыть почту</a><a class="pill" data-telegram="${telegram}" id="tg-draft" target="_blank" rel="noreferrer">Telegram</a><button type="button" id="copy" class="under">Скопировать</button></div>
    <p id="copy-status" role="status"></p>
  </div></dialog>`}

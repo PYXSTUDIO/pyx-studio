@@ -3,7 +3,8 @@ import {globSync, readFileSync, statSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
 import assert from 'node:assert/strict';
 import policy from './policy.cjs';
-import {email} from './content.mjs';
+import {email,projects} from './content.mjs';
+import {groups} from './offers.mjs';
 const root=resolve('dist');
 assert.equal(readFileSync(join(root,'_headers'),'utf8'),policy.headers);
 const pages=new Map();
@@ -52,6 +53,31 @@ for(const name of globSync('**/*.html',{cwd:root})){
  }
  const home=name==='index.html'||name==='en/index.html';
  const about=name==='about/index.html'||name==='en/about/index.html';
+ const project=name.match(/^(?:en\/)?projects\/([^/]+)\/index\.html$/)?.[1];
+ if(project){
+  const cta=html.match(/<a class="pill connect"[^>]+>/)?.[0];
+  const contact=new URL(attrs(cta,'href')[0].replaceAll('&amp;','&'),localOrigin);
+  assert.equal(contact.searchParams.get('case'),project,name+' header case');
+  assert.equal(contact.searchParams.get('service'),projects[project].tags[0],name+' case service');
+  const next=html.match(/<a class="next-title"[^>]+>/)?.[0];
+  assert(attrs(next,'href')[0].endsWith('/projects/'+attrs(next,'data-next')[0]+'/'),name+' next case');
+ }
+ if(name==='about/index.html'){
+  const catalogue=JSON.parse(attrs(html,'data-catalogue')[0].replaceAll('&quot;','"').replaceAll('&amp;','&'));
+  assert.deepEqual(Object.keys(catalogue.projects),Object.keys(projects),'editor projects');
+  for(const [key,items] of Object.entries(groups))
+   assert.deepEqual(catalogue.packages[key],items.map(item=>item.title),'editor packages '+key);
+ }
+ if(name==='en/about/index.html')assert(!html.includes('editor.js')&&!html.includes('data-catalogue='),'editor is Russian only');
+ for(const [key,panel] of [['screen','panel'],['choose','scene'],['choose','ambient']]){
+  assert.deepEqual(attrs(html,'data-'+key),attrs(html,'data-'+panel),name+' '+panel+' controls');
+ }
+ if(home||name.endsWith('contacts/index.html')){
+  assert.deepEqual(attrs(html,'data-reference'),Object.keys(projects),name+' case presets');
+  const services=attrs(html,'data-option');
+  for(const [key,items] of Object.entries(groups))
+   items.forEach((_,i)=>assert(services.includes(key+'-'+i),name+' missing preset '+key+'-'+i));
+ }
  if(home){
   const cards=[...html.matchAll(/<a class="work-tile(?: wide-work)?" href="([^"]+)"/g)];
   assert.equal(new Set(cards.map(m=>m[1])).size,8,name+' featured selection');

@@ -51,7 +51,12 @@ export function landing(api){
   ${api.draftDialog()}
   <section class="section split" id="faq"><div class="section-aside"><h2>Часто задаваемые вопросы</h2><div class="question-actions"><a class="under" href="#brief">Задать вопрос</a><a class="quiet-action" href="/faq/">Все вопросы</a></div></div>${faqs(common,'home-questions')}</section>`;
 }
-export function about({email,media,nextRows,direct,display,go}){
+export function about({email,media,nextRows,direct,display,go,projects}){
+ // Generate the local editor from the same catalogue as the public pages.
+ const catalogue={
+  projects:Object.fromEntries(Object.entries(projects).map(([id,p])=>[id,p.name])),
+  packages:Object.fromEntries(Object.entries(groups).map(([key,items])=>[key,items.map(item=>item.title)]))
+ };
  return `<section class="identity-intro">
    ${display('О студии')}
    <div class="studio-first">
@@ -81,7 +86,7 @@ export function about({email,media,nextRows,direct,display,go}){
  </section>
  <section class="section split" id="studio" hidden>
    <div><h2>Материалы студии</h2><p>Заполните только подтверждённые сведения. Пустые блоки скрыты. Черновик остаётся на устройстве.</p><p>Чтобы опубликовать изменения, скачайте файл и замените им pyx-assets/studio.js на хостинге.</p><a class="under" href="#edit">Заполнить реквизиты</a></div>
-   <form id="studio-form" autocomplete="off"><div id="studio-fields"></div><div class="pills"><button class="pill accent" type="submit">Скачать studio.js</button><button type="button" class="under" id="reset-studio">Сбросить черновик</button></div><p class="form-detail" id="studio-status" role="status"></p></form>
+   <form id="studio-form" autocomplete="off" data-catalogue="${JSON.stringify(catalogue).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}"><div id="studio-fields"></div><div class="pills"><button class="pill accent" type="submit">Скачать studio.js</button><button type="button" class="under" id="reset-studio">Сбросить черновик</button></div><p class="form-detail" id="studio-status" role="status"></p></form>
  </section>
  <section class="section split" id="edit" hidden><div><h2>Заполнить реквизиты</h2>
   <p>Здесь можно проверить вид карточки. Черновик хранится только в этом браузере.</p>

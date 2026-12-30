@@ -27,10 +27,6 @@ body[data-page=home]{overflow-x:clip}
  #partners .partners img{width:clamp(7rem,18%,16rem)}
 }
 /* About */
-
-
-
-
 .studio-first{display:grid;grid-template-columns:minmax(0,40%) minmax(0,54%);gap:6%;align-items:start;margin-top:clamp(3.2rem,5vw,6.7rem)}
 .studio-first h2{font-size:clamp(2rem,3.1vw,4rem);line-height:1.09;letter-spacing:-.012em;max-width:15em;font-weight:580;text-wrap:balance}
 .studio-first p{max-width:34em;font-size:clamp(1.05rem,1.31vw,1.48rem);line-height:1.5;letter-spacing:-.014em;color:#d4d7d6;margin-top:1.25em}
@@ -75,7 +71,7 @@ body[data-page=home]{overflow-x:clip}
 .open-group h2{font-size:clamp(1.6rem,2.43vw,3rem);letter-spacing:-.012em;font-weight:600}
 .topic-links{display:grid}
 .topic-links a{border-bottom:1px solid var(--line);padding:.9em 0;display:block;font-size:clamp(1rem,1.32vw,1.54rem);letter-spacing:-.016em}
-.crumb{display:flex;align-items:baseline;gap:.7em;color:#d4d7d6;font-size:var(--caption);margin-bottom:clamp(1.75rem,2.6vw,3rem)}
+.crumb{display:flex;flex-wrap:wrap;overflow-wrap:anywhere;align-items:baseline;gap:.7em;color:#d4d7d6;font-size:var(--caption);margin-bottom:clamp(1.75rem,2.6vw,3rem)}
 .crumb a,.quiet-action,.format-actions>a:nth-child(2){text-decoration:underline;text-underline-offset:.35em;text-decoration-color:#8c9190}
 .crumb a:hover,.quiet-action:hover,.open-format:hover,.format-actions>a:nth-child(2):hover,.topic-links a:hover,.open-group:hover,.lead-work:hover,.web-mockup:hover .open-case,.work-tabs button:hover{color:var(--hot);text-decoration-color:currentColor}
 .category-lead,.web-intro{display:grid;grid-template-columns:minmax(0,44.5%) minmax(0,51.5%);gap:4%;align-items:center;padding:clamp(3rem,5.6vw,6.7rem) 0 clamp(3.2rem,5vw,6.8rem)}
@@ -88,7 +84,7 @@ body[data-page=home]{overflow-x:clip}
 .quiet-action,.format-actions a{font-size:max(1rem,var(--caption));padding:.6em 0;letter-spacing:-.012em}
 .format-entry+.format-entry{margin-top:clamp(1.35em,2.4vw,3em);padding-top:clamp(1.65em,2.4vw,3em);border-top:1px solid var(--line)}
 .open-format{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.9em 1em}
-.open-format h3{font-size:clamp(1.64rem,2.33vw,3rem);font-weight:560;letter-spacing:-.012em;line-height:1.12}
+.open-format h3{min-width:0;overflow-wrap:anywhere;hyphens:auto;font-size:clamp(1.64rem,2.33vw,3rem);font-weight:560;letter-spacing:-.012em;line-height:1.12}
 .open-format p{font-size:var(--body);color:#cfd1d0;max-width:37em;line-height:1.5;letter-spacing:-.013em}
 .format-actions{margin-top:.7em}
 :is(.open-group,.open-format,.sample-credit,.open-case) .case-more{display:inline-block;width:1em;height:1em}
@@ -253,7 +249,7 @@ body[data-page="websites"]{overflow-x:clip}
  [data-page=services] .section-top{gap:.65em}
  [data-page=services] .section-top .pill{font-size:.875rem;padding-inline:.93em}
 }
-.web-demos .open-case{white-space:nowrap}
+.web-demos .open-case{white-space:nowrap;min-width:44px;justify-content:flex-end}
 .study-references .tile-visual .media-xp-display{height:100%;width:100%}
 .study-references .tile-visual .media-xp-display>img{object-fit:contain}
 
@@ -267,6 +263,12 @@ body[data-page="websites"]{overflow-x:clip}
  .open-case:before{content:"Кейс"}
  html[lang=en] .open-case:before{content:"Case"}
  .open-case .case-more{margin-left:.15em}
+}
+
+/* Legacy browsers cannot resolve the container units stored in --size-service. */
+@supports not (font-size:1cqw){
+ .service-heading{font-size:4.65vw;overflow-wrap:anywhere}
+ @media(max-width:760px){.service-heading{font-size:min(10.5vw,4.8rem)}}
 }
 
 /* Selected work and the service directory */

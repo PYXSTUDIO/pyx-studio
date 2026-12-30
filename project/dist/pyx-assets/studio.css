@@ -106,12 +106,12 @@
 #server-contact{width:100%}
 .home-contact>div,#brief,fieldset,.field{min-width:0;max-width:100%}
 html[lang=en] [data-page="projects/nastoyashchiy-pozitiv"] .case-title{font-size:min(9.15vw,10.5rem)}
-html[lang=en] [data-page="projects/arh"] .next-title{font-size:clamp(1.48rem,4vw,4.75rem)}
+html[lang=en] .next-title[data-next="nastoyashchiy-pozitiv"]{font-size:clamp(1.48rem,4vw,4.75rem)}
 @media(max-width:760px){
  .home-contact>div:first-child,.home-contact>div:nth-child(2){width:100%}
  .home-contact>div:first-child>p{margin-top:1rem}
  .home-contact{grid-template-columns:100%;gap:2.6rem}
- html[lang=en] [data-page="projects/arh"] .next-title{font-size:min(8.7vw,3.4rem)}
+ html[lang=en] .next-title[data-next="nastoyashchiy-pozitiv"]{font-size:min(8.7vw,3.4rem)}
 }
 @media(max-width:355px){
  .side>.pill{font-size:.865rem;padding-inline:.83em}
