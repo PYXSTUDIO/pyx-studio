@@ -175,8 +175,8 @@ ${meta()}
 <link rel="stylesheet" href="${base}style.css">
 <link rel="stylesheet" href="${base}projects.css?v=19">
 <link rel="stylesheet" href="${base}studio.css?v=19">
-<link rel="stylesheet" href="/pyx-assets/revision.css?v=21">
-<link rel="stylesheet" href="/pyx-assets/mobile.css?v=22">
+<link rel="stylesheet" href="/pyx-assets/revision.css?v=23">
+<link rel="stylesheet" href="/pyx-assets/mobile.css?v=23">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=22">

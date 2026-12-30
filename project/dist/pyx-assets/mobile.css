@@ -68,8 +68,6 @@
  .services-home .offer-links [data-shot-key=all] h2{font-size:1.08rem}
  .services-home .offer-links [data-shot-key=all] sup{font-size:.76em;align-self:start;color:var(--hot);margin-left:-.12rem;line-height:1.1}
  #partners .partners img{height:clamp(4rem,16vw,6rem)}
- #partners .logo-window{margin-inline:calc(-1 * var(--inset));width:auto}
- #partners .logo-ribbon{width:186%}
 
  /* Editorial covers */
  .mobile-art{position:relative;display:block;width:100%;aspect-ratio:1.47;overflow:hidden;border-radius:var(--radius);background:#292c2c var(--still) center center/cover no-repeat}

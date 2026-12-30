@@ -10,15 +10,17 @@
 #server-status:empty{margin:0}
 .trap{display:none}
 #brief #prepare{white-space:normal;max-width:100%}
-#partners{position:relative}
-#partners .logo-window{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);width:100%}
-.logo-ribbon{display:flex;width:100%;animation:partner-flow 29s linear infinite}
+/* Keep the section heading aligned with the page. Only the logos reach the viewport edges. */
+body[data-page=home]{overflow-x:clip}
+#partners .logo-window{overflow:hidden;margin-inline:calc(50% - 50vw)}
+.logo-ribbon{display:flex;width:max(100%,56rem);animation:partner-flow 43s linear infinite}
 #partners .partners{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:0;flex:0 0 100%;width:100%;padding:0}
 #partners .partners img{width:77%;height:clamp(5rem,7vw,8rem);justify-self:center;object-fit:contain}
 @keyframes partner-flow{to{transform:translate3d(-100%,0,0)}}
-@media(max-width:850px){.logo-ribbon{width:151%;animation-duration:24s}}
-@media(max-width:540px){.logo-ribbon{width:219%;animation-duration:19s}}
+@media(max-width:1100px){.logo-ribbon{animation-duration:36s}}
+@media(max-width:540px){.logo-ribbon{width:max(100%,48rem);animation-duration:32s}}
 @media(prefers-reduced-motion:reduce){
+ #partners .logo-window{margin-inline:0}
  #partners .logo-ribbon{width:100%;animation:none}
  #partners .partners[aria-hidden]{display:none}
  #partners .partners{display:flex;justify-content:center;flex-wrap:wrap}

@@ -34,7 +34,7 @@ export function landing(api){
     ${directory(api,true)}
   </section>
   <section class="section" id="partners"><div class="section-top"><h2>Партнёры</h2></div>
-    <div class="logo-window"><div class="logo-ribbon" id="ribbon">${[0,1,2].map(n=>`<div class="partners" ${n?'aria-hidden="true"':''}>${partners.map(([file,name])=>`<img loading="lazy" src="/pyx-assets/partner-${file}.png" alt="${n?'':name}">`).join('')}</div>`).join('')}</div></div><div class="partner-facts" hidden></div>
+    <div class="logo-window"><div class="logo-ribbon" id="ribbon">${[0,1].map(n=>`<div class="partners" ${n?'aria-hidden="true"':''}>${partners.map(([file,name])=>`<img loading="lazy" src="/pyx-assets/partner-${file}.png" alt="${n?'':name}">`).join('')}</div>`).join('')}</div></div><div class="partner-facts" hidden></div>
   </section>
   ${reviewBlock}${reading()}
   <section class="home-contact section" id="contacts">
