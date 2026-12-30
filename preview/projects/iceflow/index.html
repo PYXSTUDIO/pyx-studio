@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' file: 'sha256-1KKMNI2jhbLSRL2LvXWrOMM6/VUmG5vNgPfWWPZgjTM='; script-src-attr 'none'; style-src 'self' file: 'unsafe-inline'; style-src-elem 'self' file: 'sha256-RFzp08mUVWtg8J59BwUYxOW1G2+EXE6A6Faq6XXCPbE=' 'sha256-oRPNHtBZrJjLOl+XbxH1JkE7roa6BDn2/UPLQGweFk0='; img-src 'self' file: data: blob:; font-src 'self' file: data:; media-src 'self' file:; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' file: 'sha256-vlZDPDCusztElwLG+mQU40ZBggVXDT1OPe94+YUHP+k='; script-src-attr 'none'; style-src 'self' file: 'unsafe-inline'; style-src-elem 'self' file: 'sha256-RFzp08mUVWtg8J59BwUYxOW1G2+EXE6A6Faq6XXCPbE=' 'sha256-oRPNHtBZrJjLOl+XbxH1JkE7roa6BDn2/UPLQGweFk0='; img-src 'self' file: data: blob:; font-src 'self' file: data:; media-src 'self' file:; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>ICEFLOW · Фитнес-студия — PYX Studio</title>
 <meta name="description" content="Для студии здорового фитнеса ICEFLOW мы разработали фирменный знак. В основе логотипа — лёгкое начертание и цветок, который заменяет букву O.">
@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="../../../project/dist/pyx-assets/style.css">
 <link rel="stylesheet" href="../../../project/dist/pyx-assets/projects.css?v=19">
 <link rel="stylesheet" href="../../../project/dist/pyx-assets/studio.css?v=19">
-<link rel="stylesheet" href="../../../project/dist/pyx-assets/revision.css?v=23">
+<link rel="stylesheet" href="../../../project/dist/pyx-assets/revision.css?v=25">
 <link rel="stylesheet" href="../../../project/dist/pyx-assets/mobile.css?v=24">
 
-<link rel="stylesheet" href="../../../project/dist/pyx-assets/opening.css?v=22">
+<link rel="stylesheet" href="../../../project/dist/pyx-assets/opening.css?v=25">
 
 <script defer src="../../../project/dist/pyx-assets/studio.js"></script>
 
@@ -26,18 +26,28 @@
 <script defer src="../../../project/dist/pyx-assets/mobile.js?v=24"></script>
 
 <script>
-try{
- const key='pyx-arrival', local=location.protocol==='file:';
- const next=local?null:JSON.parse(sessionStorage.getItem(key));
- if(!local)sessionStorage.removeItem(key);
- if((local || (next && next.url===location.pathname+location.search && Date.now()-next.time<12000)) && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-  document.documentElement.dataset.travel='in';
-}catch{}
+(()=>{
+ const root=document.documentElement;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ // Register before the first paint, including when restoring a cached page.
+ addEventListener('pagereveal',event=>{
+  if(!event.viewTransition)return;
+  delete root.dataset.travel;
+  if(reduced.matches)event.viewTransition.skipTransition();
+ });
+ if(location.protocol!=='file:'&&'CSSViewTransitionRule' in window)return;
+ try{
+  const key='pyx-arrival';
+  const next=JSON.parse(sessionStorage.getItem(key));
+  sessionStorage.removeItem(key);
+  if(!reduced.matches&&next&&next.path===location.pathname&&Date.now()-next.time<12000)
+   root.dataset.travel='in';
+ }catch{}
+})();
 </script>
-<script defer src="../../../project/dist/pyx-assets/transitions.js"></script>
+<script defer src="../../../project/dist/pyx-assets/transitions.js?v=25"></script>
 <link rel="stylesheet" href="../../fonts.css">
 </head><body data-page="projects/iceflow">
-<div class="page-transition" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <a class="skip" href="#main">К содержанию</a>
  <header class="topbar"><div class="wrap head">
    <a class="brand" aria-label="PYX Studio, главная" href="../../../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143.525 42.95" aria-hidden="true" fill="currentColor">

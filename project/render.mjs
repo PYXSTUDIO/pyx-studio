@@ -175,11 +175,11 @@ ${meta()}
 <link rel="stylesheet" href="${base}style.css">
 <link rel="stylesheet" href="${base}projects.css?v=19">
 <link rel="stylesheet" href="${base}studio.css?v=19">
-<link rel="stylesheet" href="/pyx-assets/revision.css?v=23">
+<link rel="stylesheet" href="/pyx-assets/revision.css?v=25">
 <link rel="stylesheet" href="/pyx-assets/mobile.css?v=24">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
-<link rel="stylesheet" href="/pyx-assets/opening.css?v=22">
+<link rel="stylesheet" href="/pyx-assets/opening.css?v=25">
 ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=22"></script>':''}
 ${service==='automation'?'<script defer src="/pyx-assets/automation.js"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
@@ -190,9 +190,8 @@ ${path==='about'?'<script defer src="/pyx-assets/company.js"></script><script de
 <script defer src="${base}mobile.js?v=24"></script>
 ${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'?'<script defer src="/pyx-assets/concepts.js"></script>':''}
 <script>${arrival}</script>
-<script defer src="${base}transitions.js"></script>
+<script defer src="${base}transitions.js?v=25"></script>
 </head><body data-page="${path||'home'}">
-<div class="page-transition" aria-hidden="true">${'<span></span>'.repeat(6)}</div>
 ${header(active,service,path)}
 <main class="wrap" id="main">${content}</main>
 ${footer(cta,service)}

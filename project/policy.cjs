@@ -2,13 +2,24 @@
 const {createHash}=require('node:crypto');
 const hash=text=>"'sha256-"+createHash('sha256').update(text).digest('base64')+"'";
 const arrival=`
-try{
- const key='pyx-arrival', local=location.protocol==='file:';
- const next=local?null:JSON.parse(sessionStorage.getItem(key));
- if(!local)sessionStorage.removeItem(key);
- if((local || (next && next.url===location.pathname+location.search && Date.now()-next.time<12000)) && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-  document.documentElement.dataset.travel='in';
-}catch{}
+(()=>{
+ const root=document.documentElement;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ // Register before the first paint, including when restoring a cached page.
+ addEventListener('pagereveal',event=>{
+  if(!event.viewTransition)return;
+  delete root.dataset.travel;
+  if(reduced.matches)event.viewTransition.skipTransition();
+ });
+ if(location.protocol!=='file:'&&'CSSViewTransitionRule' in window)return;
+ try{
+  const key='pyx-arrival';
+  const next=JSON.parse(sessionStorage.getItem(key));
+  sessionStorage.removeItem(key);
+  if(!reduced.matches&&next&&next.path===location.pathname&&Date.now()-next.time<12000)
+   root.dataset.travel='in';
+ }catch{}
+})();
 `;
 const briefFallback='#brief{display:none}';
 const labFallback='.lab{display:none}';

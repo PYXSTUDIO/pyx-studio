@@ -116,7 +116,6 @@
 .studio-first .studio-show{min-width:0;align-self:start}
 /* An opaque bar avoids filtering each frame of the reel as it passes underneath. */
 [data-page=about] .topbar{background:var(--bg);backdrop-filter:none}
-html[data-travel=in] [data-page=about] main{animation:none}
 .studio-show .film-stage{border-radius:var(--radius);contain:paint;isolation:auto}
 .studio-show .film-cover{inset:0;border-radius:inherit;isolation:auto}
 .studio-show .film-cover>video{transition:none}
