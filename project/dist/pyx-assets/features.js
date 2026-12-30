@@ -135,7 +135,10 @@ if(language){
  const sides=[...document.querySelectorAll('.section-aside,.split>h2,.study-case>.example-copy,.lab-scene>.example-copy')];
  if(!sides.length)return;
  const header=document.querySelector('.topbar');
+ const singleColumn=matchMedia('(max-width:760px)');
  const fit=()=>{
+   // The mobile layout has no sticky columns. Ignore browser toolbar resizes.
+   if(singleColumn.matches)return;
    const height=window.innerHeight-header.getBoundingClientRect().height-55;
    const tall=sides.map(el=>el.getBoundingClientRect().height>height);
    sides.forEach((el,i)=>el.classList.toggle('oversized',tall[i]));

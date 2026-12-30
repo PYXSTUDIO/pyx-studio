@@ -71,7 +71,7 @@ for(const name of globSync('**/*.html',{cwd:root})){
   for(const key of ['data-wide','data-portrait']){
    const url=new URL(attrs(reel,key)[0],localOrigin);
    assert(url.pathname.includes(about?'pyx-film':'reel-preview'),name+' correct film');
-   const limit=about?6200000:key==='data-wide'?2300000:1300000;
+   const limit=about?(key==='data-wide'?2100000:1700000):(key==='data-wide'?2300000:1300000);
    assert(statSync(join(root,url.pathname)).size<=limit,name+' video exceeds '+limit+' bytes');
   }
  }

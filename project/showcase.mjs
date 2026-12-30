@@ -22,7 +22,7 @@ export function reel(full=false){
  return `<div class="film-stage">
    <div class="film-cover">
     <img src="/pyx-assets/reel-cover.webp" alt="Концепция упаковки кофе SLOI в трёх цветах" width="1280" height="853" fetchpriority="high">
-    <video data-film autoplay muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-wide="/pyx-assets/${file}.mp4?v=21" data-portrait="/pyx-assets/${file}-portrait.mp4?v=21"></video>
+    <video data-film autoplay muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-wide="/pyx-assets/${file}.mp4?v=${full?22:21}" data-portrait="/pyx-assets/${file}-portrait.mp4?v=${full?22:21}"></video>
     <button class="film-toggle" hidden type="button" aria-label="Приостановить видео о проектах PYX Studio"></button>
    </div>
   </div>`;

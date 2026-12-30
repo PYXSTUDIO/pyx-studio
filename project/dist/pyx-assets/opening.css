@@ -98,7 +98,7 @@
  .opening #opening-title>span>span{animation:pyx-line .75s cubic-bezier(.18,.84,.21,1) both}
  .opening #opening-title>span+span>span{animation-delay:.105s}
  .opening-note{animation:pyx-note .72s .15s var(--ease) backwards}
- .film-cover{animation:pyx-unmask .85s .11s cubic-bezier(.28,.61,.16,1) backwards}
+ .opening .film-cover{animation:pyx-unmask .85s .11s cubic-bezier(.28,.61,.16,1) backwards}
 }
 @keyframes pyx-line{
  from{transform:translateY(112%);opacity:.2}
@@ -114,8 +114,12 @@
 
 /* The studio reel stays in its own column, even as the home reel expands. */
 .studio-first .studio-show{min-width:0;align-self:start}
-.studio-show .film-stage{border-radius:var(--radius)}
-.studio-show .film-cover{inset:0;border-radius:inherit}
+/* An opaque bar avoids filtering each frame of the reel as it passes underneath. */
+[data-page=about] .topbar{background:var(--bg);backdrop-filter:none}
+html[data-travel=in] [data-page=about] main{animation:none}
+.studio-show .film-stage{border-radius:var(--radius);contain:paint;isolation:auto}
+.studio-show .film-cover{inset:0;border-radius:inherit;isolation:auto}
+.studio-show .film-cover>video{transition:none}
 [data-page=home] .featured .section-top{flex-wrap:wrap;gap:.7rem 1rem}
 .portfolio-count{margin-left:.38em;font-variant-numeric:tabular-nums}
 .more-work{display:flex;justify-content:center;margin-top:clamp(2.35rem,4.2vw,5rem)}

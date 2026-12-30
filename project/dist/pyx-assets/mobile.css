@@ -89,7 +89,7 @@
  .mobile-art.art-terrace{--still:url(mir-hero.webp)}
  .mobile-art.art-coffee,.mobile-art.art-label{--still:url(sloi.webp)}
  .mobile-art.art-label{background-size:190% auto;background-position:55% 40%}
- .mobile-art.art-posters{--still:url(sloi-campaign.webp)}
+ .mobile-art.art-posters{--still:url(responsive/sloi-campaign.webp)}
  .mobile-art.art-search{--still:none;background-color:var(--hot);color:#141515;display:grid;place-items:center;container-type:inline-size}
  .mobile-art.art-search:before{content:"SEO";font-size:34cqw;font-weight:900;letter-spacing:0;line-height:1}
  .mobile-art.art-search:after{content:"";position:absolute;border:1.5cqw solid #fff;width:32cqw;aspect-ratio:1;border-radius:50%;top:calc(50% - 17.5cqw);left:54%;box-shadow:0 2cqw 6cqw #11141420}

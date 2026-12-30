@@ -76,7 +76,15 @@
    };
    let frame;
    const queue=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;update()})};
-   update();listen(track,'scroll',queue,{passive:true});listen(window,'resize',queue,{passive:true});
+   update();listen(track,'scroll',queue,{passive:true});
+   // The address bar changes the viewport height as the page scrolls.
+   // Only a width change can move these cards horizontally.
+   let width=window.innerWidth;
+   listen(window,'resize',()=>{
+     if(width===window.innerWidth)return;
+     width=window.innerWidth;
+     queue();
+   },{passive:true});
    cleanup.push(()=>{if(frame)cancelAnimationFrame(frame)});
  }
  function brief(){

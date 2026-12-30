@@ -181,7 +181,8 @@ function frame(t){
  const [start,shot]=seq.filter(item=>item[0]<=t).at(-1);shot(t-start);
 }
 async function encode(name,w,h,count,fn,crf){
- const file=dir+name+(mobile?'-portrait':'')+'.mp4';
+ fs.mkdirSync('masters',{recursive:true});
+ const file='masters/'+name+(mobile?'-portrait':'')+'.mp4';
  const args=['-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',W+'x'+H,'-r',''+F,'-i','pipe:0','-an','-vf','scale='+w+':'+h+':flags=lanczos:out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-threads','4','-g','60','-crf',''+crf,'-movflags','+faststart',file];
  const ff=spawn('ffmpeg',args,{stdio:['pipe','inherit','inherit']});
  const end=once(ff,'close');
@@ -204,16 +205,29 @@ async function loopFromMaster(){
    ',setpts=PTS-STARTPTS[cover];[b]trim=end_frame='+start+
    ',setpts=PTS-STARTPTS[work];[cover][work]concat=n=2:v=1:a=0,'+
    'scale='+(mobile?'720:900':'1440:810')+':flags=lanczos,format=yuv420p[v]';
- const ff=spawn('ffmpeg',['-nostdin','-v','error','-y','-threads','2','-i',dir+'pyx-film'+suffix,
+ const ff=spawn('ffmpeg',['-nostdin','-v','error','-y','-threads','2','-i','masters/pyx-film'+suffix,
   '-filter_complex_threads','2','-filter_complex',filter,'-map','[v]','-an','-c:v','libx264','-preset','slow','-threads','4',
   '-crf','24','-g','90','-movflags','+faststart',file],{stdio:'inherit'});
  if((await once(ff,'close'))[0]!==0)throw new Error('Loop encode failed');
  console.log(file,fs.statSync(file).size);
 }
+// Preserve all 540 frames in the smaller About page renditions.
+async function studioFromMaster(){
+ const name='pyx-film'+(mobile?'-portrait':'')+'.mp4';
+ const file=dir+name;
+ const ff=spawn('ffmpeg',['-nostdin','-v','error','-y','-threads','2','-i','masters/'+name,
+   '-map','0:v:0','-an','-vf','scale='+(mobile?'640:800':'1024:576')+':flags=lanczos,format=yuv420p',
+   '-c:v','libx264','-preset','slow','-threads','4','-crf','22','-profile:v','main','-level:v','3.1',
+   '-refs','2','-bf','2','-g','60','-movflags','+faststart',file],{stdio:'inherit'});
+ if((await once(ff,'close'))[0]!==0)throw new Error('Studio encode failed');
+ console.log(file,fs.statSync(file).size);
+}
 (async()=>{
+ if(process.argv.includes('--studio-only'))return studioFromMaster();
  if(!process.argv.includes('--reel-only')){
   await load();
   await encode('pyx-film',W,H,540,frame,18);
+  await studioFromMaster();
  }
  await loopFromMaster();
 })().catch(err=>{console.error(err);process.exitCode=1});

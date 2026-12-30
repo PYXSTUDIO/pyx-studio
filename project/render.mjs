@@ -176,18 +176,18 @@ ${meta()}
 <link rel="stylesheet" href="${base}projects.css?v=19">
 <link rel="stylesheet" href="${base}studio.css?v=19">
 <link rel="stylesheet" href="/pyx-assets/revision.css?v=21">
-<link rel="stylesheet" href="/pyx-assets/mobile.css?v=21">
+<link rel="stylesheet" href="/pyx-assets/mobile.css?v=22">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
-<link rel="stylesheet" href="/pyx-assets/opening.css?v=21">
-${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=21"></script>':''}
+<link rel="stylesheet" href="/pyx-assets/opening.css?v=22">
+${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=22"></script>':''}
 ${service==='automation'?'<script defer src="/pyx-assets/automation.js"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
 ${path==='about'?'<script defer src="/pyx-assets/editor.js"></script>':''}
-<script defer src="/pyx-assets/features.js?v=21"></script>
+<script defer src="/pyx-assets/features.js?v=22"></script>
 ${path==='about'?'<script defer src="/pyx-assets/company.js"></script><script defer src="/pyx-assets/card.js"></script>':''}
 <script defer src="${base}main.js"></script>
-<script defer src="${base}mobile.js?v=19"></script>
+<script defer src="${base}mobile.js?v=22"></script>
 ${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'?'<script defer src="/pyx-assets/concepts.js"></script>':''}
 <script>${arrival}</script>
 <script defer src="${base}transitions.js"></script>

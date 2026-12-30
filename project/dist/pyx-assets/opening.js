@@ -126,10 +126,16 @@
  toggle.hidden=false;
  label(false);
  if('IntersectionObserver' in window){
+   // Stop decoding the studio reel as it disappears behind the sticky header.
+   // A small gap between stop and restart prevents rapid toggling near the edge.
    new IntersectionObserver(entries=>{
-     visible=entries[entries.length-1].isIntersecting;
+     const entry=entries[entries.length-1];
+     const ratio=entry.intersectionRatio??(entry.isIntersecting?1:0);
+     const next=entry.isIntersecting&&(!!opening||ratio>=(visible ? .12 : .2));
+     if(visible===next)return;
+     visible=next;
      play();
-   }).observe(stage);
+   },opening?{}:{threshold:[0,.12,.2]}).observe(stage);
    const ribbon=document.querySelector('.logo-ribbon');
    if(ribbon){
      new IntersectionObserver(entries=>{
