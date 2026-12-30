@@ -227,12 +227,12 @@
  .fold-section.included h2{font-size:clamp(1.34rem,5.2vw,2rem);max-width:100%}
  .fold-section.included ul{padding-bottom:1.3rem}
  .fold-title{display:flex;gap:.8rem;align-items:center;justify-content:space-between;min-height:58px;padding:1.1rem 0;width:100%;font:inherit;text-align:left;letter-spacing:inherit;line-height:1.3}
- .fold-title:after,.more-questions:after,.read-studio:after{
+ .fold-title:after,.read-studio:after{
   content:"";display:inline-block;width:1.03rem;height:1.03rem;flex:none;color:var(--hot);
   background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;
   transition:transform .26s var(--ease)
  }
- :is(.fold-title,.more-questions,.read-studio)[aria-expanded=true]:after{transform:rotate(45deg)}
+ :is(.fold-title,.read-studio)[aria-expanded=true]:after{transform:rotate(45deg)}
 
  /* Studio and Q&A */
  .studio-first{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:1.7rem}
@@ -240,8 +240,10 @@
  .studio-first .studio-copy h2{font-size:clamp(1.8rem,7.25vw,3rem);text-wrap:balance;max-width:none;line-height:1.12}
  .studio-first .studio-copy p{margin:.9rem 0 0;font-size:1rem}
  .studio-copy .pitch-actions{margin-top:1.3rem}
- .more-questions,.read-studio{display:flex;align-items:center;gap:.8rem;font-size:.98rem;min-height:46px;color:var(--hot);margin-top:.48rem;width:fit-content}
- .more-questions{margin-top:.85rem}
+ .read-studio{display:flex;align-items:center;gap:.8rem;font-size:.98rem;min-height:46px;color:var(--hot);margin-top:.48rem;width:fit-content}
+ /* The brief is immediately above the home FAQ on phones. */
+ #faq .answers>details:nth-child(n+4),#faq .question-actions a[href="#brief"]{display:none}
+ #faq .question-actions .quiet-action{color:var(--hot);text-decoration-color:currentColor;font-size:1rem}
  .answers summary{font-size:clamp(1rem,4.38vw,1.3rem);line-height:1.31;gap:1rem}
  .answers .answer{font-size:1rem;line-height:1.48}
  .answers .plus{width:1.02rem;height:1.02rem}

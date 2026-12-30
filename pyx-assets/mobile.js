@@ -141,14 +141,6 @@
        tabs.forEach(link=>{link.removeAttribute('aria-current');link.removeAttribute('aria-controls')});
      });
    }
-   const answers=q('[data-page=home] #faq .answers');
-   if(!answers)return;
-   const more=all('details',answers).slice(3);
-   if(!more.length)return;
-   const toggle=make('more-questions');answers.append(toggle);
-   reveal(toggle,more,more.some(d=>d.open),open=>{
-     toggle.textContent=open?t('Свернуть','Show less'):t('Ещё вопросы','More questions');
-   });
  }
  function setMode(){
    while(cleanup.length)cleanup.pop()();
