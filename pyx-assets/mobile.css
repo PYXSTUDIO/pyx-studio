@@ -317,6 +317,15 @@
  .services-home .offer-links a{aspect-ratio:1.13;padding:1.1rem}
  .web-demos .open-case{font-size:1rem}
 }
+@media(max-width:470px){
+ /* Fit «О СТУДИИ» to the reel width inside the page gutters. */
+ .identity-intro:lang(ru){container-type:inline-size}
+ #main .identity-intro:lang(ru)>.display{
+  font-size:14vw;
+  font-size:min(16.5cqw,3.5rem);
+  white-space:nowrap
+ }
+}
 @media(max-width:375px){
  .side{gap:.34rem}
  .brand{width:4.7rem}
