@@ -34,9 +34,9 @@ body:has(.type-run){overflow-x:clip}
 .case-row>div:first-child{position:sticky;top:calc(var(--bar) + 2rem)}
 .case-title{overflow-wrap:normal}
 .work-tile .tile-caption h2{text-wrap:balance}
-.next-title{max-width:100%;overflow-wrap:normal}
-.outgoing,.next-work,.offer-links a,.rowlinks a{min-width:0}
-[data-page="projects/arh"] .next-title{font-size:clamp(2rem,4.25vw,5.1rem)}
+.next-title{max-width:100%;overflow-wrap:anywhere}
+.outgoing,.next-work,.next-work>div,.offer-links a,.rowlinks a{min-width:0}
+.next-title[data-next="nastoyashchiy-pozitiv"]{font-size:clamp(2rem,4.25vw,5.1rem)}
 /* Архитектурное бюро */
 .media-arh-first,.media-arh-journal,.media-arh-form,.media-arh-system{overflow:hidden;background:#faf9f7;aspect-ratio:1.6}
 .media:is(.media-arh-first,.media-arh-journal,.media-arh-form,.media-arh-system)>img{position:absolute;inset:0 auto auto 0;width:100%;height:auto}
@@ -201,7 +201,7 @@ body:has(.type-run){overflow-x:clip}
  #edit p,#requisites .requisite-data p{font-size:1.07rem}
  #edit p{margin:.85em 0 0}
  .requisite-data button{margin-top:1.1em}
- [data-page="projects/arh"] .next-title{font-size:clamp(1.72rem,8.7vw,3.4rem)}
+ .next-title[data-next="nastoyashchiy-pozitiv"]{font-size:clamp(1.72rem,8.7vw,3.4rem)}
  .case .facts{grid-template-columns:auto minmax(0,1fr)}
 }
 @media(max-width:380px){
@@ -239,7 +239,9 @@ body:has(.type-run){overflow-x:clip}
 .media-xp-catalog{aspect-ratio:1400/1446;background:#090909}
 .media-xp-mobile{aspect-ratio:1400/861;background:#090909}
 @media(min-width:761px) {
+  .gallery .works[data-view=grid] > .last-single,
   .gallery .works[data-view=grid]:not(:has([hidden])) > .work-tile:last-child:nth-child(odd) {grid-column:1/-1}
+  .gallery .works[data-view=grid] > .last-single .tile-visual,
   .gallery .works[data-view=grid]:not(:has([hidden])) > .work-tile:last-child:nth-child(odd) .tile-visual {aspect-ratio:2.16}
   .gallery .works[data-view=grid] .tile-visual .media-xp-display img {object-fit:contain}
 }

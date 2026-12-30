@@ -65,7 +65,13 @@
    }
    measure();
    window.addEventListener('scroll',queue,{passive:true});
-   window.addEventListener('resize',measure);
+   let width=window.innerWidth;
+   window.addEventListener('resize',()=>{
+     // A mobile toolbar moving changes viewport height, not the reel margins.
+     if(width===window.innerWidth&&mobile.matches)return;
+     width=window.innerWidth;
+     measure();
+   },{passive:true});
    window.addEventListener('pageshow',measure);
    if('ResizeObserver'in window)new ResizeObserver(measure).observe(opening);
    reduced.addEventListener('change',measure);
@@ -100,6 +106,7 @@
    const denied=error=>{
      if(id!==request||error?.name==='AbortError')return;
      blocked=true;
+     toggle.classList.add('play-blocked');
      video.autoplay=false;
      label(false);
    };
@@ -108,11 +115,13 @@
  video.addEventListener('playing',()=>{
    if(!inView()||paused){video.pause();return}
    blocked=false;
+   toggle.classList.remove('play-blocked');
    video.classList.add('ready');
    label(true);
  });
  video.addEventListener('pause',()=>label(false));
  video.addEventListener('error',()=>{
+   request++;
    failed=true;
    video.classList.remove('ready');
    toggle.hidden=true;
@@ -147,6 +156,11 @@
  window.addEventListener('pagehide',()=>{away=true;play()});
  window.addEventListener('pageshow',()=>{away=false;play()});
  reduced.addEventListener('change',()=>{paused=reduced.matches;play()});
- mobile.addEventListener('change',()=>{failed=false;toggle.hidden=false;play()});
+ mobile.addEventListener('change',()=>{
+   failed=false;blocked=false;toggle.hidden=false;
+   // A previous rendition must not stay frozen over the poster while paused.
+   video.classList.remove('ready');
+   play();
+ });
  play();
 })();

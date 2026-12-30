@@ -92,7 +92,7 @@ if(brief){
    if(val('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))){
     report.textContent=t('Проверьте адрес электронной почты.','Check your email address.');brief.elements.email.focus();return
    }
-   if(!task){report.textContent=t('Опишите задачу.','Please describe your project.');return}
+   if(!task){report.textContent=t('Опишите задачу.','Please describe your project.');brief.elements.task.focus();return}
    if(!(phone.startsWith('@')?phone.length>=3:phone.replace(/\D/g,'').length>=7)){
     report.textContent=t('Проверьте телефон или укажите @telegram.','Please enter your phone number or Telegram handle.');brief.elements.contact.focus();return
    }
@@ -100,6 +100,13 @@ if(brief){
    const names=Array.from(brief.querySelectorAll('[name=service]:checked'),i=>i.dataset.name);
    const payload={name:val('name'),phone,email:val('email'),budget:val('budget')||'Не указан',website:val('website'),
     about:[names.join(', '),subject.dataset.value||'',task,val('deadline')?t('Срок — ','Deadline — ')+val('deadline'):''].filter(Boolean).join('\n')};
+   // Do not discard edits made while an earlier version of the brief was in flight.
+   let edited=false;
+   const markEdited=()=>{edited=true};
+   brief.addEventListener('input',markEdited);
+   brief.addEventListener('change',markEdited);
+   const clear=q('.clear-ref',subject);
+   clear?.addEventListener('click',markEdited);
    send.disabled=true;report.textContent=t('Отправляем…','Sending…');
    let cancel=new AbortController(),timer=setTimeout(()=>cancel.abort(),20000);
    try{
@@ -110,10 +117,20 @@ if(brief){
     });
     if(!res.ok||!(await res.json()).success)throw Error('delivery');
     goal('request_sent');report.textContent=t('Заявка отправлена. Спасибо!','Thank you. Your request was sent.');
-    brief.reset();q('.clear-ref',subject)?.click();
-    brief.dispatchEvent(new CustomEvent('pyx:brief-sent'));
+    if(edited){
+     report.textContent=t('Заявка отправлена. Последние правки остались в форме и не вошли в заявку.','Request sent. Your latest changes are still in the form and were not submitted.');
+    }else{
+     brief.reset();clear?.click();
+     brief.dispatchEvent(new CustomEvent('pyx:brief-sent'));
+    }
    }catch{report.textContent=t('Отправку не удалось подтвердить. Сохраните бриф и свяжитесь с нами по почте или в Telegram.','We could not confirm delivery. Please use the message option below to reach us by email or Telegram.')}
-   finally{clearTimeout(timer);send.disabled=false}
+   finally{
+    clearTimeout(timer);
+    brief.removeEventListener('input',markEdited);
+    brief.removeEventListener('change',markEdited);
+    clear?.removeEventListener('click',markEdited);
+    send.disabled=false;
+   }
   });
  }
 }
@@ -147,6 +164,9 @@ if(language){
    const observer=new ResizeObserver(fit);
    [header,...sides].forEach(el=>observer.observe(el));
  }
- addEventListener('resize',fit,{passive:true});
+ let frame=0;
+ addEventListener('resize',()=>{
+   if(!singleColumn.matches&&!frame)frame=requestAnimationFrame(()=>{frame=0;fit()});
+ },{passive:true});
  fit();
 })();

@@ -21,6 +21,7 @@ function servicesOpen(open,byHover=false){
   trigger.setAttribute('aria-expanded',String(open));
 }
 function menuOpen(open){
+  if(open&&!isOpen(burger))nav.scrollTop=0;
   nav.classList.toggle('active',open);
   burger.setAttribute('aria-expanded',String(open));
   if(!open)servicesOpen(false);
@@ -47,11 +48,13 @@ drop.addEventListener('pointerleave',e=>{
 drop.addEventListener('focusout',e=>{if(e.relatedTarget&&!drop.contains(e.relatedTarget))servicesOpen(false)});
 compact.addEventListener('change',()=>menuOpen(false));
 window.addEventListener('pageshow',()=>menuOpen(false));
+window.addEventListener('pagehide',()=>menuOpen(false));
 document.addEventListener('focusin',e=>{
   if(isOpen(burger)&&e.target!==burger&&!nav.contains(e.target))menuOpen(false);
   else if(isOpen(trigger)&&!drop.contains(e.target))servicesOpen(false);
 });
 document.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
   if(!drop.contains(e.target))servicesOpen(false);
   if(!e.target.closest('.head')||e.target.closest('a'))menuOpen(false);
 });
@@ -74,22 +77,26 @@ if(gallery){
     press(filters,selected);
     press(views,layout);
     gallery.dataset.view=layout.dataset.layout;
-    let count=0;
+    let count=0,last=null;
     for(const tile of tiles){
       tile.hidden=key!=='all'&&!tile.dataset.tags.split(' ').includes(key);
-      if(!tile.hidden)count++;
+      tile.classList.remove('last-single');
+      if(!tile.hidden){count++;last=tile}
     }
+    if(count%2===1&&selectedView==='grid')last.classList.add('last-single');
     one('#results').textContent=(isEn?'Projects shown — ':'Показано проектов — ')+count;
     if(save){
       if(key==='all')u.searchParams.delete('type');else u.searchParams.set('type',key);
       if(layout===views[0])u.searchParams.delete('view');else u.searchParams.set('view',layout.dataset.layout);
-      if(u.href!==location.href){try{history.replaceState(null,'',u.href)}catch{ /* Local copies may restrict history. */ }}
+      if(u.href!==location.href){try{history.replaceState(history.state,'',u.href)}catch{ /* Local copies may restrict history. */ }}
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&gallery.animate)gallery.animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0px)'}],{duration:270,easing:'ease-out'});
     }
     const langLink=one('a.language');
     if(langLink){const target=new URL(langLink.href);target.search=u.search;langLink.href=target.href}
   };
   filters.forEach(button=>button.addEventListener('click',()=>apply(true,button.dataset.filter)));
+  arrowChoice(filters,button=>apply(true,button.dataset.filter));
+  arrowChoice(views,button=>apply(true,null,button.dataset.layout));
   views.forEach(button=>button.addEventListener('click',()=>apply(true,null,button.dataset.layout)));
   window.addEventListener('popstate',()=>apply());
   window.addEventListener('pageshow',event=>{if(event.persisted&&location.protocol!=='file:')apply()});
@@ -106,24 +113,46 @@ for(const link of directory){
   link.addEventListener('focus',select);
 }
 
+// Keep independent example controls in sync with history and the language link.
+function saveChoice(key,value){
+  const u=new URL(location.href);
+  u.searchParams.set(key,value);
+  if(u.href!==location.href)try{history.replaceState(history.state,'',u.href)}catch{}
+  const language=one('a.language');
+  const target=new URL(language.href);
+  target.searchParams.set(key,value);
+  language.href=target.href;
+}
+function restoreChoice(key,buttons,field,select){
+  const initial=buttons.find(b=>b.getAttribute('aria-pressed')==='true')||buttons[0];
+  const restore=()=>{
+    const value=new URLSearchParams(location.search).get(key);
+    select(buttons.find(b=>b.dataset[field]===value)||initial);
+  };
+  restore();
+  window.addEventListener('popstate',restore);
+  window.addEventListener('pageshow',e=>{if(e.persisted&&location.protocol!=='file:')restore()});
+}
+function arrowChoice(buttons,choose){
+  buttons.forEach((button,i)=>button.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const next=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+buttons.length+(e.key==='ArrowRight'?1:-1))%buttons.length;
+    choose(buttons[next]);
+    buttons[next].focus({preventScroll:true});
+  }));
+}
 for(const demo of all('[data-demo]')){
   const buttons=all('[data-screen]',demo),panels=all('[data-panel]',demo);
   const selectScreen=button=>{
     press(buttons,button);
     for(const panel of panels)panel.hidden=panel.dataset.panel!==button.dataset.screen;
   };
-  buttons.forEach(button=>button.addEventListener('click',()=>{
-    selectScreen(button);
-    const url=new URL(location.href);
-    url.searchParams.set('screen',button.dataset.screen);
-    try{history.replaceState(history.state,'',url)}catch{}
-    const language=one('a.language'),target=new URL(language.href);
-    target.search=url.search;
-    language.href=target.href;
-  }));
-  const screen=new URLSearchParams(location.search).get('screen');
-  const initial=buttons.find(b=>b.dataset.screen===screen);
-  if(initial)selectScreen(initial);
+  const choose=button=>{selectScreen(button);saveChoice('screen',button.dataset.screen)};
+  buttons.forEach(button=>button.addEventListener('click',()=>choose(button)));
+  arrowChoice(buttons,choose);
+  restoreChoice('screen',buttons,'screen',selectScreen);
 }
 const viewer=one('#lightbox');
 const bigImage=one('img',viewer);
@@ -133,7 +162,11 @@ for(const button of all('[data-zoom]'))button.addEventListener('click',()=>{
   bigImage.alt=one('img',button).alt;
   if(!viewer.open)viewer.showModal();
 });
-viewer.addEventListener('close',()=>bigImage.removeAttribute('src'));
+viewer.addEventListener('close',()=>{
+  if(!viewer.open)bigImage.removeAttribute('src');
+});
+// If the full file is unavailable, the original preview stays usable.
+bigImage.addEventListener('error',()=>{if(viewer.open)viewer.close()});
 bigImage.onclick=()=>viewer.close();
 all('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{
   if(e.target!==dialog)return;
@@ -165,7 +198,16 @@ if(form){
     language.href=target.href;
   };
   syncService();
-  list.forEach(input=>input.addEventListener('change',syncService));
+  list.forEach(input=>input.addEventListener('change',()=>{
+    syncService();
+    // Only the service identifiers are shareable. Never put contact fields in the URL.
+    const u=new URL(location.href),target=new URL(one('a.language').href);
+    for(const key of ['service','scope','case']){
+      u.searchParams.delete(key);
+      target.searchParams.getAll(key).forEach(v=>u.searchParams.append(key,v));
+    }
+    if(u.href!==location.href)try{history.replaceState(history.state,'',u.href)}catch{}
+  }));
   window.addEventListener('hashchange',syncService);
   window.addEventListener('popstate',syncService);
   window.addEventListener('pageshow',syncService);
@@ -179,10 +221,12 @@ if(form){
   const dialog=one('#draft'),message=one('#message'),status=one('#copy-status');
   const toEmail=one('#mail-draft'),toTelegram=one('#tg-draft');
   const updateLinks=()=>{
-    const draft=encodeURIComponent(message.value);
+    const draft=encodeURIComponent(message.value.toWellFormed?.()??message.value);
     toEmail.href='mailto:'+toEmail.dataset.email+'?subject='+encodeURIComponent(isEn?'Project enquiry for PYX Studio':'Обсудить проект с PYX Studio')+'&body='+draft;
     toTelegram.href='https://t.me/'+toTelegram.dataset.telegram+'?text='+draft;
-    status.textContent='';
+    status.textContent=toEmail.href.length>2000
+      ?(isEn?'Long message. Copy it before opening your email app in case the text gets cut off.':'Длинный бриф. Скопируйте его перед открытием почты, чтобы не потерять часть текста.')
+      :'';
   };
   message.addEventListener('input',updateLinks);
   one('[data-close]',dialog).addEventListener('click',()=>{
@@ -239,50 +283,55 @@ if(form){
 // Переключатели примеров. Каждый блок независим от остальных.
 for(const section of all('[data-example]')){
  const buttons=all('[data-pick]',section);
- for(const button of buttons)button.addEventListener('click',()=>{
+ const choose=button=>{
    press(buttons,button);
    for(const panel of all('[data-variant]',section))panel.hidden=panel.dataset.variant!==button.dataset.pick;
- });
+ };
+ buttons.forEach(button=>button.addEventListener('click',()=>choose(button)));
+ arrowChoice(buttons,choose);
 }
 for(const section of all('[data-doc]')){
  const paper=one('.media-arh-page',section),buttons=all('[data-top]',section);
  const pos=(b,width)=>Number(b.dataset.top)*width;
+ let requested=null;
  const refresh=()=>{
    const limit=paper.scrollHeight-paper.clientHeight;
    const top=paper.scrollTop,width=paper.clientWidth;
-   const hit=limit>0&&top>=limit-2?buttons[buttons.length-1]:buttons.reduce((last,b)=>pos(b,width)<=top+12?b:last,buttons[0]);
-   press(buttons,hit||buttons[0]);
+   const bottom=limit>0&&top>=limit-2;
+   // On a tall phone several lower sections can be visible at the same scroll limit.
+   const hit=bottom?(requested&&pos(requested,width)>=limit-2?requested:buttons[buttons.length-1])
+     :buttons.reduce((last,b)=>pos(b,width)<=top+12?b:last,buttons[0]);
+   press(buttons,hit);
  };
  for(const button of buttons)button.addEventListener('click',()=>{
-    const dest=pos(button,paper.clientWidth);
+    requested=button;
+    const dest=Math.min(pos(button,paper.clientWidth),Math.max(0,paper.scrollHeight-paper.clientHeight));
     paper.scrollTo({top:dest,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     press(buttons,button);
  });
  let frame=0;
  const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;refresh()})};
+ for(const event of ['wheel','touchstart','pointerdown','keydown']){
+   paper.addEventListener(event,()=>{requested=null},{passive:true});
+ }
  paper.addEventListener('scroll',schedule,{passive:true});
- window.addEventListener('resize',schedule);
+ if('ResizeObserver' in window)new ResizeObserver(schedule).observe(paper);
+ else window.addEventListener('resize',schedule);
 }
 
 // Choose a case without leaving the service page.
 for(const stage of all('[data-showcase]')){
  const options=all('[data-choose]',stage);
- const activate=(button,focus=false)=>{
+ const activate=button=>{
    const id=button.dataset.choose;
    press(options,button);
    for(const scene of all('[data-scene]',stage))scene.hidden=scene.dataset.scene!==id;
    for(const cover of all('[data-ambient]',stage))cover.hidden=cover.dataset.ambient!==id;
-   if(focus)button.focus({preventScroll:true});
  };
- options.forEach((button,i)=>{
-   button.addEventListener('click',()=>activate(button));
-   button.addEventListener('keydown',e=>{
-    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-    e.preventDefault();
-    let next=e.key==='Home'?0:e.key==='End'?options.length-1:(i+options.length+(e.key==='ArrowRight'?1:-1))%options.length;
-    activate(options[next],true);
-   });
- });
+ const choose=button=>{activate(button);saveChoice('preview',button.dataset.choose)};
+ options.forEach(button=>button.addEventListener('click',()=>choose(button)));
+ arrowChoice(options,choose);
+ restoreChoice('preview',options,'choose',activate);
 }
 // On a touchscreen, show one pass while the cover is in view. Taps still open the case.
 if('IntersectionObserver' in window&&matchMedia('(hover:none) and (prefers-reduced-motion:no-preference)').matches){

@@ -11,7 +11,7 @@
   {name:'Beam Mini',amount:7900,use:t('Чтение','Reading'),match:/beam|читать|почита|читаю|чтен|книг|книж|прикроват|перед сном|read|book|bedside/i,
    reason:t('Поворотный плафон направит свет на книгу. Для чтения у кровати поверните его к странице.','The shade tilts to focus light on a book. Point it at the page for bedtime reading.'),
    spec:t('Настольная лампа · 2 700 К · поворотный плафон · красный корпус','Table lamp · 2,700 K · adjustable shade · red finish')},
-  {name:'Line 60',amount:9900,use:t('Рабочий стол','Desk work'),match:/line|офис|работ|урок|монитор|стол|уч[её]б|письм|компьют|work|office|study|desk|computer|homework/i,
+  {name:'Line 60',amount:9900,use:t('Рабочий стол','Desk work'),match:/line|офис|работ|рабоч|урок|монитор|стол|уч[её]б|письм|компьют|work|office|study|desk|computer|homework/i,
    reason:t('Широкая световая полоса накрывает клавиатуру и блокнот. Яркость можно менять.','A wide beam covers the keyboard and a notebook together. Brightness is adjustable.'),
    spec:t('Настольная лампа · 4 000 К · регулировка яркости · ширина 60 см','Desk lamp · 4,000 K · dimmable · 60 cm wide')},
   {name:'Halo',amount:5900,use:t('Мягкий свет','Soft light'),match:/halo|мягк|уют|отдых|диван|гостин|фонов|спальн|ночник|вечер|рассеян|soft|living|cosy|cozy|ambient|bedroom|sofa|relax/i,
@@ -28,7 +28,7 @@
    const n=Number(m[1].replace(',','.'));
    if(!Number.isFinite(n))continue;
    if(m[2]&&!(n>=1000&&/^[кk]$/.test(m[2])))return Math.round(n*1000);
-   if(m[2]||/^(?:см|мм|вт|люмен|ламп|штук|pcs|cm|mm|watt|lumens|lights|lamps)/.test(after))continue;
+   if(m[2]||/^(?:см|мм|вт|люмен|лм|ламп|штук|шт|pcs|cm|mm|watt|lumens|lights|lamps|lm\b|w\b)/.test(after))continue;
    if(/(?:руб|₽|бюджет|до|за|дешевле|under|budget|up to|less than|rub)\s*[:=]?\s*$/.test(before)||/^(руб|₽|roubl|rubl|rub)/.test(after))return Math.round(n);
    if(n>=100)bare=Math.round(n);
   }
@@ -74,11 +74,11 @@
    }else if(/достав|привез|курьер|delivery|deliver|shipping/i.test(query)){
     heading=t('Доставка','Delivery');
     body=t('Курьер по городу доставит заказ за два рабочих дня после оплаты. Для других адресов срок уточнит консультант.','City delivery takes two business days from payment. Ask a consultant about other locations.');
-   }else if(/скидк|гарант|оптом|возвр|наличи|бел[ыао]|black|white|discount|stock|warranty|return/i.test(query)){
+   }else if(/скидк|гарант|оптом|возвр|наличи|бел[ыао]|черн[ыао]|black|white|discount|stock|warranty|return/i.test(query)){
     pending=last;
     heading=t('Уточним у консультанта','An advisor can check');
     body=t('Этих сведений в каталоге нет. Я добавил вопрос в сводку для менеджера.','The catalogue does not cover this. I added your question to the advisor summary.');
-   }else if(found<0&&budget===null&&!/любой бюджет|без лимита|без ограничений|no limit|any budget|характеристик|параметр|цен[ауые]|стоит|стоимост|specs|price|how much|cost/i.test(query)){
+   }else if(found<0&&budget===null&&!/любой бюджет|без лимита|без ограничений|no limit|any budget|характеристик|параметр|цен[ауые]|стоит|стоимост|почём|почем|specs|price|how much|cost/i.test(query)){
     pending=last;
     heading=t('Не нашёл ответа в каталоге','No match in the catalogue');
     body=t('Я подбираю свет для чтения, работы или отдыха. Вопрос сохранён в сводке для консультанта.','I can help with reading, desk or ambient lighting. Your question is in the advisor summary.');

@@ -62,7 +62,7 @@ h3,summary{font-size:var(--bigger);font-weight:500;line-height:1.25;letter-spaci
 .burger,.mobile-faq{display:none}
 /* Портфолио */
 .toolbar{justify-content:space-between;gap:1.25rem;margin-bottom:clamp(1.875rem,2.95vw,3.55rem)}
-.switch{gap:.42rem;margin-right:-.45rem}
+.switch{gap:.42rem;margin-right:-.45rem;flex:none}
 .view{color:#777b7b;display:grid;place-items:center;width:2.55em;height:2.55em}
 .view svg{width:1.36em;height:1.36em}
 .view[aria-pressed=true]{color:white}
@@ -226,13 +226,13 @@ textarea{resize:vertical;min-height:6rem}
 .input-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2em;width:100%}
 .form-detail,.draft-inner p{font-size:var(--caption);color:var(--muted)}
 body:has(dialog[open]){overflow:hidden}
-dialog{background:var(--bg);color:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:0;max-width:min(94vw,46rem);max-height:91dvh}
+dialog{background:var(--bg);color:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:0;max-width:min(94vw,46rem);max-height:91vh;max-height:91dvh}
 dialog::backdrop{background:#050807d9;backdrop-filter:blur(8px)}
 .draft-inner{padding:clamp(1.25rem,3.8vw,3rem)}
 .draft-inner h2{padding-right:2.4rem}
 dialog{overscroll-behavior:contain}
 .draft-inner h2{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:.5em}
-.draft-inner .pill{font-size:1rem}
+.draft-inner .pill{font-size:1rem;max-width:100%;white-space:normal}
 #message{padding:1em;width:100%;border:1px solid var(--line);margin:1em 0;font-size:1rem;line-height:1.55;border-radius:.3em}
 #copy{font-size:1rem;margin-left:.4em}
 #copy-status{margin-top:1em}
@@ -240,8 +240,8 @@ dialog{overscroll-behavior:contain}
 .x-close:before,.x-close:after{content:'';position:absolute;width:55%;height:2px;background:currentColor;transform:rotate(45deg)}
 .x-close:after{transform:rotate(-45deg)}
 .x-close:hover{background:var(--hot)}
-.lightbox{border:none;max-width:95vw;max-height:95dvh}
-.lightbox>img{display:block;max-height:95dvh;max-width:95vw;object-fit:contain;cursor:zoom-out;background:#f8f8f8}
+.lightbox{border:none;max-width:95vw;max-height:95vh;max-height:95dvh}
+.lightbox>img{display:block;max-height:95vh;max-height:95dvh;max-width:95vw;object-fit:contain;cursor:zoom-out;background:#f8f8f8}
 /* Подвал */
 footer{margin-top:var(--section);padding-bottom:clamp(2rem,4vw,5rem)}
 .closing{padding:clamp(2.6rem,4.7vw,5.6rem) 0 clamp(5rem,9vw,11rem);border-top:1px solid #656766}
@@ -278,7 +278,7 @@ footer{margin-top:var(--section);padding-bottom:clamp(2rem,4vw,5rem)}
 @media(max-width:975px){
  .head{display:flex;justify-content:space-between}
  .side>.nav-link{display:none}
- .navigation{display:none;position:absolute;top:100%;left:0;right:0;background:#111414;max-height:calc(100dvh - var(--bar));height:auto;padding:.45rem calc((100vw - var(--shell))/2) 1.5rem;overflow:auto;box-shadow:0 12px 12px #0001;border-bottom:1px solid var(--line)}
+ .navigation{display:none;position:absolute;top:100%;left:0;right:0;background:#111414;max-height:calc(100vh - var(--bar));max-height:calc(100dvh - var(--bar));height:auto;padding:.45rem calc((100vw - var(--shell))/2) 1.5rem;overflow:auto;box-shadow:0 12px 12px #0001;border-bottom:1px solid var(--line)}
  .navigation.active,.mobile-faq{display:block}
  .burger{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;width:44px;height:44px;margin-right:-7px}
  .burger span{width:28px;height:2px;background:currentColor;transition:transform .25s}
@@ -288,9 +288,9 @@ footer{margin-top:var(--section);padding-bottom:clamp(2rem,4vw,5rem)}
  .navigation>.nav-link,.mobile-faq,.drop{border-top:1px solid var(--line)}
  .drop{display:block;height:auto}
  .drop-label{height:auto;justify-content:space-between;padding:0}
- .chevron{width:44px;margin:0;padding:0}
+ .chevron{width:44px;flex:none;margin:0;padding:0}
  .dropbox{transform:none;position:static;border:0;padding:.1em 0 .7em;min-width:auto;font-size:1rem}
- .dropbox a{padding:.6em 0;min-height:44px}
+ .dropbox a{padding:.6em 0;min-height:44px;overflow-wrap:anywhere}
  .navigation{overscroll-behavior:contain;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}
  .filters{gap:.58rem}
  .filters .pill,.jump .pill{font-size:.875rem;padding:.89em 1em}
@@ -329,9 +329,6 @@ footer{margin-top:var(--section);padding-bottom:clamp(2rem,4vw,5rem)}
  .side{gap:.9rem}
  .connect{font-size:.875rem;padding:.65em 1.22em}
  .display{font-size:var(--size);margin:2.9rem 0 2rem -.043em}
- .gallery .display{font-size:12vw;letter-spacing:0}
- .switch{bottom:calc(100% + 1.93rem);margin-right:-.35rem}
- .switch button{height:2.4em;width:2.4em}
  .switch button svg{width:1.14em;height:1.14em}
  .toolbar{margin-bottom:1.65rem}
  .pills{gap:.5rem}
@@ -343,7 +340,7 @@ footer{margin-top:var(--section);padding-bottom:clamp(2rem,4vw,5rem)}
  .tile-caption p,.image-legend span,.meta,.topic{font-size:.92rem}
  .works[data-view="list"] .work-tile{grid-template-columns:28% minmax(0,1fr);padding-block:1.08rem}
  .works[data-view="list"] h2{font-size:clamp(1.1rem,5vw,1.65rem)}
- .works[data-view="list"] .tile-caption{flex-direction:column;align-items:flex-start;gap:.32rem}
+ .works[data-view="list"] .tile-caption{min-width:0;flex-direction:column;align-items:flex-start;gap:.32rem}
  .works[data-view="list"] .tile-caption p{font-size:.86rem}
  .works[data-view="list"] .tile-visual{aspect-ratio:1.24}
  .case-intro,.about-intro,.case-row,.demo-panel,.next-work,.split,.service-directory,.service-lead,.contact-grid{grid-template-columns:100%;gap:1.6rem}
@@ -413,8 +410,6 @@ footer{margin-top:var(--section);padding-bottom:clamp(2rem,4vw,5rem)}
  .filters button:nth-child(4){order:3}
  .filters button:nth-child(5){order:4}
  .pill.connect{padding-inline:1.18em;min-height:36px}
- .switch button{width:2.2rem}
- .switch{bottom:calc(100% + 1.84rem)}
  .closing h2 br{display:none}
  .display:not(.gallery .display):not(.contacts-title):not(.service-title):not(.case-title){font-size:16.5vw}
  .service-title{letter-spacing:-.019em}
@@ -424,9 +419,7 @@ footer{margin-top:var(--section);padding-bottom:clamp(2rem,4vw,5rem)}
  .side{gap:.43rem}
  .brand{width:4.9rem}
  .display{letter-spacing:0}
- .gallery .display{font-size:11.2vw}
  .pill.connect{padding-inline:.95em}
- .switch button{width:2.1rem}
  .filters button:nth-child(3){order:initial}
  .facts{font-size:.875rem;gap:.6rem}
  .draft-inner .pills{gap:.66rem}

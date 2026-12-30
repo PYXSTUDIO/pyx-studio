@@ -4,8 +4,7 @@ const form=document.querySelector('#studio-form'), section=document.querySelecto
 if(!form||!section)return;
 const status=document.querySelector('#studio-status'),key='pyx.studio.editor.1';
 const studio=window.PYX_STUDIO||{};
-const projects={miracon:'Miracon',arh:'ARH','nastoyashchiy-pozitiv':'Настоящий позитив',xport:'XPORT',iceflow:'ICEFLOW','mario-mikke':'Mario Mikke',sloi:'SLOI'};
-const packages={websites:['Сайт одного дома','Каталог застройщика','Интернет-магазин','Лендинг','Корпоративный сайт'],style_logo:['Логотип','Фирменный стиль','Брендбук'],ux_ui:['Аудит интерфейса','Прототип и дизайн','Дизайн-система'],automation:['ИИ-ассистенты','Чат-боты','Интеграции с CRM и 1С','Автоматизация процессов','ИИ для бизнеса'],packages:['Дизайн упаковки','Линейка товаров','Дизайн этикетки']};
+const {projects,packages}=JSON.parse(form.dataset.catalogue);
 const groups=[
  ['О студии',[['member','Имя и роль ведущего проекта'],['bio','Обращение к клиенту'],['team','Команда и роли'],['partners','Сотрудничество с партнёрами — имя, проект и роль студии']]],
  ['Отзывы клиентов',Array.from({length:3},(_,n)=>[['by'+(n+1),'Автор и компания '+(n+1)],['quote'+(n+1),'Согласованный отзыв '+(n+1)]]).flat()],
@@ -24,7 +23,7 @@ function add(parent,tag,txt='',cls=''){
 }
 function build(){
  container.replaceChildren();
- const portrait=add(container,'label','','field');add(portrait,'span','Фото для страницы «О нас» до 750 КБ');
+ const portrait=add(container,'label','','field');add(portrait,'span','Фото для страницы «О студии» до 750 КБ');
  const file=add(portrait,'input');file.type='file';file.accept='image/jpeg,image/png,image/webp';
  const thumb=add(container,'img');thumb.width=135;thumb.hidden=!data.photo;
  if(data.photo)thumb.src=data.photo;
