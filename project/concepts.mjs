@@ -1,3 +1,4 @@
+import {workshop} from './workshop.mjs';
 import {collection,applications} from './collection.mjs';
 // The brief, presentation and result share a single bilingual case record.
 export const dictionary={},concepts={},conceptProof={},conceptAlts={},conceptDims={};
@@ -202,4 +203,78 @@ Object.assign(dictionary,{
  'Автоматизация · Концепт':'Automation · Concept',
  'Графика фестиваля на афишах и пропусках':'Festival graphics for posters and passes',
  'Редактор глав подкаста с таймкодами':'Podcast chapter editor with timestamps'
+});
+
+// These plates retain their original framing. Store their true sizes for layout and srcset.
+workshop(add,(id,description,credit)=>{
+ const scene=id+'-scene',alt=t(description);
+ conceptAlts[scene]=alt;
+ dictionary['Увеличить изображение. '+alt]='Enlarge image. '+dictionary[alt];
+ Object.assign(concepts[id],{scene,caption:t(credit),workshop:true});
+});
+Object.assign(conceptDims,{
+ "katok.webp": [941, 549
+],
+ "katok-detail.webp": [941, 552
+],
+ "katok-scene.webp": [941, 553
+],
+ "krosh.webp": [941, 551
+],
+ "krosh-detail.webp": [941, 551
+],
+ "krosh-scene.webp": [941, 552
+],
+ "iskra.webp": [941, 551
+],
+ "iskra-detail.webp": [941, 552
+],
+ "iskra-scene.webp": [941, 551
+],
+ "pik.webp": [941, 551
+],
+ "pik-detail.webp": [941, 551
+],
+ "pik-scene.webp": [941, 552
+],
+ "mys.webp": [1440, 852
+],
+ "mys-detail.webp": [941, 549
+],
+ "mys-scene.webp": [941, 553
+],
+ "spur.webp": [1440, 852
+],
+ "spur-detail.webp": [941, 552
+],
+ "spur-scene.webp": [941, 552
+],
+ "depo.webp": [1440, 852
+],
+ "depo-detail.webp": [941, 552
+],
+ "depo-scene.webp": [941, 553
+],
+ "flux.webp": [1440, 852
+],
+ "flux-detail.webp": [941, 551
+],
+ "flux-scene.webp": [941, 552
+],
+ "rama.webp": [1440, 852
+],
+ "rama-detail.webp": [941, 552
+],
+ "rama-scene.webp": [941, 552
+],
+ "loft.webp": [1440, 852
+],
+ "loft-detail.webp": [941, 551
+],
+ "loft-scene.webp": [941, 553
+]
+});
+Object.assign(dictionary,{
+ 'Семейство этикеток с вулканом и шкалой остроты':'A family of labels with a volcano and heat scale',
+ 'Планировка и виды из комнат дома на скалах':'Floor plan and views from a cliff house'
 });

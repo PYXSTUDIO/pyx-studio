@@ -309,6 +309,6 @@ export function detail(key,i,api){
    <div><p>${o.prep}</p>${faqs([[o.q,o.answer]],'question')}</div>
   </section>
  </article>
- ${api.related(key,o.id,true)}
+ ${api.related(key,o.id,true,o.slug)}
  ${nextRows('Другие услуги',others.concat([['/'+key+'/',s.name],['/services/','Все услуги']]))}`;
 }

@@ -181,7 +181,7 @@ ${meta()}
 <link rel="stylesheet" href="/pyx-assets/revision.css?v=27">
 <link rel="stylesheet" href="/pyx-assets/mobile.css?v=27">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
-${study?'<link rel="stylesheet" href="/pyx-assets/studies.css"><script defer src="/pyx-assets/studies.js"></script>':''}
+${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=29"><script defer src="/pyx-assets/studies.js?v=29"></script>':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=27">
 ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"></script>':''}
@@ -272,10 +272,19 @@ render('services','Услуги','Делаем сайты, проектируе�
  ['Хочу автоматизировать работу с клиентами','Покажите на одном примере, как приходит заявка и что делает менеджер. Разберём, где поможет чат-бот, а где достаточно связать форму с CRM.'],
  ['Обновляем существующий продукт','Пришлите ссылку или фотографии. Обсудим, что хорошо работает, а где есть трудности. Иногда достаточно изменить один сценарий покупки или доработать этикетку.']
  ])}</section>`,{cta:'Расскажите, что вы планируете'});
-function related(key,featured,onlyNew=false){
+// Put the most relevant examples first on each specialist service route.
+const examplesByTopic={
+ property:['mys','talve'], developer:['mys','miracon'], store:['spur','velin'],landing:['spur','brum'],corporate:['mys','brum'],
+ logo:['krosh','kern'],identity:['katok','krosh'],brandbook:['katok','volna'],
+ audit:['depo','kadr'],prototype:['flux','depo'],'design-system':['flux','rif'],
+ product:['iskra','tala'],range:['pik','nori'],label:['iskra','pik'],
+ assistants:['loft','echo'],chatbots:['rama','loft'],integrations:['loft','inko'],workflows:['loft','inko'],'business-ai':['rama','echo']
+};
+function related(key,featured,onlyNew=false,topic=''){
  const more=Object.entries(projects).filter(([id,p])=>p.tags.includes(key)&&id!==featured&&(!onlyNew||concepts[id]));
- // Show each pair together on its service page, preserving the order of earlier work.
- more.sort(([,a],[,b])=>Number(!!b.scene)-Number(!!a.scene));
+ const first=examplesByTopic[topic]||[];
+ const priority=([id,p])=>first.includes(id)?first.indexOf(id):p.workshop?2:p.scene?3:4;
+ more.sort((a,b)=>priority(a)-priority(b));
  if(!more.length)return '';
  return `<section class="section study-references"><h2>${key==='automation'&&!featured?'Проекты':'Ещё проекты'}</h2><div class="works">${more.map(([id,p])=>tile(id,p,2)).join('')}</div></section>`
 }

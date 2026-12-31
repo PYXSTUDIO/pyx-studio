@@ -4,8 +4,10 @@ import {projects,articles,services} from './content.mjs';
 import {choice} from './details.mjs';
 
 const highlights=['arh','mario-mikke','nastoyashchiy-pozitiv','xport'];
-const selection=['mario-mikke','volna','echo','arh','iceflow','nastoyashchiy-pozitiv','xport','sloi','miracon','talve'];
+const selection=['mario-mikke','mys','iskra','volna','echo','arh','iceflow','nastoyashchiy-pozitiv','xport','sloi','miracon','talve'];
 const captions={
+ mys:['Веб-разработка · Концепт','Планировка и виды из комнат дома на скалах'],
+ iskra:['Упаковка · Концепт','Семейство этикеток с вулканом и шкалой остроты'],
  volna:['Брендинг · Концепт','Графика фестиваля на афишах и пропусках'],
  echo:['Автоматизация · Концепт','Редактор глав подкаста с таймкодами'],
  'mario-mikke':['Интернет-магазин','Выбор трикотажа по цвету, размеру и составу'],

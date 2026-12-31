@@ -11,10 +11,15 @@ const pages=new Map();
 const studies=Object.entries(projects).filter(([,p])=>p.scene);
 for(const category of Object.keys(groups)){
  const pair=studies.filter(([,p])=>p.tags.includes(category));
- assert.equal(pair.length,2,category+' new portfolio pair');
+ assert.equal(pair.filter(([,p])=>p.workshop).length,2,category+' new portfolio pair');
+ assert.equal(pair.filter(([,p])=>!p.workshop).length,2,category+' previous portfolio pair');
  for(const lang of ['','en/']){
   const service=readFileSync(join(root,lang,category,'index.html'),'utf8');
   const gallery=readFileSync(join(root,lang,'projects/index.html'),'utf8');
+  for(const {slug} of groups[category]){
+   const detail=readFileSync(join(root,lang,category,slug,'index.html'),'utf8');
+   for(const [id] of pair)assert(detail.includes('/projects/'+id+'/'),slug+' missing '+id);
+  }
   for(const [id,p] of pair){
    for(const page of [service,gallery])assert(page.includes('href="/'+lang+'projects/'+id+'/" data-tags="'+category+'"'),id+' missing from gallery');
    const article=readFileSync(join(root,lang,'projects',id,'index.html'),'utf8');
@@ -96,7 +101,7 @@ for(const name of globSync('**/*.html',{cwd:root})){
  }
  if(home){
   const cards=[...html.matchAll(/<a class="work-tile(?: wide-work)?" href="([^"]+)"/g)];
-  assert.equal(new Set(cards.map(m=>m[1])).size,10,name+' featured selection');
+  assert.equal(new Set(cards.map(m=>m[1])).size,12,name+' featured selection');
   assert.equal(count(html.match(/class="work-tile wide-work"/g)||[]),2,name+' wide covers');
   const homeFAQ=html.match(/<section[^>]*id="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert(homeFAQ,name+' home FAQ');

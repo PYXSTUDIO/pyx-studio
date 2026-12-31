@@ -209,8 +209,9 @@ const originalProjects = {
 };
 
 const galleryOrder=[
- 'volna','velin','arh','nori','rif','mario-mikke','echo','iceflow','tala','kadr',
- 'talve','kern','xport','inko','brum','ritm','solta','lumo','miracon','ryad',
+ 'krosh','mys','depo','iskra','arh','rama','volna','mario-mikke','spur','katok',
+ 'flux','pik','iceflow','loft','velin','nori','rif','tala','xport','kadr','echo',
+ 'talve','kern','inko','brum','ritm','solta','lumo','miracon','ryad',
  'pulp','lino','bend','nastoyashchiy-pozitiv','reys','mera','sloi'
 ];
 const allProjects={...originalProjects,...concepts};
