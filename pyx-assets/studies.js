@@ -24,7 +24,7 @@ const path=(d,w=2,extra='')=>`<path d="${d}" fill="none" stroke="currentColor" s
 const bar=(x,y,w,h,fill='currentColor',r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
 const strong='font-weight="850"',center='text-anchor="middle"';
 function mount(title,meta,fields,draw){
- app.innerHTML=`<div class="ed-mast"><b>${title}</b><span>${meta}</span></div><div class="ed-canvas" aria-hidden="true"></div><div class="ed-controls">${fields}</div><div class="ed-answer" role="status" aria-atomic="true"></div>`;
+ app.innerHTML=`<div class="ed-mast"><b>${title}</b><span>${meta}</span></div><div class="ed-canvas"></div><div class="ed-controls">${fields}</div><div class="ed-answer" role="status" aria-atomic="true"></div>`;
  const stage=$('.ed-canvas'),note=$('.ed-answer');
  function update(){
   const [picture,summary]=draw(values);
@@ -171,7 +171,115 @@ function inko(){
   return [art(picture,312),issues.length?t('Черновик для автора','Designer note')+'\n'+issues.join(' '):t('Для менеджера','Job card')+'\nA5   ·   '+n+t(' стр.   ·   200 экз.   ·   Вылеты 3 мм. Обе проверки пройдены.',' pp.   ·   200 copies   ·   3 mm bleed. Both checks passed.')];
  });
 }
-const studies={volna,kern,nori,tala,velin,brum,rif,kadr,echo,inko};
+
+function krosh(){
+ const sizes=[t('Слойка','Pastry'),t('Две булочки','Two buns'),t('Багет','Baguette')];
+ mount('KROSH',t('Пекарня','Bakery'),group('bake',t('Что внутри','Inside'),sizes,1)+group('fold',t('Подворот','Fold'),[t('Один','Once'),t('Двойной','Twice')]),({bake,fold})=>{
+  const y=114-bake*38+fold*25,width=[375,447,315][bake],x=(640-width)/2;
+  const runner='<g transform="translate(311 273)" stroke-linejoin="round" stroke-linecap="round">'+
+   '<path d="M-82 14Q-76 -20 17 -38C102 -54 105 -9 63 0L-37 22Q-85 30 -82 14Z" fill="#ffe59e" stroke="currentColor" stroke-width="6"/>'+
+   path('M-51 -6l16 11m9 -23 16 11m11 -20 17 10 M-19 18l-24 32 -17 -7 M2 13l25 24 12 -18 M-95 7h-23m23 14h-14 M80 9q13 -20 22 -2 M85 6l-12 30 43 -5 -12 -27Z M45 -15q8 11 15 -2',6)+
+   '<g fill="currentColor"><circle cx="41" cy="-26" r="4"/><circle cx="59" cy="-29" r="4"/></g></g>';
+  const motif=bar(x+8,y+12,width,385-y,'#cfa160')+bar(x,y,width,385-y,'#ffde84')+bar(x,y,width,26,'#eec064')+path('M'+x+' '+(y+26)+'h'+width,2,'stroke-dasharray="6 6"')+text(320,218,'KROSH',58,center+' '+strong+' letter-spacing="-3"')+runner+repeat(16,i=>bar(x+i*width/16,348+(i%2)*18,width/16,18));
+  return [art(motif,400),sizes[bake]+'   /   '+t('До сгиба ','Space below fold ')+[16,21,29].map(v=>v-fold*2)[bake]+cm];
+ });
+}
+function katok(){
+ const places=[t('Прокат','Rental'),t('Лёд','Rink'),t('Выход','Exit')];
+ mount('katok',t('Схема арены','Arena plan'),group('zone',t('Куда идём','Destination'),places,1),({zone:z})=>{
+  const routes=['M0 0v-132q0 -22 -21 -22H-95','M0 0v-132q0 -22 21 -22h95','M0 0v-53h115'];
+  const map=bar(0,0,640,302,'#96edff')+bar(347,0,293,302,'#d7f7ff')+text(19,161,'0'+(z+1),167,strong+' font-style="italic"')+text(24,262,places[z],47,strong)+text(267,145,['←','→','→'][z],74,center)+`<g transform="translate(484 259)">${path(routes[z],17)}${path(routes[z],6,'style="color:#d7f7ff"')}<circle r="13" fill="currentColor"/></g>`+[[390,76],[587,76],[591,173]].map(([x,y],i)=>text(x,y,'0'+(i+1),32,center+' '+strong+' opacity="'+(i===z?1:.4)+'"')).join('');
+  return [art(map,302),'0'+(z+1)+'   /   '+[t('В конце коридора налево','Left at the end of the hall'),t('В конце коридора направо','Right at the end of the hall'),t('Первый поворот направо','First right')][z]];
+ });
+}
+function iskra(){
+ const peppers=[t('Поблано','Poblano'),t('Халапеньо','Jalapeño'),t('Хабанеро','Habanero')];
+ mount('ISKRA',t('Серия соусов','Sauce series'),group('heat',t('Перец','Pepper'),peppers,1)+group('ml',t('Объём','Volume'),['150'+t(' мл',' ml'),'50'+t(' мл',' ml')]),({heat:h,ml})=>{
+  const width=ml?260:404,x=(640-width)/2;
+  const label=bar(x,0,width,383,['#ffc332','#ff8637','#ff9186'][h])+text(320,304,'ISKRA',ml?79:106,center+' '+strong+' letter-spacing="-5"')+
+   '<circle cx="287" cy="111" r="55" fill="#de351e"/><path d="M210 206L305 109h36l97 97Z" fill="#231811"/>'+
+   repeat(10,i=>path('M'+(239+i*19)+' 202l'+(67-i*15)+' -78',2,'style="color:#ffb36b"'))+repeat(2+h*6,i=>{let a=i*2.39,r=10+3.4*i;return `<circle cx="${325+Math.sin(a)*r}" cy="${86-r*.55+Math.cos(a)*r*.6}" r="${4+i%4}" fill="currentColor"/>`})+
+   repeat(h+1,i=>`<circle cx="${320-24*h+48*i}" cy="347" r="14" fill="currentColor"/>`);
+  return [art(label,383),peppers[h]+'   /   '+[t('Мягкий','Mild'),t('Острый','Hot'),t('Очень острый','Extra hot')][h]+'   ·   '+(h+1)+'/3'];
+ });
+}
+function pik(){
+ const meals=[t('Рис','Rice'),t('Паста','Pasta'),t('Каша','Oats')],water=[280,320,220],mins=[12,10,6];
+ const unit=t(' мл',' ml'),minute=t(' мин',' min');
+ mount('PIK',t('Две порции','Two pouches'),group('first',t('Первый пакет','First pouch'),meals)+group('second',t('Второй пакет','Second pouch'),meals,1),({first:a,second:b})=>{
+  const bags=[a,b].map((j,i)=>{
+   const x=18+317*i,col=['#174bce','#365843','#91294a'][j];
+   return bar(x,5,285,300,col,8)+`<g color="#fff">${text(x+18,57,meals[j],34,strong)}${path('M'+x+' 80h285',2,'stroke-dasharray="8 5"')}${text(x+15,166,water[j]+unit,54,strong)}${text(x+18,210,mins[j]+minute,29)}${path('M'+(x+2)+' 294l71 -32 42 13 47 -48 60 41 61 -21',5)}</g>`;
+  }).join('');
+  const wait=Math.abs(mins[a]-mins[b]);
+  const first=mins[a]>mins[b]?a:b;
+  return [art(bags,310),t('Всего ','Total ')+(water[a]+water[b])+unit+'. '+(wait?meals[first]+t(' — залить сразу. Второй пакет — через ',' first. Start the other pouch in ')+wait+minute+'.':t('Залейте оба пакета одновременно.','Start both pouches together.'))];
+ });
+}
+function mys(){
+ const rooms=[t('Спальня','Bedroom'),t('Гостиная','Lounge'),t('Кухня','Kitchen')];
+ mount('MYS',t('Первый этаж','Ground floor'),group('room',t('Комната','Room'),rooms,1),({room:k})=>{
+  const plan=[[24,177,20],[201,260,42],[461,155,16]];
+  const drawing=repeat(3,i=>path('M30 '+(15+12*i)+'q24 -9 48 0'+repeat(11,()=> 't48 0'),1,'opacity=".68"'))+plan.map(([x,w,area],i)=>bar(x,68,w-3,161,i===k?'#d8ae79':'#465761')+text(x+w/2,161,area+t(' м²',' m²'),25,center+(i===k?' style="color:#142029"':''))+bar(x+13,i===2?226:63,w-29,9,i===k?'#fff7dd':'#96a5b0')).join('')+text(28,298,t('Двор','Courtyard'),24)+path('M412 278h202M412 288h202M412 298h202');
+  return [art(drawing,319),rooms[k]+'   ·   '+plan[k][2]+t(' м². ',' m². ')+[t('Вид на бухту, выход в сад.','Bay view and a door to the garden.'),t('Панорама моря и широкая терраса.','Sea panorama with a broad terrace.'),t('Окна во двор, выход к летнему столу.','Courtyard windows beside the outdoor table.')][k]];
+ });
+}
+function spur(){
+ const sets=[t('База','Base'),t('Свет','Lights'),t('Свет и крылья','Lights and guards')];
+ mount('SPUR',t('Городская серия','City series'),group('equipment',t('Комплект','Build'),sets,2)+group('rack',t('Багажник','Rack'),[t('Без него','None'),t('Добавить','Add')]),({equipment:e,rack:r})=>{
+  const wheels=[161,489].map(x=>repeat(12,i=>path('M'+x+' 207h98',1,`transform="rotate(${i*30} ${x} 207)" opacity=".6"`))+`<circle cx="${x}" cy="207" r="96" fill="none" stroke="currentColor" stroke-width="12"/>`).join('');
+  const frame=path('M161 207L263 89H421L301 207H161L263 89M301 207L250 48M489 207L419 89L405 39',12,'style="color:#9670cf" stroke-linejoin="round"')+path('M207 49h80M404 41l32 -13h23q35 13 3 39',11,'stroke-linecap="round"')+path('M278 195l47 24m-59 -24h16m42 24h18',7)+'<circle cx="301" cy="207" r="31" fill="none" stroke="currentColor" stroke-width="5"/>';
+  return [art(wheels+frame+(e?bar(435,72,23,17,'#ffffee',4)+bar(232,65,21,13,'#c8230a',4):'')+(e===2?path('M51 201a110 110 0 0 1 173 -84M393 261a110 110 0 0 1 108 -164',6):'')+(r?path('M66 79h159M103 80l58 127 43 -127',6):''),330),sets[e]+(r?t(' и багажник',' and rack'):'')+'   /   '+number(9.4+[0,.24,.68][e]+.55*r)+t(' кг',' kg')+'   ·   '+number(68000+[0,3200,7600][e]+4700*r)+' ₽'];
+ });
+}
+
+
+function depo(){
+ const fmt=n=>'08:'+String(n).padStart(2,'0'),unit=t(' мин',' min');
+ mount('DEPO','01  /  04',group('step',t('Переход','Transfer'),[t('Лестница','Stairs'),t('Лифт','Lift')])+group('late',t('Задержка','Arrival delay'),[t('Вовремя','On time'),'+3'+unit,'+7'+unit]),({step,late})=>{
+  const arrival=33+[0,3,7][late],walk=step?8:4,end=arrival+walk;
+  const target=end<40?40:52,left=target-end,px=n=>38+(n-33)*29.5;
+  const chart=bar(38,162,560,16,'#484848',8)+bar(px(arrival),162,walk*29.5,16,'#ffcf39',8)+bar(px(end),162,left*29.5,16,'#fbf8eb',8)+[40,52].map(x=>text(px(x),132,fmt(x),25,center)+path('M'+px(x)+' 146v48',3)).join('')+text(16,57,fmt(arrival),48,strong)+text(621,57,fmt(target),48,'text-anchor="end"'+' '+strong+' style="color:#ffcf39"')+text(20,242,t('Переход ','Walk ')+walk+unit,25)+text(617,242,t('Запас ','Margin ')+left+unit,25,'text-anchor="end"');
+  return [art(chart,270),t('На платформе 04 в ','At platform 04 by ')+fmt(end)+'. '+(target===40?t('Поезд в 08:40.','Train at 08:40.'):t('На 08:40 не успеть. Следующий поезд в 08:52.','Too late for 08:40. Next departure at 08:52.'))+t(' В запасе ',' Margin ')+left+unit+'.'];
+ });
+}
+function flux(){
+ mount('FLUX',t('Цель 80%','Target 80%'),range('start',t('Сейчас','Current charge'),5,80,5,30)+group('power',t('Мощность','Power'),[30,60].map(v=>v+t(' кВт',' kW'))),({start,power})=>{
+  read('start',start+'%');
+  const energy=(80-start)*.6,minutes=Math.round(energy*(power?1:2));
+  const arc=(v,color)=>`<circle cx="158" cy="158" r="127" fill="none" stroke="${color}" stroke-width="24" stroke-dasharray="${v*2*Math.PI*127/100} 800" transform="rotate(-90 158 158)"/>`;
+  const dial=arc(100,'#283044')+arc(80,'#8e98ff')+arc(start,'#69fce4')+text(158,181,start+'%',69,center+' '+strong)+text(332,117,number(energy)+t(' кВт·ч',' kWh'),40)+text(332,216,minutes+t(' мин',' min'),69,'font-weight="700"');
+  return [art(dial,316),energy?t('До 80% нужно ','To reach 80% add ')+number(energy)+t(' кВт·ч. Время в модели — ',' kWh. Estimated time ')+minutes+t(' мин.',' min.'):t('Уже 80%. Цель достигнута.','Already at 80%. Target reached.')];
+ });
+}
+function rama(){
+ const sheets=[[210,297],[300,400],[500,700]],colours=[t('Дуб','Oak'),t('Вишня','Cherry'),t('Чёрный','Black')];
+ mount('RAMA',t('Чат мастерской','Atelier chat'),group('sheet',t('Размер листа, мм','Print size, mm'),sheets.map(([x,y])=>x+' × '+y))+group('border',t('Паспарту','Mat'),[30,50,80].map(x=>x+mm),1)+group('wood',t('Рама','Frame'),colours),({sheet,border,wood})=>{
+  const [w,h]=sheets[sheet].map(n=>n-4),margin=[30,50,80][border],W=w+2*(margin+20),H=h+2*(margin+20),ratio=332/H;
+  const rect=(width,height,c)=>bar(215-width*ratio/2,179-height*ratio/2,width*ratio,height*ratio,c);
+  const sample=rect(W,H,['#996331','#762e20','#1e1b19'][wood])+rect(W-40,H-40,'#fdfbf4')+rect(w,h,'#eee9df')+`<g transform="translate(215 179) scale(${ratio*w/200})"><path d="M-91 22C-68 -72 -17 -34 -8 -100S105 -87 80 -46Q30 7 63 58C96 119 -21 142 -16 69Q-19 10 -56 85Z" fill="#162ac0"/></g>`+text(406,121,t('Окно','Opening'),23)+text(406,164,w+' × '+h,34,strong)+text(406,232,t('Габарит','Outer size'),23)+text(406,274,W+' × '+H,34,strong);
+  return [art(sample,362),t('Мастеру • ','Work order • ')+colours[wood]+t(', окно ', ', opening ')+w+' × '+h+mm+t(', поле ',', border ')+margin+mm+t(', с рамой ',', framed ')+W+' × '+H+mm+'.'];
+ });
+}
+function loft(){
+ const msgs=t(['Два полотенца','Полотенца и слив','Зайдите'],['Two towels','Towels and drain','Please visit']);
+ const request=t(['Принесите два полотенца, пожалуйста.','Нужны два полотенца. В душе не уходит вода.','Пожалуйста, зайдите в номер.'],['Could you bring two towels?','Two towels, please. The shower drain is blocked.','Could you come to the room?']);
+ mount('LOFT','204',group('msg',t('Просьба гостя','Guest request'),msgs,1)+group('slot',t('Время визита','Visit time'),[t('Сейчас','Now'),t('После 15:00','After 15:00')],1)+
+  group('closed',t('Выполнено','Completed'),t(['Пока ничего','Полотенца','Слив','Обе задачи'],['Neither','Towels','Drain','Both tasks'])),({msg:j,slot,closed})=>{
+  $('[data-key="closed"]').closest('.ed-field').hidden=j!==1;
+  const time=slot?t('После 15:00','After 15:00'):t('Сейчас','Now');
+  const jobs=t(['Два полотенца','Проверить слив','Уточнить просьбу'],['Two towels','Check drain','Ask for details']);
+  const team=t(['Горничная','Техник','Дежурный'],['Housekeeping','Maintenance','Reception']);
+  const chosen=j===2?[2]:j===1?[0,1]:[0];
+  const done=k=>j===1&&!!(closed&(1<<k));
+  const status=k=>done(k)?t('Готово','Done'):jobs[k];
+  const cards=chosen.map((k,i)=>bar(6,5+i*119,628,110,done(k)?'#a6e4bc':k===2?'#ffcd81':'#f2efdc',8)+`<g color="#203b32">${text(27,51+i*119,team[k],28,strong)}${text(27,90+i*119,status(k),24)}${text(606,57+i*119,'204',36,'text-anchor="end" '+strong)}</g>`).join('');
+  return ['<q>'+request[j]+'</q>'+art(cards,243),time+'   /   '+(j===2?t('Дежурный уточнит, какая помощь нужна.','Reception will ask what help is needed.'):chosen.map(k=>team[k]+' — '+status(k).toLowerCase()).join(' · '))];
+ });
+}
+
+
+const studies={krosh,katok,pik,iskra,mys,spur,flux,depo,rama,loft,volna,kern,nori,tala,velin,brum,rif,kadr,echo,inko};
 if(Object.hasOwn(studies,app.dataset.study))studies[app.dataset.study]();
 })();
 
