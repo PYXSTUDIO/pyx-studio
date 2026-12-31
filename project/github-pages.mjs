@@ -17,7 +17,7 @@ for (const name of files) {
     writeFileSync(path,errorPage(origin));
     continue;
   }
-  if (!name.endsWith('.html') || name==='pyx-assets/skobki/demo.html') {
+  if (!name.endsWith('.html') || ['pyx-assets/skobki/demo.html','pyx-assets/medstandart/demo.html'].includes(name)) {
     copyFileSync(join('dist',name),path);
     continue;
   }

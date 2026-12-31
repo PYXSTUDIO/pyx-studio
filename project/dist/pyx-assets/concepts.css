@@ -194,6 +194,7 @@
  .concept-case>*{min-width:0}
  .concept-title{order:-3;font-size:.94rem}
  .concept-case .case-title{order:-2;margin:.75rem 0 1.48rem -.03em;font-size:clamp(3.2rem,16.9vw,7.8rem)}
+ [data-page="projects/medstandart"] .case-title{font-size:var(--size)}
  .concept-case .case-cover{order:-1;margin-bottom:1.4rem}
  .concept-case .case-intro{margin-bottom:0}
  .concept-case .facts{gap:.42rem .8rem;font-size:.89rem;grid-template-columns:max-content minmax(0,1fr)}

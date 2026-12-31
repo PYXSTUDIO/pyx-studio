@@ -290,7 +290,7 @@ render('services','Услуги','Делаем сайты, проектируе�
  ])}</section>`,{cta:'Расскажите, что вы планируете'});
 // Put the most relevant examples first on each specialist service route.
 const examplesByTopic={
- property:['mys','talve'], developer:['mys','miracon'], store:['spur','velin'],landing:['skobki','spur'],corporate:['mys','brum'],
+ property:['mys','talve'], developer:['mys','miracon'], store:['spur','velin'],landing:['skobki','spur'],corporate:['medstandart','mys'],
  logo:['krosh','kern'],identity:['katok','krosh'],brandbook:['katok','volna'],
  audit:['depo','kadr'],prototype:['flux','depo'],'design-system':['flux','rif'],
  product:['iskra','tala'],range:['pik','nori'],label:['iskra','pik'],

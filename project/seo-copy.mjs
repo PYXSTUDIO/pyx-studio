@@ -45,6 +45,7 @@ function parse(source){
 export const sections=parse(rows);
 
 export const cases=parse(`
+medstandart|Редизайн сайта клиники в Уфе|Redesign of a clinic website in Ufa|Независимый концепт сайта «Медстандарт» в Уфе от PYX Studio. В демоверсии можно найти услугу, посмотреть примеры цен и выбрать центр МРТ на карте.|Explore PYX Studio’s independent redesign of Medstandart in Ufa. Try the Russian demo to find a service, check sample prices and locate an MRI centre.
 skobki|Сайт стоматологии с онлайн-записью|Dental clinic website and appointment picker|Концепт сайта стоматологии «Скобки». Посмотрите услуги и цены, познакомьтесь с врачами и попробуйте выбрать время приёма в демоверсии.|Explore the Skobki dental clinic concept. Browse treatments and prices, meet the dentists and try the interactive appointment flow in a Russian-language demo.
 krosh|Айдентика пекарни|Bakery branding|Концепт айдентики KROSH. Бегущий багет на вывеске, обёртке и бумажном пакете. Проверьте, как меняется рисунок при разной высоте сгиба.|Brand concept for KROSH bakery with a running baguette on signs and paper bags. Try different folds to see how much of the design stays visible.
 mys|Сайт дома на побережье|Coastal property website|Концепт сайта MYS с интерактивным планом этажа. Выберите комнату, чтобы сравнить площадь, вид из окна и выходы на террасу или во двор.|A website concept for MYS, a house on the coast. Explore an interactive floor plan to compare room sizes, views and outdoor access.

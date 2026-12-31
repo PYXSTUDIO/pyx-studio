@@ -333,3 +333,31 @@ for(const [id,prompt] of Object.entries({
   dictionary['Увеличить изображение. '+alt]='Enlarge image. '+dictionary[alt];
  }
 }
+
+{
+ const name=t('Медстандарт|Medstandart');
+ const label=t('Редизайн сайта клиники|Clinic website redesign');
+ const intro=t('В Уфе на Комсомольской, 133/1 находятся и клиника «Медстандарт», и центр «МРТ Стандарт». Запись ведут по разным телефонам. Мы начали редизайн с вопроса, который возникает у пациента при выборе услуги.|Medstandart and an MRI centre share a building at 133/1 Komsomolskaya Street in Ufa. Each has a separate phone line. We started the redesign with a question patients face when choosing a service.');
+ const story=t('Это независимый концепт PYX Studio. Мы взяли открытые данные с сайта клиники, разработали новый знак и собрали интерактивную версию главной. Иллюстрации созданы с помощью ИИ. Звонки по ссылкам ведут в настоящие регистратуры.|This independent PYX Studio concept uses public information from the clinic’s website. We designed a new mark and built an interactive homepage with AI-generated illustrations. The demo links to real reception phone numbers.');
+ t('Редизайн сайта клиники с поиском услуг и выбором центра МРТ|A clinic website redesign with a service finder and MRI location selector');
+ dictionary[name+' · '+label+' — PYX Studio']='Medstandart · Clinic website redesign — PYX Studio';
+ concepts.medstandart={name,label,industry:t('Неврология и реабилитация|Neurology and rehabilitation'),tags:['websites'],concept:true,size:'9.65',cover:'medstandart',hero:'medstandart',
+  demo:'medstandart/demo.html',intro:[intro,story],sections:[
+   [t('Поиск по сокращению|Search by abbreviation'),t('В направлении на обследование часто стоит всего несколько букв. Введите «ЭНМГ», и каталог покажет полное название исследования и начальную стоимость. Если название неизвестно, можно начать с одного из четырёх разделов.|Visitors can enter the Russian abbreviation for electromyography to see the full test name and starting price. Visitors who prefer to browse can start with one of four categories.'),'medstandart-services'],
+   [t('Перед визитом|Before the visit'),t('Вопросы о подготовке к приёму, ссылка на лицензию и адреса собраны рядом. У каждого адреса своя карточка с названием центра и ближайшей остановкой.|Practical questions, a link to the licence and the list of locations sit together. Each card pairs the centre’s name with its address and nearest public transport stop.'),'medstandart-patients'],
+   [t('Два адреса МРТ|Two MRI locations'),t('В демоверсии выберите МРТ и переключитесь на Бабушкина, 17. Остановка и ссылка на карту изменятся. Можно скопировать телефон или вернуться к результатам поиска. Запрос и выбранный раздел сохранятся.|Choose MRI in the Russian demo and switch to 17 Babushkina Street. The stop and map link update together. Copy the number or go back to your results. The query and category stay in place.'),'medstandart-mobile']
+  ]};
+ conceptProof.medstandart=[t('Куда позвонить, если у двух центров один адрес?|Which number do I call when two centres share an address?'),
+  t('Анализ сайта, навигация, айдентика и адаптивная разработка|Site review, navigation, visual identity and responsive development'),
+  t('В каталоге 32 позиции. Выбор услуги определяет, какой телефон увидит посетитель. Для МРТ можно дополнительно выбрать адрес и открыть его на карте.|The directory has 32 entries. The selected service determines which phone number visitors see. For MRI, visitors can also select a location and open a map.'),
+  t('Обсудить сайт клиники|Discuss a clinic website')];
+ for(const [key,caption] of Object.entries({
+  medstandart:'Главная страница «Медстандарта» с поиском и стеклянной моделью мозга|The Medstandart homepage with a search field and a glass brain illustration',
+  'medstandart-services':'Четыре направления клиники и примеры цен|Four service categories and sample prices',
+  'medstandart-patients':'Вопросы перед приёмом и контакты центров в Уфе|Patient questions and clinic contacts in Ufa',
+  'medstandart-mobile':'Мобильная версия главной, каталога и карточки центра МРТ|The homepage, directory and MRI centre details on mobile'
+ })){
+  const alt=t(caption);conceptAlts[key]=alt;conceptDims[key+'.webp']=[1620,1080];
+  dictionary['Увеличить изображение. '+alt]='Enlarge image. '+dictionary[alt];
+ }
+}

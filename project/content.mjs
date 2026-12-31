@@ -209,7 +209,7 @@ const originalProjects = {
 };
 
 const galleryOrder=[
- 'skobki','krosh','mys','depo','iskra','arh','rama','volna','mario-mikke','spur','katok',
+ 'medstandart','skobki','krosh','mys','depo','iskra','arh','rama','volna','mario-mikke','spur','katok',
  'flux','pik','iceflow','loft','velin','nori','rif','tala','xport','kadr','echo',
  'talve','kern','inko','brum','ritm','solta','lumo','miracon','ryad',
  'pulp','lino','bend','nastoyashchiy-pozitiv','reys','mera','sloi'

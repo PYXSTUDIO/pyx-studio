@@ -4,8 +4,9 @@ import {projects,articles,services} from './content.mjs';
 import {choice} from './details.mjs';
 
 const highlights=['arh','mario-mikke','nastoyashchiy-pozitiv','xport'];
-const selection=['mario-mikke','skobki','iskra','volna','echo','arh','iceflow','nastoyashchiy-pozitiv','xport','sloi','miracon','talve'];
+const selection=['mario-mikke','medstandart','iskra','volna','echo','arh','iceflow','nastoyashchiy-pozitiv','xport','sloi','miracon','skobki'];
 const captions={
+ medstandart:['Веб-разработка · Концепт','Редизайн сайта клиники с поиском услуг и выбором центра МРТ'],
  skobki:['Веб-разработка · Концепт','Сайт стоматологии с выбором врача и времени приёма'],
  mys:['Веб-разработка · Концепт','Планировка и виды из комнат дома на скалах'],
  iskra:['Упаковка · Концепт','Семейство этикеток с вулканом и шкалой остроты'],
