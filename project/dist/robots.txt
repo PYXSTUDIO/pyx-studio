@@ -3,4 +3,7 @@ Allow: /
 Disallow: /api/
 Disallow: /scripts/
 
+Clean-param: service&scope&case /contacts/
+Clean-param: service&scope&case /en/contacts/
+
 Sitemap: https://pyxstudio.ru/sitemap.xml

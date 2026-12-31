@@ -54,7 +54,8 @@ function linkedData(route,lang,url,base,image,d){
     '@type':'ListItem',position:i+1,name:key?details(key,en).name:(en?'Home':'Главная'),item:path+paths(key)
   }))});
  }
- if(isService)page.mainEntity={'@type':'Service','@id':url+'#service',name:d.name,serviceType:details(category,en).label,description:d.description,url,provider:item(org)};
+ if(isService)page.mainEntity={'@type':'Service','@id':url+'#service',name:d.name,serviceType:details(category,en).label,description:d.description,url,provider:item(org),
+  areaServed:{'@type':'Country',name:en?'Russia':'Россия'}};
  if(d.id)page.mainEntity={'@type':'CreativeWork','@id':url+'#work',name:d.name,description:d.description,creator:item(org),url,image,inLanguage:lang};
  if(route==='projects'||route==='services'){
   const keys=route==='projects'?Object.keys(projects).map(k=>'projects/'+k):Object.keys(services);
@@ -110,7 +111,7 @@ export function crawlFiles(root,base){
   ...urls.sort().map(s=>'  <url><loc>'+escape(s)+'</loc></url>'),'</urlset>',''].join('\n');
  writeFileSync(join(root,'sitemap.xml'),xml);
  if(new URL(base).pathname==='/')writeFileSync(join(root,'robots.txt'),
-  'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /scripts/\n\nSitemap: '+base+'sitemap.xml\n');
+  'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /scripts/\n\nClean-param: service&scope&case /contacts/\nClean-param: service&scope&case /en/contacts/\n\nSitemap: '+base+'sitemap.xml\n');
 }
 export function legacy(html,category,base){
  // Static fallback for hosts without server redirects. A 301 is preferable on the main domain.

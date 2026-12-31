@@ -31,6 +31,7 @@ export function localize(){
     .replace('<link rel="canonical" href="https://pyxstudio.ru/','<link rel="canonical" href="https://pyxstudio.ru/en/')
     .replace(/<link rel="preload" href="[^"]*cyrillic[^>]*>/,'');
    txt=txt.replace('subject=Реквизиты%20PYX%20Studio','subject=PYX%20Studio%20company%20details');
+   txt=txt.replace('subject=Отзыв%20согласия','subject=Withdraw%20consent');
    const dir=path+'en/'+slug;mkdirSync(dir,{recursive:true});writeFileSync(dir+'index.html',txt)
  }
  if(missing.size)throw new Error('Missing English copy: '+JSON.stringify([...missing]));

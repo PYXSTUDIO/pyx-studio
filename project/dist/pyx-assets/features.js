@@ -98,7 +98,8 @@ if(brief){
    }
    if(!consent.checked){report.textContent=t('Нужно согласие на обработку данных.','Please confirm your consent.');consent.focus();return}
    const names=Array.from(brief.querySelectorAll('[name=service]:checked'),i=>i.dataset.name);
-   const payload={name:val('name'),phone,email:val('email'),budget:val('budget')||'Не указан',website:val('website'),
+   const payload={consent:true,consentVersion:consent.value+'-'+(en?'en':'ru'),
+    name:val('name'),phone,email:val('email'),budget:val('budget')||'Не указан',website:val('website'),
     about:[names.join(', '),subject.dataset.value||'',task,val('deadline')?t('Срок — ','Deadline — ')+val('deadline'):''].filter(Boolean).join('\n')};
    // Do not discard edits made while an earlier version of the brief was in flight.
    let edited=false;

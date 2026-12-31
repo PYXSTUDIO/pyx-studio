@@ -259,7 +259,8 @@ if(form){
   const updateLinks=()=>{
     const draft=encodeURIComponent(message.value.toWellFormed?.()??message.value);
     toEmail.href='mailto:'+toEmail.dataset.email+'?subject='+encodeURIComponent(isEn?'Project enquiry for PYX Studio':'Обсудить проект с PYX Studio')+'&body='+draft;
-    toTelegram.href='https://t.me/'+toTelegram.dataset.telegram+'?text='+draft;
+    // The visitor chooses what to paste. Keep the brief out of the web address.
+    toTelegram.href='https://t.me/'+toTelegram.dataset.telegram;
     status.textContent=toEmail.href.length>2000
       ?(isEn?'Long message. Copy it before opening your email app in case the text gets cut off.':'Длинный бриф. Скопируйте его перед открытием почты, чтобы не потерять часть текста.')
       :'';

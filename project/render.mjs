@@ -1,3 +1,4 @@
+import {redirectList} from './migration.mjs';
 import {prepareSearch,primary,crawlFiles,legacy,errorPage} from './seo.mjs';
 import policy from './policy.cjs';
 const {arrival,labFallback,briefFallback,meta,headers}=policy;
@@ -168,6 +169,7 @@ function render(path,title,description,content,{active=path,cta=true,service='',
  const conceptStyles=/\b(?:concept-badge|concept-case|concept-title|label-stage|web-face|sample-link|strip-copy|media-talve|media-bend)\b|class="try /.test(content);
  const labStyles=content.includes('class="lab ');
  const study=content.includes('data-study="');
+ const hasBrief=content.includes('id="brief"');
  const html=`<!doctype html>
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -185,7 +187,7 @@ ${meta()}
 <link rel="stylesheet" href="${base}style.css?v=27">
 <link rel="stylesheet" href="${base}projects.css?v=27">
 <link rel="stylesheet" href="${base}studio.css?v=27">
-<link rel="stylesheet" href="/pyx-assets/revision.css?v=27">
+<link rel="stylesheet" href="/pyx-assets/revision.css?v=${hasBrief?32:27}">
 <link rel="stylesheet" href="/pyx-assets/mobile.css?v=27">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
 ${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=30"><script defer src="/pyx-assets/studies.js?v=30"></script>':''}
@@ -195,9 +197,9 @@ ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"><
 ${service==='automation'&&!study?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
 ${path==='about'?'<script defer src="/pyx-assets/editor.js?v=27"></script>':''}
-<script defer src="/pyx-assets/features.js?v=27"></script>
+<script defer src="/pyx-assets/features.js?v=${hasBrief?32:27}"></script>
 ${path==='about'?'<script defer src="/pyx-assets/company.js"></script><script defer src="/pyx-assets/card.js"></script>':''}
-<script defer src="${base}main.js?v=30"></script>
+<script defer src="${base}main.js?v=${hasBrief?32:30}"></script>
 <script defer src="${base}mobile.js?v=27"></script>
 ${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'&&!study?'<script defer src="/pyx-assets/concepts.js"></script>':''}
 <script>${arrival}</script>
@@ -351,7 +353,7 @@ render('faq','Вопросы и ответы','Что нужно для нача
 render('contacts','Контакты','Обсудить проект с PYX Studio в Telegram или по электронной почте. Подготовьте короткий бриф для команды.',
  `${display('Контакты','contacts-title','10.8')}
  <div class="contact-grid">
-  <div class="contact-info section-aside"><h2>Расскажите <br>о проекте</h2><p>Заполните короткий бриф или напишите нам напрямую.</p>${direct()}
+  <div class="contact-info section-aside"><h2>Расскажите <br>о проекте</h2><p>Планируете проект в России? Заполните короткий бриф или напишите нам напрямую.</p>${direct()}
    <p class="brief-route">Сначала уточним задачу и согласуем объём работы. Затем подготовим оценку и план по этапам.</p><a href="/about/#requisites" class="under get-requisites">Реквизиты компании</a>
   </div>
   ${briefFields()}
@@ -359,7 +361,7 @@ render('contacts','Контакты','Обсудить проект с PYX Studi
  ${draftDialog()}`,{cta:false,cover:'meeting'});
 
 function briefFields(){return `<noscript><style>${briefFallback}</style><p>Чтобы обсудить проект, напишите нам по почте или в Telegram.</p></noscript>
-  <form id="brief" autocomplete="off">
+  <form id="brief" class="ym-disable-keys" autocomplete="off">
    <p id="brief-subject" hidden></p>
    <div id="brief-presets" hidden>${Object.entries(scopes).map(([k,arr])=>arr.map(([scope],i)=>`<span data-option="${k}-${i}">${scope}</span>`).join('')).join('')}${Object.entries(projects).map(([k,p])=>`<span data-reference="${k}">${p.name}</span>`).join('')}</div>
    <fieldset><legend>Что нужно сделать?</legend><div class="pills">${Object.entries(services).map(([k,s])=>`<label class="tag"><input type="checkbox" name="service" value="${k}" data-name="${s.name}" data-prompt="${s.prompt}"><span class="pill">${s.short}</span></label>`).join('')}</div></fieldset>
@@ -374,15 +376,16 @@ function briefFields(){return `<noscript><style>${briefFallback}</style><p>Чт�
    </div>
    <div id="server-contact"><label class="field" id="direct-email" hidden><span>Электронная почта</span><input type="email" name="email" autocomplete="email" maxlength="160" placeholder="Если хотите получить ответ на почту"></label>
    <label class="trap" aria-hidden="true">Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
-   <label class="permission"><input type="checkbox" name="consent" required><span>Я согласен с <a class="under" href="https://pyxstudio.ru/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a> и даю согласие на обработку моих персональных данных в соответствии с Федеральным законом № 152-ФЗ.</span></label>
+   <label class="permission"><input type="checkbox" name="consent" value="brief-v1" required><span>Даю PYX Studio согласие на обработку моего имени, контактных данных и сведений из брифа, чтобы обсудить проект и получить предложение.</span></label>
+   <p class="form-detail brief-policy"><a class="under" href="${home}/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a><span> · </span><a class="under" href="mailto:${email}?subject=Отзыв%20согласия">Отозвать согласие</a></p>
    <button type="button" class="pill accent" id="deliver" hidden disabled>Отправить заявку</button><p class="form-detail" id="server-status" role="status"></p></div>
    <button type="submit" class="pill accent" id="prepare">Выбрать способ отправки</button>
   </form>`}
 function draftDialog(){return `<dialog id="draft" aria-labelledby="draft-title"><div class="draft-inner">
    <button class="x-close" type="button" aria-label="Закрыть черновик" data-close></button>
    <h2 id="draft-title">Бриф готов</h2>
-   <p>Проверьте текст и выберите, где его отправить.</p>
-   <textarea aria-label="Текст сообщения" id="message" rows="9"></textarea>
+   <p>Проверьте текст. Для отправки в Telegram сначала скопируйте бриф, затем вставьте его в чат.</p>
+   <textarea class="ym-disable-keys" aria-label="Текст сообщения" id="message" rows="9"></textarea>
    <div class="pills"><a class="pill accent" id="mail-draft" data-email="${email}">Открыть почту</a><a class="pill" data-telegram="${telegram}" id="tg-draft" target="_blank" rel="noreferrer">Telegram</a><button type="button" id="copy" class="under">Скопировать</button></div>
    <p id="copy-status" role="status"></p>
  </div></dialog>`}
@@ -390,6 +393,7 @@ function draftDialog(){return `<dialog id="draft" aria-labelledby="draft-title">
 localize();
 prepareSearch(dir);
 crawlFiles(dir,primary);
+writeFileSync('redirects.csv',redirectList(dir));
 writeFileSync(dir+'/404.html',errorPage(primary));
 copyFileSync('dist/index.html','integration/index.html');
 

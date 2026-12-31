@@ -1,3 +1,4 @@
+import {redirectList} from './migration.mjs';
 // Run from the project directory with Node.js 24 after render.mjs.
 import {globSync, readFileSync, statSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
@@ -113,6 +114,10 @@ for(const name of globSync('**/*.html',{cwd:root})){
   assert.deepEqual(attrs(html,'data-'+key),attrs(html,'data-'+panel),name+' '+panel+' controls');
  }
  if(home||name.endsWith('contacts/index.html')){
+  const consent=html.match(/<label class="permission">([\s\S]*?)<\/label>/)?.[1];
+  assert(consent && consent.includes('name="consent" value="brief-v1" required')&&!/checked|<a /.test(consent),name+' separate consent');
+  assert(html.includes('class="form-detail brief-policy"><a class="under" href="https://pyxstudio.ru/privacy"'),name+' policy');
+  assert(html.includes('mailto:'+email+'?subject='+(name.startsWith('en/')?'Withdraw%20consent':'Отзыв%20согласия')),name+' withdrawal');
   assert.deepEqual(attrs(html,'data-reference'),Object.keys(projects),name+' case presets');
   const services=attrs(html,'data-option');
   for(const [key,items] of Object.entries(groups))
@@ -192,3 +197,19 @@ for(const name of globSync('**/*.css',{cwd:root})){
 assert(!readFileSync(join(root,'pyx-assets/mobile.js'),'utf8').includes('signoff-pixels'),'animated footer');
 console.log(pages.size+' pages, '+references.length+' local references checked.');
 checkSEO(root,primary,true);
+
+// Every redirect must lead directly to a canonical sitemap entry.
+const routes=readFileSync('redirects.csv','utf8');
+assert.equal(routes,redirectList(root),'outdated redirects.csv');
+const canonicals=new Set([...readFileSync(join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
+const redirects=new Map();
+for(const row of routes.trim().split('\n').slice(1)){
+ const [from,to,status]=row.split(',');
+ assert.equal(status,'301',row);
+ assert(!canonicals.has(from)&&canonicals.has(to)&&!redirects.has(from),row);
+ redirects.set(from,to);
+}
+assert.equal(redirects.get('/services/websites.html'),'/websites/');
+assert.equal(redirects.get('/articles/articles.html'),'/articles/');
+assert.equal(redirects.get('/privacy.html'),'/privacy');
+console.log(redirects.size+' aliases with a single hop to a canonical destination.');

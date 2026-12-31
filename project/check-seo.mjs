@@ -59,7 +59,10 @@ export function checkSEO(root,base,indexable){
    for(const [i,p] of trail.entries())assert(p.position===i+1&&addresses.has(p.item),name+' breadcrumb');
   }
   if(route!=='projects/'&&route.startsWith('projects/'))assert.equal(page.mainEntity['@type'],'CreativeWork',name);
-  if(Object.hasOwn(services,route.split('/')[0]))assert.equal(page.mainEntity['@type'],'Service',name);
+  if(Object.hasOwn(services,route.split('/')[0])){
+   assert.equal(page.mainEntity['@type'],'Service',name);
+   assert.deepEqual(page.mainEntity.areaServed,{'@type':'Country',name:en?'Russia':'Россия'},name);
+  }
   if(route==='projects/'||route==='services/'){
    const items=page.mainEntity.itemListElement;
    assert.equal(items.length,Object.keys(route==='projects/'?projects:services).length,name);
@@ -93,6 +96,8 @@ export function checkSEO(root,base,indexable){
  }
  if(base===primary){
   const robots=read('robots.txt');
+  assert.deepEqual(robots.split('\n').filter(line=>line.startsWith('Clean-param:')),
+   ['Clean-param: service&scope&case /contacts/','Clean-param: service&scope&case /en/contacts/']);
   assert(robots.includes('Sitemap: '+base+'sitemap.xml')&&!/^Disallow:\s*\/\s*$/m.test(robots));
  }
  if(indexable){
