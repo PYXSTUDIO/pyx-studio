@@ -161,6 +161,7 @@ function render(path,title,description,content,{active=path,cta=true,service='',
  const picked=service?groups[service].findIndex(x=>path===service+'/'+x.slug):-1;
  const conceptStyles=/\b(?:concept-badge|concept-case|concept-title|label-stage|web-face|sample-link|strip-copy|media-talve|media-bend)\b|class="try /.test(content);
  const labStyles=content.includes('class="lab ');
+ const study=content.includes('data-study="');
  const html=`<!doctype html>
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -180,17 +181,18 @@ ${meta()}
 <link rel="stylesheet" href="/pyx-assets/revision.css?v=27">
 <link rel="stylesheet" href="/pyx-assets/mobile.css?v=27">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
+${study?'<link rel="stylesheet" href="/pyx-assets/studies.css"><script defer src="/pyx-assets/studies.js"></script>':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=27">
 ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"></script>':''}
-${service==='automation'?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
+${service==='automation'&&!study?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
 ${path==='about'?'<script defer src="/pyx-assets/editor.js?v=27"></script>':''}
 <script defer src="/pyx-assets/features.js?v=27"></script>
 ${path==='about'?'<script defer src="/pyx-assets/company.js"></script><script defer src="/pyx-assets/card.js"></script>':''}
 <script defer src="${base}main.js?v=27"></script>
 <script defer src="${base}mobile.js?v=27"></script>
-${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'?'<script defer src="/pyx-assets/concepts.js"></script>':''}
+${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'&&!study?'<script defer src="/pyx-assets/concepts.js"></script>':''}
 <script>${arrival}</script>
 <script defer src="${base}transitions.js?v=25"></script>
 </head><body data-page="${path||'home'}">
@@ -252,7 +254,8 @@ function casePage(id,p,i){
  `<article class="case${concepts[id]?' concept-case':''}">${concepts[id]?`<div class="concept-title"><span>${p.label}</span><span class="concept-badge">Концепт</span></div>`:''}${display(p.name,'case-title',p.size||(id==='mario-mikke'?'11.4':''))}
  <div class="case-intro">${info}<div class="intro-text"><h2 class="case-question">${proof[id][0]}</h2>${p.intro.map(s=>`<p>${s}</p>`).join('')}${p.site?outside(...p.site,'pill outgoing'):''}</div></div>
  <div class="case-cover">${id==='miracon'?media('mir-cover',{eager:true}):['talve','bend'].includes(id)?`<a href="#try" class="sample-link" aria-label="${id==='talve'?'Рассчитать проживание':'Примерить кресло'}">${media(p.hero,{eager:true})}</a>`:light(p.hero,{eager:true})}</div>
- ${p.sections.map(([t,d,img,caption])=>`<section class="case-row"><div><h2>${t}</h2><p>${d}</p></div><figure>${img==='mir-plans'?floorPlans():automationDemo(img)||conceptFigure(img)||caseFigure(img,media,light)}${caption?`<figcaption>${caption}</figcaption>`:''}</figure></section>`).join('')}
+ ${p.sections.map(([t,d,img,caption])=>`<section class="case-row"${img===id+'-sample'?' hidden':''}><div><h2>${t}</h2><p>${d}</p></div><figure>${img===id+'-sample'?`<div class="edition ed-${id}" data-study="${id}" id="try"></div>`:img==='mir-plans'?floorPlans():automationDemo(img)||conceptFigure(img)||caseFigure(img,media,light)}${caption?`<figcaption>${caption}</figcaption>`:''}</figure></section>`).join('')}
+ ${p.scene?`<figure class="ed-scene">${light(p.scene)}<figcaption>${p.caption}</figcaption></figure>`:''}
  ${outcome(id,p)}
  </article>
  <section class="next-work section"><div><p class="meta">Следующий проект</p><a class="next-title" data-next="${next}" href="${projectLink(next)}">${n.name}</a><p class="meta">${n.label}</p>${go('/projects/','Все проекты')}</div>
@@ -271,6 +274,8 @@ render('services','Услуги','Делаем сайты, проектируе�
  ])}</section>`,{cta:'Расскажите, что вы планируете'});
 function related(key,featured,onlyNew=false){
  const more=Object.entries(projects).filter(([id,p])=>p.tags.includes(key)&&id!==featured&&(!onlyNew||concepts[id]));
+ // Show each pair together on its service page, preserving the order of earlier work.
+ more.sort(([,a],[,b])=>Number(!!b.scene)-Number(!!a.scene));
  if(!more.length)return '';
  return `<section class="section study-references"><h2>${key==='automation'&&!featured?'Проекты':'Ещё проекты'}</h2><div class="works">${more.map(([id,p])=>tile(id,p,2)).join('')}</div></section>`
 }

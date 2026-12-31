@@ -1,3 +1,4 @@
+import {collection,applications} from './collection.mjs';
 // The brief, presentation and result share a single bilingual case record.
 export const dictionary={},concepts={},conceptProof={},conceptAlts={},conceptDims={};
 const t=s=>{
@@ -181,3 +182,24 @@ add('pulp','automation',null,['pulp-order','pulp-detail'],`
 Синяя бумага PULP и карточка заказа с проверкой остатка в 1С|Blue PULP stock and an order preview showing a 1C inventory check
 Две записи журнала PULP для одного заказа без повторного резервирования|Two PULP log entries for one order with no duplicate reservation
 `);
+
+collection(add);
+
+for(const [id,pair] of Object.entries(applications)){
+ const wide=['velin','brum'].includes(id);
+ const physical=['volna','kern','nori','tala'].includes(id);
+ const scene=id+'-scene';
+ if(physical)conceptDims[id+'.webp']=[1080,720];
+ if(physical||wide)conceptDims[id+'-detail.webp']=[1080,720];
+ conceptDims[scene+'.webp']=wide?[1440,538]:[1080,718];
+ const [alt,caption]=pair.map(t);
+ conceptAlts[scene]=alt;
+ dictionary['Увеличить изображение. '+alt]='Enlarge image. '+dictionary[alt];
+ Object.assign(concepts[id],{scene,caption});
+}
+Object.assign(dictionary,{
+ 'Брендинг · Концепт':'Branding · Concept',
+ 'Автоматизация · Концепт':'Automation · Concept',
+ 'Графика фестиваля на афишах и пропусках':'Festival graphics for posters and passes',
+ 'Редактор глав подкаста с таймкодами':'Podcast chapter editor with timestamps'
+});

@@ -208,7 +208,11 @@ const originalProjects = {
   }
 };
 
-const galleryOrder=['talve','ritm','lumo','arh','solta','ryad','mario-mikke','pulp','lino','bend','nastoyashchiy-pozitiv','reys','mera','miracon','iceflow','sloi','xport'];
+const galleryOrder=[
+ 'volna','velin','arh','nori','rif','mario-mikke','echo','iceflow','tala','kadr',
+ 'talve','kern','xport','inko','brum','ritm','solta','lumo','miracon','ryad',
+ 'pulp','lino','bend','nastoyashchiy-pozitiv','reys','mera','sloi'
+];
 const allProjects={...originalProjects,...concepts};
 export const projects=Object.fromEntries([...new Set([...galleryOrder,...Object.keys(allProjects)])].map(id=>[id,allProjects[id]]));
 export const articles=[

@@ -4,8 +4,10 @@ import {projects,articles,services} from './content.mjs';
 import {choice} from './details.mjs';
 
 const highlights=['arh','mario-mikke','nastoyashchiy-pozitiv','xport'];
-const selection=['mario-mikke','arh','iceflow','nastoyashchiy-pozitiv','xport','sloi','miracon','talve'];
+const selection=['mario-mikke','volna','echo','arh','iceflow','nastoyashchiy-pozitiv','xport','sloi','miracon','talve'];
 const captions={
+ volna:['Брендинг · Концепт','Графика фестиваля на афишах и пропусках'],
+ echo:['Автоматизация · Концепт','Редактор глав подкаста с таймкодами'],
  'mario-mikke':['Интернет-магазин','Выбор трикотажа по цвету, размеру и составу'],
  arh:['Веб-разработка','Портфолио архитектурного бюро'],
  'nastoyashchiy-pozitiv':['Брендинг','Логотип и аватар магазина электроники'],
@@ -46,7 +48,7 @@ export function featured(media,motion,home=false){
     const [tag,description]=captions[k];
     const wide=home&&['mario-mikke','sloi'].includes(k);
     return `<a class="work-tile${wide?' wide-work':''}" href="/projects/${k}/">
-   <div class="tile-visual">${media(projects[k].cover,{small:true})}${wide?'':motion(k,media)}<span class="case-link">${['sloi','talve'].includes(k)?'Смотреть концепт':'Смотреть кейс'}</span></div>
+   <div class="tile-visual">${media(projects[k].cover,{small:true})}${wide?'':motion(k,media)}<span class="case-link">${projects[k].concept?'Смотреть концепт':'Смотреть кейс'}</span></div>
    <div class="tile-caption"><h3>${projects[k].name}</h3><span class="scope-tag">${tag}</span></div><p>${description}</p>
   </a>`;
   }).join('')}</div>
