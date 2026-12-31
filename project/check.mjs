@@ -39,6 +39,23 @@ const attrs=(markup,key)=>[...markup.matchAll(new RegExp('\\s'+key+'="([^"]*)"',
 const count=s=>s.length;
 for(const name of globSync('**/*.html',{cwd:root})){
  const html=readFileSync(join(root,name),'utf8');
+ if(name==='pyx-assets/skobki/demo.html'){
+  assert(html.includes('name="robots" content="noindex,nofollow"'));
+  assert.equal(attrs(html,'id').length,new Set(attrs(html,'id')).size);
+  assert(!html.includes('<form')&&!html.includes('<input'));
+  for(const path of [...attrs(html,'src'),...attrs(html,'href')]){
+   if(path.startsWith('#'))assert(attrs(html,'id').includes(path.slice(1)),path);
+   else assert(statSync(join(root,dirname(name),path)).isFile(),path);
+  }
+  for(const lang of ['', 'en/']){
+   const caseHtml=readFileSync(join(root,lang,'projects/skobki/index.html'),'utf8');
+   assert(caseHtml.includes('href="/'+name+'"')&&caseHtml.includes('class="concept-badge"'));
+   for(const page of ['','projects/','websites/','websites/landing/']){
+    assert(readFileSync(join(root,lang,page,'index.html'),'utf8').includes('href="/'+lang+'projects/skobki/'),lang+page+' missing Skobki');
+   }
+  }
+  continue;
+ }
  if(name==='404.html'){assert(html.includes('noindex,follow'));continue}
  assert(html.includes(policy.meta())&&html.indexOf(policy.meta())<html.indexOf('<link'),name+' head order');
  assert.deepEqual([...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]),[policy.arrival],name+' startup script');

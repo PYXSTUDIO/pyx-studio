@@ -75,6 +75,11 @@ export function checkSEO(root,base,indexable){
    const link=new URL(href.replaceAll('&amp;','&'),url);
    link.search='';link.hash='';
    if(link.href.startsWith(base)){
+    if(link.href===base+'pyx-assets/skobki/demo.html'){
+     assert.equal(route,'projects/skobki/');
+     assert(read('pyx-assets/skobki/demo.html').includes('name="robots" content="noindex,nofollow"'));
+     continue;
+    }
     assert(addresses.has(link.href)||(base===primary&&retained.includes(link.href.slice(base.length))),name+' '+link.href);
     if(addresses.has(link.href))outbound.add(link.href);
    }

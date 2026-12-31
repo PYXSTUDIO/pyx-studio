@@ -30,7 +30,8 @@ function details(route,en){
  const entry=id?cases[id]:sections[key];
  if(!entry)throw Error('Missing search copy for '+key);
  const [label,description]=entry[en?1:0];
- const projectName=id?(en&&id==='nastoyashchiy-pozitiv'?'Nastoyashchiy Pozitiv':projects[id].name):'';
+ const localName=en?{'skobki':'Skobki','nastoyashchiy-pozitiv':'Nastoyashchiy Pozitiv'}[id]:null;
+ const projectName=id?(localName||projects[id].name):'';
  const name=id?projectName+' · '+label:label;
  return {name,title:name+' — PYX Studio',label,description,projectName,id};
 }

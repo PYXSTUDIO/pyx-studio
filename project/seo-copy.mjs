@@ -45,6 +45,7 @@ function parse(source){
 export const sections=parse(rows);
 
 export const cases=parse(`
+skobki|Сайт стоматологии с онлайн-записью|Dental clinic website and appointment picker|Концепт сайта стоматологии «Скобки». Посмотрите услуги и цены, познакомьтесь с врачами и попробуйте выбрать время приёма в демоверсии.|Explore the Skobki dental clinic concept. Browse treatments and prices, meet the dentists and try the interactive appointment flow in a Russian-language demo.
 krosh|Айдентика пекарни|Bakery branding|Концепт айдентики KROSH. Бегущий багет на вывеске, обёртке и бумажном пакете. Проверьте, как меняется рисунок при разной высоте сгиба.|Brand concept for KROSH bakery with a running baguette on signs and paper bags. Try different folds to see how much of the design stays visible.
 mys|Сайт дома на побережье|Coastal property website|Концепт сайта MYS с интерактивным планом этажа. Выберите комнату, чтобы сравнить площадь, вид из окна и выходы на террасу или во двор.|A website concept for MYS, a house on the coast. Explore an interactive floor plan to compare room sizes, views and outdoor access.
 depo|Интерфейс пересадки на электричку|Rail transfer interface|Концепт приложения DEPO. Проверьте, сколько времени остаётся до электрички, если выбрать лифт вместо лестницы или приехать с задержкой.|DEPO is a commuter rail app concept. Compare walking times, choose a lift or stairs and see how a delay affects the next available connection.

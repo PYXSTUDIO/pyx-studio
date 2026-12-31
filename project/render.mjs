@@ -201,7 +201,7 @@ ${path==='about'?'<script defer src="/pyx-assets/editor.js?v=27"></script>':''}
 ${path==='about'?'<script defer src="/pyx-assets/company.js"></script><script defer src="/pyx-assets/card.js"></script>':''}
 <script defer src="${base}main.js?v=${hasBrief?32:30}"></script>
 <script defer src="${base}mobile.js?v=27"></script>
-${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'&&!study?'<script defer src="/pyx-assets/concepts.js"></script>':''}
+${path.startsWith('projects/')&&concepts[path.slice(9)]&&!concepts[path.slice(9)].demo&&service!=='automation'&&!study?'<script defer src="/pyx-assets/concepts.js"></script>':''}
 <script>${arrival}</script>
 <script defer src="${base}transitions.js?v=25"></script>
 </head><body data-page="${path||'home'}">
@@ -268,7 +268,7 @@ function casePage(id,p){
  <dt>Отрасль</dt><dd>${p.industry}</dd>${p.region?`<dt>География</dt><dd>${p.region}</dd>`:''}${p.year?`<dt>Год</dt><dd>${p.year}</dd>`:''}${p.concept&&!concepts[id]?'<dt>Формат</dt><dd>Концепт</dd>':''}</dl>`;
  render('projects/'+id,p.name+' · '+p.label, p.intro[0],
  `<article class="case${concepts[id]?' concept-case':''}">${concepts[id]?`<div class="concept-title"><span>${p.label}</span><span class="concept-badge">Концепт</span></div>`:''}${display(p.name,'case-title',p.size||(id==='mario-mikke'?'11.4':''))}
- <div class="case-intro">${info}<div class="intro-text"><h2 class="case-question">${proof[id][0]}</h2>${p.intro.map(s=>`<p>${s}</p>`).join('')}${p.site?outside(...p.site,'pill outgoing'):''}${p.action?`<a hidden class="under study-link" href="#try">${p.action}<span aria-hidden="true">↓</span></a>`:''}</div></div>
+ <div class="case-intro">${info}<div class="intro-text"><h2 class="case-question">${proof[id][0]}</h2>${p.intro.map(s=>`<p>${s}</p>`).join('')}${p.site?outside(...p.site,'pill outgoing'):''}${p.demo?`<a class="pill accent outgoing" href="${base}${p.demo}" target="_blank" rel="noopener">Открыть демоверсию</a>`:''}${p.action?`<a hidden class="under study-link" href="#try">${p.action}<span aria-hidden="true">↓</span></a>`:''}</div></div>
  <div class="case-cover">${id==='miracon'?media('mir-cover',{eager:true}):['talve','bend'].includes(id)?`<a href="#try" class="sample-link" aria-label="${id==='talve'?'Рассчитать проживание':'Примерить кресло'}">${media(p.hero,{eager:true})}</a>`:light(p.hero,{eager:true})}</div>
  ${p.sections.map(([t,d,img,caption])=>`<section class="case-row"${img===id+'-sample'?' hidden':''}><div><h2>${t}</h2><p>${d}</p></div><figure>${img===id+'-sample'?`<div class="edition ed-${id}" data-study="${id}" id="try" tabindex="-1"></div>`:img==='mir-plans'?floorPlans():automationDemo(img)||conceptFigure(img)||caseFigure(img,media,light)}${caption?`<figcaption>${caption}</figcaption>`:''}</figure></section>`).join('')}
  ${p.scene?`<figure class="ed-scene">${light(p.scene)}<figcaption>${p.caption}</figcaption></figure>`:''}
@@ -290,7 +290,7 @@ render('services','Услуги','Делаем сайты, проектируе�
  ])}</section>`,{cta:'Расскажите, что вы планируете'});
 // Put the most relevant examples first on each specialist service route.
 const examplesByTopic={
- property:['mys','talve'], developer:['mys','miracon'], store:['spur','velin'],landing:['spur','brum'],corporate:['mys','brum'],
+ property:['mys','talve'], developer:['mys','miracon'], store:['spur','velin'],landing:['skobki','spur'],corporate:['mys','brum'],
  logo:['krosh','kern'],identity:['katok','krosh'],brandbook:['katok','volna'],
  audit:['depo','kadr'],prototype:['flux','depo'],'design-system':['flux','rif'],
  product:['iskra','tala'],range:['pik','nori'],label:['iskra','pik'],
@@ -299,7 +299,7 @@ const examplesByTopic={
 function related(key,featured,onlyNew=false,topic=''){
  const more=Object.entries(projects).filter(([id,p])=>p.tags.includes(key)&&id!==featured&&(!onlyNew||concepts[id]));
  const first=examplesByTopic[topic]||[];
- const priority=([id,p])=>first.includes(id)?first.indexOf(id):p.workshop?2:p.scene?3:4;
+ const priority=([id,p])=>first.includes(id)?first.indexOf(id):p.demo?2:p.workshop?3:p.scene?4:5;
  more.sort((a,b)=>priority(a)-priority(b));
  if(!more.length)return '';
  return `<section class="section study-references"><h2>${key==='automation'&&!featured?'Проекты':'Ещё проекты'}</h2><div class="works">${more.map(([id,p])=>tile(id,p,2)).join('')}</div></section>`

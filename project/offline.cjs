@@ -14,7 +14,7 @@ const fonts=['latin','cyrillic'].map(kind=>{
 });
 fs.writeFileSync(fontCss,fonts.join('\n'));
 for(const rel of fs.globSync('**/*.html',{cwd:publicDir})){
- if(rel==='404.html')continue;
+ if(rel==='404.html'||rel==='pyx-assets/skobki/demo.html')continue;
  const out=pageFor(rel);
  const html=fs.readFileSync(path.join(publicDir,rel),'utf8')
    .replace(meta(),meta(true))

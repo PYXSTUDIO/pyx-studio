@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf9f5">
+<title>Скобки — стоматология в Москве · Концепт PYX Studio</title>
+<meta name="description" content="Демонстрационный сайт вымышленной стоматологии «Скобки». Выберите направление, врача и время приёма в интерактивном примере PYX Studio.">
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="go" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+ <symbol id="smile" viewBox="0 0 50 42"><path d="M5 7C5 45 45 45 45 7" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="9"/></symbol>
+ <symbol id="sun" viewBox="0 0 36 36"><path d="M18 0v36M0 18h36M5.3 5.3l25.4 25.4m0-25.4L5.3 30.7" fill="none" stroke="currentColor" stroke-width="5.6"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+<a class="skip" href="#services">К услугам</a>
+<header class="wrap head">
+ <a class="brand" href="#top" aria-label="Скобки, на главную"><svg aria-hidden="true"><use href="#smile"/></svg>скобки</a>
+ <nav id="menu" aria-label="Разделы сайта"><a href="#services">Услуги и цены</a><a href="#doctors">Врачи</a><a href="#clinic">Клиника</a><a href="#faq">Вопросы</a></nav>
+ <button class="pill dark" data-book>Записаться <svg aria-hidden="true"><use href="#go"/></svg></button>
+ <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main class="wrap">
+ <section class="hero" aria-labelledby="headline">
+  <div class="lead">
+   <div class="kicker"><svg aria-hidden="true"><use href="#sun"/></svg>Стоматология в Москве</div>
+   <h1 id="headline">Улыбка —<br>это <em>личное</em></h1>
+   <p>Лечим зубы и бережём то, что делает вашу улыбку именно вашей.</p>
+   <button class="pill red" data-book>Выбрать время <svg aria-hidden="true"><use href="#go"/></svg></button>
+   <a class="meet" href="#doctors"><span><img src="anna.webp" width="48" height="48" alt=""><img src="mark.webp" width="48" height="48" alt=""></span>Наши врачи <svg aria-hidden="true"><use href="#arr"/></svg></a>
+  </div>
+  <div class="portrait" role="group" aria-label="Галерея клиники">
+   <img id="photo" width="1080" height="1350" src="smile.webp" fetchpriority="high" alt="Девушка в красной футболке смеётся на солнце">
+   <div class="stamp" aria-hidden="true">
+    <svg viewBox="0 0 124 124"><defs><path id="arc" d="M62,62 m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0"/></defs>
+    <text><textPath href="#arc" textLength="287">СКОБКИ · СТОМАТОЛОГИЯ · МОСКВА · </textPath></text>
+    <use href="#smile" x="33" y="35" width="58" height="54"/></svg>
+   </div>
+   <div class="slide-controls">
+    <button aria-label="Предыдущее фото" data-direction="-1"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+    <span aria-live="polite" aria-atomic="true" id="counter">01 / 03</span>
+    <button aria-label="Следующее фото" data-direction="1"><svg aria-hidden="true"><use href="#arr"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <section class="section services" id="services">
+  <div><h2>Услуги <br>и <em>цены</em></h2><p class="note">Здесь можно выбрать повод для визита. Если сомневаетесь, начните со знакомства с врачом.</p></div>
+  <div class="list">
+   <details open><summary><span>Первая встреча</span><small>2 500 ₽</small></summary><p>Обсудим, что вас беспокоит, проведём осмотр и разберём возможные следующие шаги.</p><button class="text-btn" data-book data-visit="0">Выбрать врача <svg aria-hidden="true"><use href="#go"/></svg></button></details>
+   <details><summary><span>Гигиена</span><small>от 7 500 ₽</small></summary><p>Профессиональная чистка и время на вопросы о домашнем уходе. Можно принести свою щётку и показать, как вы ей пользуетесь.</p><button class="text-btn" data-book data-visit="1">Выбрать время <svg aria-hidden="true"><use href="#go"/></svg></button></details>
+   <details><summary><span>Лечение зубов</span><small>от 9 000 ₽</small></summary><p>На приёме уделим внимание конкретному зубу. До начала лечения вместе обсудим этапы и стоимость.</p><button class="text-btn" data-book data-visit="2">Выбрать время <svg aria-hidden="true"><use href="#go"/></svg></button></details>
+   <details><summary><span>Ортодонтия</span><small>от 3 500 ₽</small></summary><p>На консультации можно обсудить прикус, задать вопросы о брекетах и элайнерах. Указана цена первого приёма ортодонта.</p><button class="text-btn" data-book data-visit="3">Выбрать время <svg aria-hidden="true"><use href="#go"/></svg></button></details>
+  </div>
+ </section>
+ <section class="section" id="doctors">
+  <div class="title-row"><h2>Наши <em>врачи</em></h2><p class="note">С кем вам будет комфортно? Узнайте, как проходит первая встреча.</p></div>
+  <div class="pair">
+   <article><img src="anna.webp" width="614" height="614" alt="Анна Белова" loading="lazy"><h3>Анна Белова</h3><span>Стоматолог-терапевт</span>
+    <p>«Сначала я спрашиваю, как проходили ваши прошлые визиты. Так я понимаю, что стоит объяснить подробнее и когда лучше сделать паузу».</p>
+    <button class="text-btn" data-book data-doc="0">К Анне <svg aria-hidden="true"><use href="#go"/></svg></button></article>
+   <article><img src="mark.webp" width="614" height="614" alt="Марк Волков" loading="lazy"><h3>Марк Волков</h3><span>Ортодонт</span>
+    <p>«Начинаю с вопроса о том, что вам нравится в вашей улыбке. Потом вместе обсуждаем, что вы хотели бы изменить».</p>
+    <button class="text-btn" data-book data-doc="1">К Марку <svg aria-hidden="true"><use href="#go"/></svg></button></article>
+  </div>
+ </section>
+ <section class="section" id="clinic">
+  <div class="title-row"><h2>Внутри <em>клиники</em></h2><p class="note">Свет из больших окон, тёплое дерево и два тихих кабинета. Загляните к нам до визита.</p></div>
+  <div class="pair rooms">
+   <figure><img src="hall.webp" width="614" height="614" loading="lazy" alt="Светлая стойка у входа и кресло цвета мандарина"><figcaption>01　Зона ожидания</figcaption></figure>
+   <figure><img src="room.webp" width="614" height="614" loading="lazy" alt="Кабинет с большим окном и креслом"><figcaption>02　Кабинет</figcaption></figure>
+  </div>
+ </section>
+ <section class="section services" id="faq">
+  <h2>Перед <em>визитом</em></h2>
+  <div class="list">
+   <details><summary>Сколько времени заложить?</summary><p>Для первой встречи мы оставляем 45 минут. Если приходите впервые, запланируйте ещё 10 минут на знакомство с администратором и документы.</p></details>
+   <details><summary>Что взять с собой?</summary><p>Возьмите документ, удостоверяющий личность. Если на руках есть снимки и заключения от других врачей, их тоже можно принести.</p></details>
+   <details><summary>А если я волнуюсь?</summary><p>Скажите об этом в начале встречи. Можно договориться о знаке для паузы и попросить врача заранее объяснять каждый шаг.</p></details>
+   <details><summary>Когда я узнаю стоимость?</summary><p>Стоимость первой встречи указана в списке услуг. После осмотра врач подготовит смету и обсудит её с вами до начала лечения.</p></details>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <div class="foot-top"><h2>До <em>встречи</em></h2><button class="pill dark" data-book>Выбрать время <svg aria-hidden="true"><use href="#go"/></svg></button></div>
+ <div class="last"><a class="brand" href="#top" aria-label="Скобки, наверх"><svg aria-hidden="true"><use href="#smile"/></svg>скобки</a>
+ <p>Концепт PYX Studio. Клиника, врачи, цены и расписание вымышлены. Запись демонстрационная.</p><a href="#top">Наверх ↑</a></div>
+</div></footer>
+<dialog id="booking" aria-labelledby="dialog-title">
+ <div class="dialog-body">
+  <div class="dialog-top"><span class="kicker"><svg aria-hidden="true"><use href="#sun"/></svg>Демоверсия</span><button aria-label="Закрыть" id="close">×</button></div>
+  <h2 id="dialog-title" tabindex="-1">Выбор времени</h2>
+  <div id="options">
+   <label for="visit">Услуга</label><select id="visit"></select>
+   <fieldset><legend>Врач</legend><div class="choices" id="who"></div></fieldset>
+   <fieldset><legend>Дата</legend><div class="choices" id="when"></div></fieldset>
+   <fieldset><legend>Время</legend><div class="choices" id="hours"></div></fieldset>
+  </div>
+  <div id="summary" hidden><dl></dl><p>Так выглядела бы ваша запись. Это пример из портфолио, время не забронировано.</p></div>
+  <div class="actions"><button id="proceed" class="pill dark" disabled>Посмотреть запись</button><button id="again" class="text-btn" hidden>Изменить выбор</button></div>
+  <p id="status" aria-live="polite">Это пример. Данные не отправляются.</p>
+ </div>
+</dialog>
+</body></html>

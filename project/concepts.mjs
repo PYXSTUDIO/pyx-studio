@@ -303,3 +303,33 @@ for(const [id,prompt] of Object.entries({
  rama:'Подобрать раму|Choose a frame',
  loft:'Разобрать заявку гостя|Route a guest request'
 }))concepts[id].action=t(prompt);
+
+// A complete, independently usable Russian demo linked from both case studies.
+{
+ const name=t('Скобки|Skobki');
+ const label=t('Сайт стоматологической клиники|Dental clinic website');
+ const intro=t('«Скобки» — вымышленная стоматология в Москве. Для неё мы придумали название, нарисовали знак и собрали сайт, на котором можно познакомиться с врачом до первой встречи.|Skobki is a fictional dental practice in Moscow. We named the clinic, drew its symbol and built a website where visitors can meet their dentist before the first appointment.');
+ const story=t('Попробуйте выбрать время через карточку врача или список услуг. В демоверсии можно пройти весь путь без телефона и почты. Запись никуда не отправляется.|Start with a dentist or a service and choose a time. This Russian-language demo lets you explore the whole flow without entering contact details or booking a real appointment.');
+ t('Открыть демоверсию|Open demo in Russian');
+ t('Сайт стоматологии с выбором врача и времени приёма|A dental practice website with an appointment picker');
+ dictionary[name+' · '+label+' — PYX Studio']='Skobki · Dental clinic website — PYX Studio';
+ concepts.skobki={name,label,industry:t('Стоматология|Dentistry'),tags:['websites'],concept:true,cover:'skobki',hero:'skobki',
+  demo:'skobki/demo.html',intro:[intro,story],sections:[
+   [t('Сначала цена|Price at a glance'),t('У каждого направления есть строка с ценой. Если её раскрыть, видно, что входит в приём. При переходе к записи сайт запоминает выбранную услугу и показывает подходящих врачей.|Each service has its price on the right. Expand a row to see what the visit includes. The appointment picker keeps that service selected and shows the relevant dentists.'),'skobki-services'],
+   [t('Знакомство с клиникой|A first look inside'),t('На первом экране — живой смех. За ним следуют стойка администратора и кабинет. Мы повторили в интерфейсе цвет кресла в зоне ожидания, а из круглой скобки сделали улыбку.|The opening portrait captures a laugh. The next two photographs take visitors from reception to the treatment room. The orange chair inspired the accent colour, and a rotated bracket became a smile.'),'skobki-space'],
+   [t('От портрета к расписанию|From portrait to appointment'),t('На телефоне можно начать с врача. В окне записи уже выбрано его имя. Сначала посетитель выбирает день и время, затем проверяет стоимость и при желании возвращается к расписанию.|On a phone, visitors can start with a dentist. Their name is already selected when the picker opens. Visitors can choose a day and time, check the price and go back to adjust the visit.'),'skobki-mobile']
+  ]};
+ conceptProof.skobki=[t('Как показать, что ждёт на первом приёме?|What should a first visit feel like?'),
+  t('Название, визуальный стиль, дизайн и разработка адаптивного сайта|Naming, visual identity, web design and responsive development'),
+  t('Оба пути записи ведут к одной карточке. В ней собраны услуга, имя врача, дата, время и стоимость. Чтобы поменять один пункт, не приходится начинать заново.|Both routes end with one summary showing the service, dentist, date, time and price. Visitors can change a choice without starting over.'),
+  t('Обсудить сайт клиники|Discuss a clinic website')];
+ for(const [key,caption] of Object.entries({
+  skobki:'Первый экран «Скобок» с портретом и кнопкой выбора времени|Skobki homepage with a portrait and appointment button',
+  'skobki-services':'Список услуг и стоимость первого приёма|Services and first appointment pricing',
+  'skobki-space':'Интерьер зоны ожидания и кабинета стоматолога|The reception area and a dental treatment room',
+  'skobki-mobile':'Мобильные экраны главной, карточки врача и выбора времени|Mobile homepage, dentist profile and appointment picker'
+ })){
+  const alt=t(caption);conceptAlts[key]=alt;conceptDims[key+'.webp']=[1620,1080];
+  dictionary['Увеличить изображение. '+alt]='Enlarge image. '+dictionary[alt];
+ }
+}
