@@ -45,6 +45,8 @@ function mount(title,meta,fields,draw){
  }));
  update();
  app.closest('.case-row').hidden=false;
+ const shortcut=document.querySelector('.study-link');
+ if(shortcut)shortcut.hidden=false;
  return update;
 }
 function volna(){
@@ -282,4 +284,3 @@ function loft(){
 const studies={krosh,katok,pik,iskra,mys,spur,flux,depo,rama,loft,volna,kern,nori,tala,velin,brum,rif,kadr,echo,inko};
 if(Object.hasOwn(studies,app.dataset.study))studies[app.dataset.study]();
 })();
-
