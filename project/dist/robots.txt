@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /scripts/
+
+Sitemap: https://pyxstudio.ru/sitemap.xml

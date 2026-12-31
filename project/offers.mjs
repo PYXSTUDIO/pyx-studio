@@ -140,7 +140,7 @@ topic('design-system','xport','xp-display','xp-mobile',`
 `)],
 packages:[
 topic('product','sloi','sloi','sloi-campaign',`
-Дизайн упаковки|Product packaging
+Упаковка одного продукта|Single product packaging
 Спроектируем упаковку для одного продукта, от выбора главной надписи до файла на развёртке типографии.|Design a pack for one product, from the front panel message to print artwork on a dieline.
 Композиция лицевой стороны с названием и ключевыми свойствами.|Front panel with the name and key product attributes.
 Раскладка текстов и штрихкода с учётом швов и сгибов.|Copy and barcode placement around seams and folds.
@@ -240,7 +240,7 @@ const leads={
  automation:[services.automation.name,services.automation.headline,'Обсудить задачу'],
  style_logo:['Брендинг','Создаём логотип, подбираем шрифты и цвет. Показываем, как стиль работает на упаковке, вывеске и экране.','Обсудить бренд'],
  ux_ui:['Дизайн интерфейсов','Проверяем, где люди теряются в продукте. Проектируем сценарии и собираем экраны для разработки.','Обсудить интерфейс'],
- packages:['Дизайн упаковки','Помогаем заметить товар на полке и отличить один вариант от другого. Готовим макеты под требования типографии.','Обсудить упаковку']
+ packages:[t('Дизайн упаковки|Packaging design'),'Помогаем заметить товар на полке и отличить один вариант от другого. Готовим макеты под требования типографии.','Обсудить упаковку']
 };
 function artwork(id,cover,media,scroll=true){
  return `<a class="lead-work" href="/projects/${id}/">

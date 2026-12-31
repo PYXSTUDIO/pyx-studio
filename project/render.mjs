@@ -1,3 +1,4 @@
+import {prepareSearch,primary,crawlFiles,legacy,errorPage} from './seo.mjs';
 import policy from './policy.cjs';
 const {arrival,labFallback,briefFallback,meta,headers}=policy;
 import artwork from './artwork.json' with {type:'json'};
@@ -10,7 +11,7 @@ import {proof,outcome,floorPlans,featured,cornerMark} from './showcase.mjs';
 import {sources,labels,outside,brandTitle,caseFigure} from './details.mjs';
 import {about,directory,landing,studioFAQ} from './home.mjs';
 import {localize} from './languages.mjs';
-import {copyFileSync,mkdirSync,readdirSync,writeFileSync} from 'node:fs';
+import {readFileSync,copyFileSync,mkdirSync,readdirSync,writeFileSync} from 'node:fs';
 import {email,telegram,projects,services,articles,basicFAQ} from './content.mjs';
 
 const dir='dist', base='/pyx-assets/', home='https://pyxstudio.ru';
@@ -151,7 +152,7 @@ function header(active,service='',path=''){
  </div></header>`;
 }
 function footer(cta,service){
- return `<footer class="wrap">${cta?`<div class="closing"><h2>${cta===true?'Создаёте новый проект <br>и хотите связаться с нами?':cta}</h2><a href="${contactLink(service)}" class="closing-link">Связаться</a></div>`:''}
+ return `<footer class="wrap"${service?' id="contacts"':''}>${cta?`<div class="closing"><h2>${cta===true?'Создаёте новый проект <br>и хотите связаться с нами?':cta}</h2><a href="${contactLink(service)}" class="closing-link">Связаться</a></div>`:''}
  <a class="phone-only signoff" href="/" aria-label="PYX Studio, главная">${logo}</a>
  <div class="end">${direct()}<div class="legal"><nav aria-label="Меню в подвале">${Object.keys(pages).map(k=>entry(k)).join('')}</nav><p>© 2026 PYX Studio <span>Все права защищены</span> <a href="/about/#requisites">Реквизиты компании</a> <a href="${home}/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a></p></div></div>
  </footer>`;
@@ -178,6 +179,7 @@ ${meta()}
 <meta property="og:title" content="${title} — PYX Studio"><meta property="og:description" content="${description}">
 <meta property="og:image" content="${home}${imgPath(cover)}">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="/pyx-assets/touch-icon.png">
 <link rel="preload" href="${base}montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}style.css?v=27">
@@ -202,7 +204,7 @@ ${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'&
 <script defer src="${base}transitions.js?v=25"></script>
 </head><body data-page="${path||'home'}">
 ${header(active,service,path)}
-<main class="wrap" id="main">${content}</main>
+<main class="wrap" id="main"><span id="main-content" class="visually-hidden"></span>${content}</main>
 ${footer(cta,service)}
 <dialog id="lightbox" class="lightbox" aria-label="Просмотр макета"><form method="dialog"><button class="x-close" aria-label="Закрыть"></button></form><img alt=""></dialog>
 </body></html>`;
@@ -337,7 +339,7 @@ render('','Дизайн, разработка и автоматизация','С
 render('about','О студии','Как работает команда PYX Studio, чем мы занимаемся, как с нами связаться и получить реквизиты компании.',about(api),{cta:false,cover:'meeting'});
 render('articles','Статьи','Практические материалы PYX Studio о брендинге, дизайне, подготовке и продвижении сайта.',
  `${display('Статьи')}
- <div class="reading journal">${articles.map(([theme,title,slug,desc],i)=>`<a href="${home}/${slug}.html" target="_blank" rel="noopener">${articleArt(i)}<span class="topic">${theme}</span><div><h2>${title}</h2><p>${desc}</p></div><span class="under">Читать</span></a>`).join('')}</div>`,{cta:'Обсудим вашу задачу?'});
+ <div class="reading journal">${articles.map(([theme,title,slug,desc],i)=>`<a href="${home}/${slug}" target="_blank" rel="noopener">${articleArt(i)}<span class="topic">${theme}</span><div><h2>${title}</h2><p>${desc}</p></div><span class="under">Читать</span></a>`).join('')}</div>`,{cta:'Обсудим вашу задачу?'});
 const faqList=[
  ['general','Начало работы',[...basicFAQ,studioFAQ.tasks,studioFAQ.industries,studioFAQ.pricing,studioFAQ.international]],
  ...Object.entries(services).map(([k,s])=>[k,s.short,k==='websites'?[...s.questions,studioFAQ.responsive]:s.questions])
@@ -386,7 +388,10 @@ function draftDialog(){return `<dialog id="draft" aria-labelledby="draft-title">
  </div></dialog>`}
 
 localize();
+prepareSearch(dir);
+crawlFiles(dir,primary);
+writeFileSync(dir+'/404.html',errorPage(primary));
 copyFileSync('dist/index.html','integration/index.html');
 
 mkdirSync('dist/pages/services',{recursive:true});
-for(const key of Object.keys(services))copyFileSync('dist/'+key+'/index.html','dist/pages/services/'+key+'.html');
+for(const key of Object.keys(services))writeFileSync('dist/pages/services/'+key+'.html',legacy(readFileSync('dist/'+key+'/index.html','utf8'),key,primary));

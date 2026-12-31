@@ -2,16 +2,21 @@
 import { readFileSync, writeFileSync, mkdirSync, globSync, copyFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import {checkSEO} from './check-seo.mjs';
+import {github as origin,indexGithub,localHead,crawlFiles,legacy,errorPage} from './seo.mjs';
 
 const dest = resolve('..', 'pages-build');
-const origin = 'https://pyxstudio.github.io/pyx-studio/';
 mkdirSync(dest, {recursive:true});
-const files = globSync('**/*', {cwd:'dist'}).filter(f => f !== '_headers' && statSync(join('dist',f)).isFile());
+const files = globSync('**/*', {cwd:'dist'}).filter(f => !['_headers','robots.txt','sitemap.xml'].includes(f) && statSync(join('dist',f)).isFile());
 const targets = new Set(files);
 let checked = 0;
 for (const name of files) {
   const path = join(dest,name);
   mkdirSync(dirname(path), {recursive:true});
+  if(name==='404.html'){
+    writeFileSync(path,errorPage(origin));
+    continue;
+  }
   if (!name.endsWith('.html')) {
     copyFileSync(join('dist',name),path);
     continue;
@@ -29,12 +34,17 @@ for (const name of files) {
     checked++;
     return result;
   };
-  const page = readFileSync(join('dist',name),'utf8')
+  const old=name.match(/^pages\/services\/([a-z_]+)\.html$/);
+  const route=old?old[1]:name.replace(/^en\//,'').replace(/\/?index\.html$/,'');
+  const raw=readFileSync(join('dist',old?route+'/index.html':name),'utf8');
+  const translated=localHead(raw,route,name.startsWith('en/')?'en':'ru',origin,indexGithub);
+  const page = (old?legacy(translated,route,origin):translated)
     .replace(/\b(href|src|poster|data-zoom|data-wide|data-portrait)="(\/[^"]*)"/g,
       (_,attr,value)=>attr+'="'+link(value)+'"')
-    .replace(/\bsrcset="([^"]+)"/g,(_,list)=>'srcset="'+list.replace(/\/pyx-assets\/[^,\s]+/g,link)+'"')
-    .replace(/(<link rel="(?:canonical|alternate)"[^>]*?href="|<meta property="og:image" content=")https:\/\/pyxstudio\.ru\//g, '$1'+origin);
+    .replace(/\bsrcset="([^"]+)"/g,(_,list)=>'srcset="'+list.replace(/\/pyx-assets\/[^,\s]+/g,link)+'"');
   writeFileSync(path,page);
 }
+if(indexGithub)crawlFiles(dest,origin);
 writeFileSync(join(dest,'.nojekyll'),'');
 console.log(files.length+' files plus .nojekyll, '+checked+' references verified under '+origin);
+checkSEO(dest,origin,indexGithub);

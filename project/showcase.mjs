@@ -61,7 +61,7 @@ export function reading(){
  return `<section class="section selected-reading"><div class="section-top"><h2>Статьи</h2><a class="pill" href="/articles/">Все статьи</a></div>
  <div class="reading" data-rail="articles">${[0,2,4].map(i=>{
   const [theme,title,slug,desc]=articles[i];
-  return `<a href="https://pyxstudio.ru/${slug}.html" target="_blank" rel="noopener">${articleArt(i)}<span class="topic">${theme}</span><div><h3>${title}</h3><p>${desc}</p></div><span class="under">Читать</span></a>`;
+  return `<a href="https://pyxstudio.ru/${slug}" target="_blank" rel="noopener">${articleArt(i)}<span class="topic">${theme}</span><div><h3>${title}</h3><p>${desc}</p></div><span class="under">Читать</span></a>`;
  }).join('')}</div></section>`
 }
 export const reviewBlock=`<section class="section split" hidden id="reviews"><h2>Отзывы</h2><div data-reviews></div></section>`;

@@ -1,0 +1,6 @@
+.missing{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:3rem;padding-block:clamp(2rem,4vw,5rem)}
+.missing h1{font-size:clamp(2rem,6.6vw,7.5rem);letter-spacing:-.04em;font-weight:650;margin:.4em 0}
+.missing .number{font-size:clamp(6rem,23vw,22rem);font-weight:900;color:var(--hot);line-height:.85;letter-spacing:-.055em}
+.missing .pills{align-items:center;gap:1rem}
+.missing .under{font-size:1rem}
+.missing p:not(.number){max-width:38em}

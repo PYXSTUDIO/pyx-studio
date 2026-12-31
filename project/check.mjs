@@ -2,7 +2,9 @@
 import {globSync, readFileSync, statSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
 import assert from 'node:assert/strict';
+import {checkSEO} from './check-seo.mjs';
 import policy from './policy.cjs';
+import {primary} from './seo.mjs';
 import {email,projects} from './content.mjs';
 import {groups} from './offers.mjs';
 const root=resolve('dist');
@@ -36,6 +38,7 @@ const attrs=(markup,key)=>[...markup.matchAll(new RegExp('\\s'+key+'="([^"]*)"',
 const count=s=>s.length;
 for(const name of globSync('**/*.html',{cwd:root})){
  const html=readFileSync(join(root,name),'utf8');
+ if(name==='404.html'){assert(html.includes('noindex,follow'));continue}
  assert(html.includes(policy.meta())&&html.indexOf(policy.meta())<html.indexOf('<link'),name+' head order');
  assert.deepEqual([...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]),[policy.arrival],name+' startup script');
  for(const [,css] of html.matchAll(/<style>([\s\S]*?)<\/style>/g))assert([policy.labFallback,policy.briefFallback].includes(css),name+' fallback style');
@@ -188,3 +191,4 @@ for(const name of globSync('**/*.css',{cwd:root})){
 }
 assert(!readFileSync(join(root,'pyx-assets/mobile.js'),'utf8').includes('signoff-pixels'),'animated footer');
 console.log(pages.size+' pages, '+references.length+' local references checked.');
+checkSEO(root,primary,true);

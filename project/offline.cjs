@@ -14,9 +14,12 @@ const fonts=['latin','cyrillic'].map(kind=>{
 });
 fs.writeFileSync(fontCss,fonts.join('\n'));
 for(const rel of fs.globSync('**/*.html',{cwd:publicDir})){
+ if(rel==='404.html')continue;
  const out=pageFor(rel);
  const html=fs.readFileSync(path.join(publicDir,rel),'utf8')
-  .replace(meta(),meta(true))
+   .replace(meta(),meta(true))
+  .replace(/<meta http-equiv="refresh"[^>]*>\n/,'')
+  .replace(/<meta name="robots"[^>]*>/,'<meta name="robots" content="noindex,follow">')
   .replace(/<link rel="preload"[^>]+as="font"[^>]*>\n/g,'')
   .replace(/\bsrcset="([^"]+)"/g,(_,list)=>'srcset="'+list.replace(/\/pyx-assets\/[^,\s]+/g,src=>relative(out,path.join(publicDir,src.slice(1))))+'"')
   .replace(/\b(href|src|poster|data-zoom|data-portrait|data-wide)="\/([^"]*)"/g,(match,attr,raw)=>{
