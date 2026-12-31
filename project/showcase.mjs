@@ -80,7 +80,7 @@ export function outcome(id,p){
  return `<section class="case-result section" data-proof="${id}">
    <div><h2>${p.concept?'Итог концепции':'Что получилось'}</h2><p>${result}</p></div>
    <div><p class="meta">${p.concept?'Концепт':'Работа PYX'}</p><p>${role}</p><div data-case-facts></div>
-   <a class="pill accent" href="/contacts/?service=${p.tags[0]}&amp;case=${id}">${label}</a></div>
+   <a class="pill accent" href="/contacts/?service=${p.tags[0]}&amp;case=${id}#brief">${label}</a></div>
  </section>`;
 }
 export function floorPlans(){

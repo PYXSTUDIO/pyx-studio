@@ -95,3 +95,7 @@
 .ed-loft{--bg-paper:#163b30;--fg:#fff8e4;--active:#f4dfae;--focus:white}
 .ed-loft .ed-canvas q{display:block;min-height:2.8em;margin-bottom:1em}
 .ed-loft .ed-field[hidden]{display:none}
+
+.study-link{display:inline-flex;align-items:center;gap:.45em;min-height:44px;margin-top:.7em;font-size:var(--body);font-weight:550}
+.study-link span{font-size:1.22em;line-height:1}
+.edition:focus-visible{outline-offset:3px}

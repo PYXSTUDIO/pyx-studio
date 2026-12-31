@@ -24,6 +24,7 @@ for(const category of Object.keys(groups)){
    for(const page of [service,gallery])assert(page.includes('href="/'+lang+'projects/'+id+'/" data-tags="'+category+'"'),id+' missing from gallery');
    const article=readFileSync(join(root,lang,'projects',id,'index.html'),'utf8');
    assert(article.includes('data-study="'+id+'"')&&article.includes('studies.js')&&article.includes('studies.css'),id+' prototype');
+   assert(article.includes('class="under study-link" href="#try"')&&article.includes('id="try" tabindex="-1"'),id+' accessible study link');
    assert(p.concept&&article.includes('class="concept-badge"'),id+' disclosure');
    for(const image of [id,id+'-detail',p.scene])assert(article.includes('data-zoom="/pyx-assets/'+image+'.webp"'),id+' image '+image);
   }
@@ -72,6 +73,12 @@ for(const name of globSync('**/*.html',{cwd:root})){
    for(const id of list.split(/\s+/))assert(idsSet.has(id),name+' missing '+attr+' target '+id);
   }
  }
+ const service=name.replace(/^en\//,'').split('/')[0];
+ if(groups[service]){
+  for(const [a,id] of html.matchAll(/<a [^>]*href="(?:\/en)?\/projects\/([a-z0-9-]+)\/[^"]*"[^>]*>/g)){
+   assert.equal(a.includes('data-collection="'+service+'"'),projects[id].tags.includes(service),name+' collection for '+id);
+  }
+ }
  const home=name==='index.html'||name==='en/index.html';
  const about=name==='about/index.html'||name==='en/about/index.html';
  const project=name.match(/^(?:en\/)?projects\/([^/]+)\/index\.html$/)?.[1];
@@ -80,6 +87,15 @@ for(const name of globSync('**/*.html',{cwd:root})){
   const contact=new URL(attrs(cta,'href')[0].replaceAll('&amp;','&'),localOrigin);
   assert.equal(contact.searchParams.get('case'),project,name+' header case');
   assert.equal(contact.searchParams.get('service'),projects[project].tags[0],name+' case service');
+  assert.equal(contact.hash,'#brief',name+' enquiry target');
+  assert.equal(attrs(html,'href').filter(h=>h.includes('&amp;case='+project+'#brief')).length,2,name+' enquiry links');
+  assert.deepEqual(attrs(html,'data-series'),projects[project].tags,name+' category alternatives');
+  for(const [,key,branch] of html.matchAll(/<template data-series="([^"]+)">([\s\S]*?)<\/template>/g)){
+   const selection=Object.keys(projects).filter(id=>projects[id].tags.includes(key));
+   const next=selection[(selection.indexOf(project)+1)%selection.length];
+   assert.equal(attrs(branch,'data-next')[0],next,name+' next in '+key);
+   assert.equal(attrs(branch,'href').filter(h=>h.endsWith('/projects/'+next+'/')).length,2,name+' next cover in '+key);
+  }
   const next=html.match(/<a class="next-title"[^>]+>/)?.[0];
   assert(attrs(next,'href')[0].endsWith('/projects/'+attrs(next,'data-next')[0]+'/'),name+' next case');
  }

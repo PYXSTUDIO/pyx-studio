@@ -132,7 +132,7 @@ function direct(){
 const entry=(p,active)=>`<a class="nav-link" href="/${p}/" ${active===p?'aria-current="page"':''}>${pages[p]}</a>`;
 function header(active,service='',path=''){
  const project=path.startsWith('projects/')?path.slice(9):'';
- const enquiry=active==='contacts'?'#brief':contactLink(service)+(project?'&amp;case='+project:'');
+ const enquiry=active==='contacts'?'#brief':contactLink(service)+(project?'&amp;case='+project+'#brief':'');
  return `<a class="skip" href="#main">К содержанию</a>
  <header class="topbar"><div class="wrap head">
    <a class="brand" aria-label="PYX Studio, главная" href="/">${logo}</a>
@@ -158,6 +158,11 @@ function footer(cta,service){
 }
 function render(path,title,description,content,{active=path,cta=true,service='',cover='iceflow-small'}={}){
  const canonical=home+'/'+(path?path+'/':'');
+ // Mark both featured examples and the project grid on each service page.
+ if(service&&!path.startsWith('projects/')){
+  content=content.replace(/<a ([^>]*href="\/projects\/([a-z0-9-]+)\/[^"]*"[^>]*)>/g,
+   (link,attrs,id)=>projects[id]?.tags.includes(service)?`<a ${attrs} data-collection="${service}">`:link);
+ }
  const picked=service?groups[service].findIndex(x=>path===service+'/'+x.slug):-1;
  const conceptStyles=/\b(?:concept-badge|concept-case|concept-title|label-stage|web-face|sample-link|strip-copy|media-talve|media-bend)\b|class="try /.test(content);
  const labStyles=content.includes('class="lab ');
@@ -181,7 +186,7 @@ ${meta()}
 <link rel="stylesheet" href="/pyx-assets/revision.css?v=27">
 <link rel="stylesheet" href="/pyx-assets/mobile.css?v=27">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
-${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=29"><script defer src="/pyx-assets/studies.js?v=29"></script>':''}
+${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=30"><script defer src="/pyx-assets/studies.js?v=30"></script>':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=27">
 ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"></script>':''}
@@ -190,7 +195,7 @@ ${service==='automation'&&!study?'<script defer src="/pyx-assets/automation.js?v
 ${path==='about'?'<script defer src="/pyx-assets/editor.js?v=27"></script>':''}
 <script defer src="/pyx-assets/features.js?v=27"></script>
 ${path==='about'?'<script defer src="/pyx-assets/company.js"></script><script defer src="/pyx-assets/card.js"></script>':''}
-<script defer src="${base}main.js?v=27"></script>
+<script defer src="${base}main.js?v=30"></script>
 <script defer src="${base}mobile.js?v=27"></script>
 ${path.startsWith('projects/')&&concepts[path.slice(9)]&&service!=='automation'&&!study?'<script defer src="/pyx-assets/concepts.js"></script>':''}
 <script>${arrival}</script>
@@ -246,23 +251,30 @@ function light(id,opts={}){
 function nextRows(title,items){
  return `<section class="split section"><h2>${title}</h2><div class="rowlinks" data-rail="links">${items.map(([a,b,c])=>`<a href="${a}">${routeArt(a)}<span class="route-label">${b}</span>${c?`<span>${c}</span>`:''}</a>`).join('')}</div></section>`;
 }
-function casePage(id,p,i){
- const next=Object.keys(projects)[(i+1)%Object.keys(projects).length],n=projects[next];
+// The normal next project also works with scripts off. Inert alternatives keep images
+// out of the loading queue until the visitor chooses a specific portfolio filter.
+function nextPreview(id,category=''){
+ const ids=Object.keys(projects).filter(key=>!category||projects[key].tags.includes(category));
+ const next=ids[(ids.indexOf(id)+1)%ids.length],n=projects[next];
+ return `<div><p class="meta">Следующий проект</p><a class="next-title" data-next="${next}" href="${projectLink(next)}">${n.name}</a><p class="meta">${n.label}</p>${go('/projects/',category?'К подборке':'Все проекты')}</div>
+ <a href="${projectLink(next)}" aria-label="${n.name}" class="tile-visual">${media(n.cover,{small:true})}${motion(next,media)}</a>`;
+}
+function casePage(id,p){
  const info=`<dl class="facts"><dt>Направления</dt><dd><ul>${p.tags.map(k=>`<li><a href="/${k}/">${services[k].name}</a></li>`).join('')}${(p.extras||[]).map(v=>`<li>${v}</li>`).join('')}</ul></dd>
  <dt>Отрасль</dt><dd>${p.industry}</dd>${p.region?`<dt>География</dt><dd>${p.region}</dd>`:''}${p.year?`<dt>Год</dt><dd>${p.year}</dd>`:''}${p.concept&&!concepts[id]?'<dt>Формат</dt><dd>Концепт</dd>':''}</dl>`;
  render('projects/'+id,p.name+' · '+p.label, p.intro[0],
  `<article class="case${concepts[id]?' concept-case':''}">${concepts[id]?`<div class="concept-title"><span>${p.label}</span><span class="concept-badge">Концепт</span></div>`:''}${display(p.name,'case-title',p.size||(id==='mario-mikke'?'11.4':''))}
- <div class="case-intro">${info}<div class="intro-text"><h2 class="case-question">${proof[id][0]}</h2>${p.intro.map(s=>`<p>${s}</p>`).join('')}${p.site?outside(...p.site,'pill outgoing'):''}</div></div>
+ <div class="case-intro">${info}<div class="intro-text"><h2 class="case-question">${proof[id][0]}</h2>${p.intro.map(s=>`<p>${s}</p>`).join('')}${p.site?outside(...p.site,'pill outgoing'):''}${p.action?`<a hidden class="under study-link" href="#try">${p.action}<span aria-hidden="true">↓</span></a>`:''}</div></div>
  <div class="case-cover">${id==='miracon'?media('mir-cover',{eager:true}):['talve','bend'].includes(id)?`<a href="#try" class="sample-link" aria-label="${id==='talve'?'Рассчитать проживание':'Примерить кресло'}">${media(p.hero,{eager:true})}</a>`:light(p.hero,{eager:true})}</div>
- ${p.sections.map(([t,d,img,caption])=>`<section class="case-row"${img===id+'-sample'?' hidden':''}><div><h2>${t}</h2><p>${d}</p></div><figure>${img===id+'-sample'?`<div class="edition ed-${id}" data-study="${id}" id="try"></div>`:img==='mir-plans'?floorPlans():automationDemo(img)||conceptFigure(img)||caseFigure(img,media,light)}${caption?`<figcaption>${caption}</figcaption>`:''}</figure></section>`).join('')}
+ ${p.sections.map(([t,d,img,caption])=>`<section class="case-row"${img===id+'-sample'?' hidden':''}><div><h2>${t}</h2><p>${d}</p></div><figure>${img===id+'-sample'?`<div class="edition ed-${id}" data-study="${id}" id="try" tabindex="-1"></div>`:img==='mir-plans'?floorPlans():automationDemo(img)||conceptFigure(img)||caseFigure(img,media,light)}${caption?`<figcaption>${caption}</figcaption>`:''}</figure></section>`).join('')}
  ${p.scene?`<figure class="ed-scene">${light(p.scene)}<figcaption>${p.caption}</figcaption></figure>`:''}
  ${outcome(id,p)}
  </article>
- <section class="next-work section"><div><p class="meta">Следующий проект</p><a class="next-title" data-next="${next}" href="${projectLink(next)}">${n.name}</a><p class="meta">${n.label}</p>${go('/projects/','Все проекты')}</div>
- <a href="${projectLink(next)}" aria-label="${n.name}" class="tile-visual">${media(n.cover,{small:true})}${motion(next,media)}</a></section>`,
+ <section class="next-work section">${nextPreview(id)}</section>
+ ${p.tags.map(tag=>`<template data-series="${tag}">${nextPreview(id,tag)}</template>`).join('')}`,
  {active:'projects',service:p.tags[0],cover:id==='arh'?'arh-laptop':id==='miracon'?'mir-cover':id==='nastoyashchiy-pozitiv'?p.cover:p.hero,cta:false});
 }
-Object.entries(projects).forEach(([id,p],i)=>casePage(id,p,i));
+Object.entries(projects).forEach(([id,p])=>casePage(id,p));
 render('services','Услуги','Делаем сайты, проектируем интерфейсы, создаём фирменный стиль и упаковку. Внедряем ИИ и автоматизируем работу с заказами.',
  `${catalogue(media)}
  ${featured(media,motion)}

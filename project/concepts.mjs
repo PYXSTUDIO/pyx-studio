@@ -278,3 +278,28 @@ Object.assign(dictionary,{
  'Семейство этикеток с вулканом и шкалой остроты':'A family of labels with a volcano and heat scale',
  'Планировка и виды из комнат дома на скалах':'Floor plan and views from a cliff house'
 });
+
+// Short, task-specific links to the live part of each project.
+dictionary['К подборке']='Back to selection';
+for(const [id,prompt] of Object.entries({
+ volna:'Выбрать пропуск|Pick a pass',
+ kern:'Сравнить образцы камня|Compare stone samples',
+ nori:'Посмотреть упаковку|Explore the packaging',
+ tala:'Изменить освещение|Adjust the lighting',
+ velin:'Примерить платок|Try a scarf style',
+ brum:'Расставить колонки|Position the speakers',
+ rif:'Сравнить прогнозы|Compare surf forecasts',
+ kadr:'Собрать комплект|Build a camera kit',
+ echo:'Разметить выпуск|Edit the chapters',
+ inko:'Проверить макет|Check the print file',
+ krosh:'Выбрать пакет для выпечки|Try the bag sizes',
+ katok:'Проложить маршрут|Find your way',
+ iskra:'Выбрать остроту|Choose a heat level',
+ pik:'Рассчитать воду на двоих|Calculate water for two',
+ mys:'Изучить план дома|Explore the floor plan',
+ spur:'Собрать велосипед|Build a bike',
+ depo:'Проверить пересадку|Check a connection',
+ flux:'Рассчитать время зарядки|Estimate charging time',
+ rama:'Подобрать раму|Choose a frame',
+ loft:'Разобрать заявку гостя|Route a guest request'
+}))concepts[id].action=t(prompt);

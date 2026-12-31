@@ -64,6 +64,39 @@ document.addEventListener('keydown',e=>{
   else if(isOpen(burger)){menuOpen(false);burger.focus()}
 });
 
+// Carry only public category and view across portfolio links, including
+// opening a case in a new tab. Keep the static build's relative destinations.
+function setCollection(link,category,list=false){
+ const target=new URL(link.href);
+ if(category&&category!=='all')target.searchParams.set('type',category);
+ else target.searchParams.delete('type');
+ if(list)target.searchParams.set('view','list');
+ else target.searchParams.delete('view');
+ if(target.href!==link.href)link.href=target.href;
+}
+for(const link of all('a[data-collection]'))setCollection(link,link.dataset.collection);
+const nextWork=one('.next-work');
+if(nextWork){
+ const query=new URLSearchParams(location.search);
+ const branch=all('template[data-series]').find(el=>el.dataset.series===query.get('type'));
+ const category=branch?.dataset.series,list=query.get('view')==='list';
+ if(category){
+  nextWork.replaceChildren(branch.content);
+  // A project may belong to several services. Use the one the visitor chose.
+  for(const link of all('.connect,[data-proof] .pill')){
+   const target=new URL(link.href);
+   if(target.searchParams.has('case')){
+    target.searchParams.set('service',category);
+    link.href=target.href;
+   }
+  }
+ }
+ if(category||list){
+  for(const link of all('a',nextWork))setCollection(link,category,list);
+  const projectsLink=one('.nav-link[aria-current="page"]',nav);
+  if(projectsLink)setCollection(projectsLink,category,list);
+ }
+}
 const gallery=one('#works');
 if(gallery){
   const filters=all('[data-filter]'),views=all('[data-layout]'),tiles=all('.work-tile',gallery);
@@ -81,7 +114,10 @@ if(gallery){
     for(const tile of tiles){
       tile.hidden=key!=='all'&&!tile.dataset.tags.split(' ').includes(key);
       tile.classList.remove('last-single');
-      if(!tile.hidden){count++;last=tile}
+      if(!tile.hidden){
+        setCollection(tile,key,selectedView==='list');
+        count++;last=tile;
+      }
     }
     if(count%2===1&&selectedView==='grid')last.classList.add('last-single');
     one('#results').textContent=(isEn?'Projects shown — ':'Показано проектов — ')+count;
