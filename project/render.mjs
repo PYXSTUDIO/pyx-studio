@@ -1,3 +1,4 @@
+import {posts,journalImages,journalGrid,story} from './journal.mjs';
 import {cookieNotice,privacyPage,policyTitle,summary as privacySummary} from './privacy.mjs';
 import {redirectList} from './migration.mjs';
 import {prepareSearch,primary,crawlFiles,legacy,errorPage} from './seo.mjs';
@@ -7,14 +8,14 @@ import artwork from './artwork.json' with {type:'json'};
 import {automationDemo,automationShowcase} from './automation.mjs';
 import {conceptAlts,conceptDims,concepts} from './concepts.mjs';
 import {conceptFigure,siteCover} from './casebooks.mjs';
-import {articleArt,routeArt,studioSteps,questionArt} from './handheld.mjs';
+import {routeArt,studioSteps,questionArt} from './handheld.mjs';
 import {websiteExtras,groups,presets as scopes,catalogue,introduction,formatList,detail,motion} from './offers.mjs';
 import {proof,outcome,floorPlans,featured,cornerMark} from './showcase.mjs';
 import {sources,labels,outside,brandTitle,caseFigure} from './details.mjs';
 import {about,directory,landing,studioFAQ} from './home.mjs';
 import {localize} from './languages.mjs';
 import {readFileSync,copyFileSync,mkdirSync,readdirSync,writeFileSync} from 'node:fs';
-import {email,telegram,projects,services,articles,basicFAQ} from './content.mjs';
+import {email,telegram,projects,services,basicFAQ} from './content.mjs';
 
 const dir='dist', base='/pyx-assets/', home='https://pyxstudio.ru';
 writeFileSync(dir+'/_headers',headers);
@@ -46,7 +47,7 @@ const alts={...conceptAlts,...labels,
   'meeting':'Обсуждение материалов проекта за рабочим столом'
 };
 const imgPath=id=>sources[id]?base+sources[id]:base+(id.startsWith('xport-')?'xport.webp':['arh-grid','arh-page'].includes(id)?'arh.webp':['arh-laptop','arh-tablet'].includes(id)?id+'.png':id+'.webp');
-const dimensions={...conceptDims,"arh-be.webp":[1400,12722],
+const dimensions={...journalImages,...conceptDims,"arh-be.webp":[1400,12722],
   ...Object.fromEntries(Object.entries(artwork).map(([id,rect])=>[id+'.webp',rect.slice(2)])),
   "lumo-still.webp":[800,1067],"pulp-still.webp":[800,1067],
   "reel-cover.webp":[1280,853],
@@ -195,7 +196,7 @@ ${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=30"><script defe
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=27">
 <link rel="stylesheet" href="/pyx-assets/privacy.css?v=35">
-<script defer src="/pyx-assets/privacy.js?v=35"></script>
+${active==='articles'||!path?'<link rel="stylesheet" href="/pyx-assets/journal.css?v=36">\n':''}<script defer src="/pyx-assets/privacy.js?v=35"></script>
 ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"></script>':''}
 ${service==='automation'&&!study?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
@@ -345,7 +346,8 @@ render('','Дизайн, разработка и автоматизация','С
 render('about','О студии','Как работает команда PYX Studio, чем мы занимаемся, как с нами связаться и получить реквизиты компании.',about(api),{cta:false,cover:'meeting'});
 render('articles','Статьи','Практические материалы PYX Studio о брендинге, дизайне, подготовке и продвижении сайта.',
  `${display('Статьи')}
- <div class="reading journal">${articles.map(([theme,title,slug,desc],i)=>`<a href="${home}/${slug}" target="_blank" rel="noopener">${articleArt(i)}<span class="topic">${theme}</span><div><h2>${title}</h2><p>${desc}</p></div><span class="under">Читать</span></a>`).join('')}</div>`,{cta:'Обсудим вашу задачу?'});
+ ${journalGrid()}`,{cta:'Обсудим вашу задачу?'});
+for(const post of posts)render(post.slug,post.heading,post.intro,story(post),{active:'articles',cta:false});
 const faqList=[
  ['general','Начало работы',[...basicFAQ,studioFAQ.tasks,studioFAQ.industries,studioFAQ.pricing,studioFAQ.international]],
  ...Object.entries(services).map(([k,s])=>[k,s.short,k==='websites'?[...s.questions,studioFAQ.responsive]:s.questions])
@@ -404,3 +406,8 @@ copyFileSync('dist/index.html','integration/index.html');
 
 mkdirSync('dist/pages/services',{recursive:true});
 for(const key of Object.keys(services))writeFileSync('dist/pages/services/'+key+'.html',legacy(readFileSync('dist/'+key+'/index.html','utf8'),key,primary));
+
+for(const {slug} of posts){
+ const page=legacy(readFileSync(dir+'/'+slug+'/index.html','utf8'),slug,primary);
+ for(const prefix of ['','articles/'])writeFileSync(dir+'/'+prefix+slug+'.html',page);
+}

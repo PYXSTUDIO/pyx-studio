@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, globSync, copyFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import {bySlug} from './journal.mjs';
 import {checkSEO} from './check-seo.mjs';
 import {github as origin,indexGithub,localHead,crawlFiles,legacy,errorPage} from './seo.mjs';
 
@@ -34,7 +35,8 @@ for (const name of files) {
     checked++;
     return result;
   };
-  const old=name.match(/^pages\/services\/([a-z_]+)\.html$/);
+  const alias=name.match(/^(?:articles\/)?([a-z0-9-]+)\.html$/);
+  const old=alias&&bySlug[alias[1]]?alias:name.match(/^pages\/services\/([a-z_]+)\.html$/);
   const route=old?old[1]:name.replace(/^en\//,'').replace(/\/?index\.html$/,'');
   const raw=readFileSync(join('dist',old?route+'/index.html':name),'utf8');
   const translated=localHead(raw,route,name.startsWith('en/')?'en':'ru',origin,indexGithub);

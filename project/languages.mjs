@@ -1,3 +1,4 @@
+import {journalCopy} from './journal.mjs';
 import {privacyCopy} from './privacy.mjs';
 import {automationCopy} from './automation.mjs';
 import {dictionary} from './concepts.mjs';
@@ -18,7 +19,7 @@ export function inventory(){
  return Array.from(strings);
 }
 export function localize(){
- const map={...JSON.parse(readFileSync('en.json','utf8')),...translations,...dictionary,...automationCopy,...privacyCopy};
+ const map={...JSON.parse(readFileSync('en.json','utf8')),...translations,...dictionary,...automationCopy,...privacyCopy,...journalCopy};
  const missing=new Set();
  for(const name of pages()){
    const slug=name.slice(0,-10);

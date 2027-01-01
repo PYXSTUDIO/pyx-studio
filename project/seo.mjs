@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,globSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {articles,services,projects,email,telegram} from './content.mjs';
+import {bySlug,posts} from './journal.mjs';
+import {services,projects,email,telegram} from './content.mjs';
 import {cases,sections} from './seo-copy.mjs';
 import policy from './policy.cjs';
 
@@ -8,7 +9,6 @@ export const primary='https://pyxstudio.ru/';
 export const github='https://pyxstudio.github.io/pyx-studio/';
 // A public preview may be visited and shared without competing with the production domain.
 export const indexGithub=false;
-export const retained=articles.map(([, ,slug])=>slug);
 const escape=str=>str.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const json=data=>JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
 const read=f=>readFileSync(f,'utf8');
@@ -18,6 +18,7 @@ const paths=route=>route?route+'/':'';
 const asset='pyx-assets/';
 const social='pyx-social.png';
 const images={
+ ...Object.fromEntries(posts.map(p=>[p.slug,p.cover])),
  '/':social,projects:social,contacts:social,privacy:social,faq:social,services:social,articles:social,
  'websites/corporate':'arh-studio.webp','websites/developer':'mir-hero.webp','websites/landing':'spur.webp',
  'packages/label':'iskra.webp','packages/range':'pik.webp','style_logo/identity':'katok.webp',
@@ -27,7 +28,8 @@ const images={
 function details(route,en){
  const key=route||'/';
  const id=route.startsWith('projects/')?route.slice(9):'';
- const entry=id?cases[id]:sections[key];
+ const post=bySlug[key];
+ const entry=post?post.titles.map((title,i)=>[title,post.descriptions[i]]):id?cases[id]:sections[key];
  if(!entry)throw Error('Missing search copy for '+key);
  const [label,description]=entry[en?1:0];
  const localName=en?{'medstandart':'Medstandart','skobki':'Skobki','nastoyashchiy-pozitiv':'Nastoyashchiy Pozitiv'}[id]:null;
@@ -48,6 +50,7 @@ function linkedData(route,lang,url,base,image,d){
  if(route){
   const trail=[''];
   if(isService)trail.push('services');
+  if(bySlug[route])trail.push('articles');
   if(category!==route)trail.push(category);
   trail.push(route);
   page.breadcrumb=item(url+'#breadcrumbs');
@@ -58,8 +61,11 @@ function linkedData(route,lang,url,base,image,d){
  if(isService)page.mainEntity={'@type':'Service','@id':url+'#service',name:d.name,serviceType:details(category,en).label,description:d.description,url,provider:item(org),
   areaServed:{'@type':'Country',name:en?'Russia':'Россия'}};
  if(d.id)page.mainEntity={'@type':'CreativeWork','@id':url+'#work',name:d.name,description:d.description,creator:item(org),url,image,inLanguage:lang};
- if(route==='projects'||route==='services'){
-  const keys=route==='projects'?Object.keys(projects).map(k=>'projects/'+k):Object.keys(services);
+ const story=bySlug[route];
+ if(story)page.mainEntity={'@type':'Article','@id':url+'#article',headline:d.name,description:d.description,inLanguage:lang,
+  datePublished:story.date,author:item(org),publisher:item(org),url,mainEntityOfPage:item(url+'#page'),image};
+ if(route==='projects'||route==='services'||route==='articles'){
+  const keys=route==='articles'?posts.map(p=>p.slug):route==='projects'?Object.keys(projects).map(k=>'projects/'+k):Object.keys(services);
   page.mainEntity={'@type':'ItemList',numberOfItems:keys.length,itemListElement:keys.map((key,i)=>({
    '@type':'ListItem',position:i+1,name:details(key,en).name,url:path+paths(key)
   }))};
@@ -82,8 +88,9 @@ export function metadata(route,lang,cover,base,indexable=true){
   '<link rel="alternate" hreflang="x-default" href="'+ru+'">',
   '<meta name="theme-color" content="#111414">'
  ];
- const props={'og:type':'website','og:site_name':'PYX Studio','og:locale':locales[lang],'og:locale:alternate':locales[en?'ru':'en'],
+ const props={'og:type':bySlug[route]?'article':'website','og:site_name':'PYX Studio','og:locale':locales[lang],'og:locale:alternate':locales[en?'ru':'en'],
   'og:url':url,'og:title':d.title,'og:description':d.description,'og:image':image,'og:image:alt':alt};
+ if(bySlug[route])props['article:published_time']=bySlug[route].date;
  if(file===social)Object.assign(props,{'og:image:type':'image/png','og:image:width':'1200','og:image:height':'630'});
  for(const [k,v] of Object.entries(props))tags.push('<meta property="'+k+'" content="'+escape(v)+'">');
  for(const [k,v] of Object.entries({card:'summary_large_image',title:d.title,description:d.description,image,'image:alt':alt}))
@@ -106,8 +113,6 @@ export function prepareSearch(root){
 }
 export function crawlFiles(root,base){
  const urls=globSync('**/index.html',{cwd:root}).sort().map(f=>base+f.slice(0,-10));
- // Existing editorial pages are served by the .ru host outside the static build.
- if(base===primary)urls.push(...retained.map(slug=>base+slug));
  const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...urls.sort().map(s=>'  <url><loc>'+escape(s)+'</loc></url>'),'</urlset>',''].join('\n');
  writeFileSync(join(root,'sitemap.xml'),xml);
@@ -129,6 +134,6 @@ export function errorPage(base){
   '<div><p class="number">404</p><h1>Страница не найдена</h1>',
   '<p>Возможно, адрес изменился. Найдите нужный проект или услугу в каталоге.</p></div>',
   '<div class="pills"><a class="pill accent" href="'+root+'">На главную</a><a class="pill" href="'+root+'projects/">Проекты</a>',
-  '<a class="pill" href="'+root+'services/">Услуги</a><a class="under" lang="en" href="'+root+'en/">English homepage</a></div>',
+  '<a class="pill" href="'+root+'services/">Услуги</a><a class="pill" href="'+root+'articles/">Статьи</a><a class="under" lang="en" href="'+root+'en/">English homepage</a></div>',
   '</main></body></html>',''].join('\n');
 }

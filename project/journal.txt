@@ -1,0 +1,160 @@
+@tekhnicheskoe-zadanie-na-sajt
+Как подготовить техническое задание на сайт|How to brief a web studio
+Хорошее техническое задание помогает всем одинаково понимать задачу. Разбираем, какие вводные действительно нужны до начала проектирования и разработки.|A good brief gives everyone the same understanding of the project. Here’s what a team needs to know before it starts planning and building your site.
+Техническое задание связывает цели бизнеса, потребности пользователей и будущую структуру сайта.|A brief connects your business goals with user needs and the structure of the future site.
+# Зачем сайту техническое задание|Why a website needs a brief
+Без общей точки отсчёта заказчик, дизайнер и разработчик могут представлять результат по-разному. Техническое задание фиксирует контекст проекта. Для кого создаётся сайт, какую задачу он решает и по каким признакам команда поймёт, что решение работает?|Without a common reference point, a client, a designer and a developer may picture three different outcomes. A brief sets the context. Who is the site for, what should it help them do and how will the team know it works?
+# Что собрать до старта|What to gather before you start
+- Цель проекта и конкретное действие, которого ждут от посетителя.|The project goal and the specific action you want visitors to take.
+- Описание основных аудиторий, их задач и сомнений.|A description of your main audiences, their goals and their concerns.
+- Перечень услуг, продуктов и материалов для публикации.|A list of the services, products and materials you plan to publish.
+- Ссылки на текущий сайт, аналитику и важные внешние системы.|Links to the current website, analytics and external systems the project relies on.
+- Ограничения по срокам, технологиям и процессу согласования.|Constraints on timing, technology and approval procedures.
+Сначала сформулируйте бизнес-задачу и опишите пользовательский сценарий. Тогда будет проще понять, какие страницы нужны и как их связать.|Start with the business goal and describe a visitor’s journey. This makes it easier to decide which pages you need and how to connect them.
+# Структура понятного ТЗ|What to include in a brief
++ Объясните, чем занимается компания и почему проект нужен именно сейчас.|Context. What does the company do and why does it need this project now?
++ Назовите главную цель проекта. Это могут быть заявки, продажи, презентация продукта, поддержка клиентов или найм.|Goals. Are you looking for enquiries, sales, product awareness, customer support or new hires?
++ Опишите, кто приходит на сайт, что уже знает и чего опасается.|Audience. Who visits, what do they already know and what might worry them?
++ Покажите, какие шаги ведут пользователя от первого экрана к целевому действию.|Journeys. Which steps take someone from their first screen to the intended action?
++ Укажите, кто готовит тексты, изображения и документы.|Content. Who will prepare the copy, images and documents?
++ Уточните, нужны ли формы, каталог, интеграции, языковые версии и личные кабинеты.|Features. Will you need forms, a catalogue, integrations, multiple languages or user accounts?
++ Согласуйте порядок приёмки. На каких устройствах и в каких браузерах проверят сайт? Как оценят скорость и работу аналитики?|Acceptance criteria. Which devices and browsers will you test? How will you assess speed, analytics and the finished site?
+* Обсуждение вводных до дизайна экономит больше времени, чем исправление неверного сценария после разработки.|It takes less time to agree on requirements early than to rebuild a journey after development.
+# Что не нужно фиксировать слишком рано|Which details can wait
+На старте необязательно диктовать точные размеры, расположение каждого элемента и конкретную анимацию. Такие решения лучше принимать после исследования и прототипирования. Жёсткое описание интерфейса до проверки сценариев превращает ТЗ в ограничение и мешает найти более сильное решение.|You can leave precise dimensions, the placement of each element and individual animations until after research and prototyping. Specifying every interaction before testing the journey can rule out a better solution.
+> Сильное ТЗ описывает проблему и критерии результата, но оставляет команде пространство для профессионального решения.|A strong brief describes the problem and how to judge the result, while leaving the team room to use its expertise.
+# Как проверить документ перед отправкой|A final check before sending
+- Термины понятны человеку, который впервые видит проект.|Someone new to the project can understand the terminology.
+- У каждой функции есть цель и пользовательский сценарий.|Each feature has a purpose and a user journey.
+- Указано, кто предоставляет контент и принимает решения.|The brief names the people who supply content and make decisions.
+- Приоритеты отделены от пожеланий на будущее.|Everyone can tell launch priorities from ideas for later.
+- Результат можно проверить по заранее согласованным критериям.|The team can test the result against criteria agreed in advance.
+Техническое задание может занимать несколько страниц или быть большой рабочей базой — объём зависит от проекта. Главное, чтобы документ снимал неоднозначность, помогал оценить работу и оставался актуальным по мере движения команды.|Depending on the project, a brief may be a few pages or a substantial working document. Keep it up to date so it resolves ambiguity and helps the team estimate the work.
+
+@kogda-sajtu-nuzhen-redizajn
+Когда сайту нужен редизайн. Пять важных сигналов|Five signs your website needs a redesign
+Редизайн стоит начинать, когда интерфейс мешает пользователю, бизнесу или развитию продукта. Собрали признаки, которые помогают принять решение без субъективных оценок.|Is the interface getting in the way of customers, business goals or product development? These signs can help you decide when to redesign.
+Редизайн начинается с диагностики. Сначала находим проблему, затем меняем визуальную систему.|A redesign starts with diagnosis. Find the problem before changing the visual system.
+# Что меняет редизайн|What a redesign changes
+Новый цвет кнопок или современный шрифт могут освежить впечатление, но сами по себе не решают задачи продукта. Полноценный редизайн затрагивает структуру, сценарии, контент, визуальную и техническую систему. Поэтому решение лучше опирать на наблюдения, аналитику и обратную связь.|A different button colour or a new typeface can refresh a page. A full redesign affects the structure, journeys, content, visual language and technology behind the product. Use observations, analytics and customer feedback to decide how far to go.
+# Пять сигналов для обновления сайта|Five signs to look for
++ Пользователи не находят важное. Они повторяют одни и те же вопросы, бросают формы или обращаются в поддержку.|Visitors cannot find essential information. They ask the same questions, abandon forms or turn to support.
++ Мобильная версия неудобна. Элементы не помещаются на экране, текст трудно читать, а целевые действия спрятаны.|The mobile version is hard to use. Elements spill off the screen, text is difficult to read and key actions are hidden.
++ Бизнес изменился. Появились новые услуги, аудитории или позиционирование, которых текущая структура не отражает.|The business has changed. Its new services, audiences or positioning have outgrown the structure of the site.
++ Контент сложно обновлять. Каждая новая страница требует обходных решений и нарушает общий стиль.|Updating content is difficult. Every new page requires workarounds and breaks visual consistency.
++ Сайт стал медленным или технически хрупким. Небольшая правка ломает соседние блоки, а развитие обходится всё дороже.|The site has become slow or fragile. Small edits break nearby sections and development becomes more expensive.
+Один устаревший визуальный приём ещё не означает, что нужен полный редизайн. Иногда достаточно улучшить конкретный сценарий, переписать контент или привести компоненты к единой системе.|One dated visual detail rarely justifies a full rebuild. Improving a single journey, rewriting the content or making the components consistent may be enough.
+* Интервью, аналитика и аудит помогают определить масштаб изменений до начала дизайна.|Interviews, analytics and an audit help define the scope before design begins.
+# Что проверить до начала работ|What to check first
+- Данные аналитики по устройствам, страницам входа и ключевым сценариям.|Analytics by device, landing page and key journey.
+- Вопросы клиентов, обращения в поддержку и результаты интервью.|Customer questions, support requests and interview findings.
+- Актуальность структуры, текстов, предложений и целевых действий.|Whether the structure, copy, offers and calls to action are up to date.
+- Скорость загрузки, доступность и корректность работы на разных экранах.|Loading speed, accessibility and performance on different screens.
+- Страницы, которые уже приносят обращения и поисковый трафик.|Pages already generating enquiries and organic traffic.
+> Задача редизайна — сделать взаимодействие понятнее и полезнее для человека и бизнеса.|A redesign should make the experience clearer and more useful for customers and the business.
+# Как провести редизайн без хаоса|How to manage a redesign
+Начните с аудита и сформулируйте измеримые цели. Затем зафиксируйте текущие страницы и данные, соберите новую информационную архитектуру, проверьте ключевые сценарии на прототипах и только после этого переходите к визуальной системе.|Start with an audit and set measurable goals. Record your existing pages and benchmarks, plan the new information architecture and test the main journeys in prototypes before developing the visual system.
+Разработку лучше вести компонентно, а запуск сопровождать проверкой форм, аналитики, адресов страниц и мобильной версии.|Build with reusable components. At launch, check forms, tracking, page addresses and the mobile experience.
+# Что важно сохранить|What to keep
+- Сильный контент и узнаваемые элементы бренда.|Strong content and recognisable brand elements.
+- Понятные пользователям названия и привычные маршруты.|Familiar labels and paths through the site.
+- Рабочие адреса страниц либо корректные перенаправления.|Working page addresses or appropriate redirects.
+- Настроенные цели аналитики и возможность сравнить результат.|Analytics goals and a way to compare results over time.
+- Резервную копию текущей версии перед публикацией.|A backup of the current site before release.
+Хороший редизайн использует то, что уже работает, исправляет подтверждённые проблемы и создаёт систему, которую команда сможет развивать после запуска.|A good redesign builds on what works, fixes problems supported by evidence and gives your team a system it can develop after launch.
+
+@brendbuki-kotorye-rabotayut
+Брендбуки, которые работают|Brand books people actually use
+Брендбук помогает команде, партнёрам и подрядчикам говорить на одном языке и строить узнаваемый образ.|A brand book gives your team, partners and contractors a shared language so they can build a recognisable identity.
+Брендбук должен быть понятным, доступным и полезным в повседневной работе.|A brand book should be easy to understand, easy to find and useful in everyday work.
+# Зачем компании брендбук|Why companies need brand books
+Компании часто делают брендбук ради галочки и ограничиваются логотипом, цветами и шрифтами. На практике работающий брендбук помогает сохранить смысл, ускоряет запуск кампаний и снижает количество правок.|Many teams stop once they have documented a logo, colours and typefaces. A useful brand book also helps keep the message consistent, launch campaigns faster and cut down on revisions.
+# Что делает брендбук полезным|What makes it useful
+- Чёткие правила использования логотипа и фирменных элементов.|Clear guidance on using the logo and brand elements.
+- Система визуальных блоков, адаптированная для реальных каналов.|Visual components adapted to the channels the team actually uses.
+- Голос бренда, понятный всем авторам текстов.|A voice that every writer can understand and reproduce.
+- Примеры применения на сайте, в презентациях и печатных материалах.|Examples from websites, presentations and printed materials.
+Как мы будем использовать бренд каждый день? Ответ на этот вопрос помогает проверить, сможет ли команда применить правила без постоянных консультаций с дизайнером.|How will we use this brand every day? The answer shows whether the team can put the rules into practice without having to consult a designer every time.
+# Компоненты работающего брендбука|What belongs in a brand book
+- Ядро бренда — миссия, ценности и позиционирование.|The brand’s mission, values and positioning.
+- Визуальная система — цвета, типографика, формы и иконки.|A visual system covering colour, type, shapes and icons.
+- Голос и стиль коммуникации для текстов и заголовков.|Voice and style for body copy and headlines.
+- Форматы и шаблоны для презентаций, соцсетей и офлайн-материалов.|Formats and templates for presentations, social media and print.
+- Правила использования фото, иллюстраций и анимации.|Guidelines for photography, illustration and motion.
+* Закреплённые правила помогают сохранять стиль бренда на любых носителях.|Documented rules keep the brand consistent across formats.
+# Как внедрять брендбук|How to introduce it to the team
+Внедрение брендбука начинается с обучения команды и настройки процессов. Каждую новую работу стоит проверить по короткому списку. Узнаваем ли бренд? Сохраняет ли текст нужный тон? Подходит ли выбранный формат для этого канала?|Start by training the team and agreeing on a review process. Check each piece of work with a few questions. Is the brand recognisable? Does the copy sound right? Does the format suit the channel?
+> Рабочий брендбук помогает бизнесу сохранять смысл и качество при росте.|A practical brand book helps a business maintain its message and quality as it grows.
+# Как понять, что брендбук работает|How to tell if it works
+- Бренд стал узнаваемее на сайте и в соцсетях.|The brand is easier to recognise on the website and social media.
+- Тексты и рекламные материалы выглядят согласованно.|Copy and advertising materials feel consistent.
+- Команда тратит меньше времени на обсуждение визуала.|The team spends less time debating visual choices.
+- Новые подрядчики легко подключаются к проекту.|New contractors can get started quickly.
+- Коммуникация бренда стала понятнее.|The brand’s message is easier to understand.
+Регулярно проверяйте и дополняйте брендбук. Используйте его как основу при запуске новых продуктов и кампаний.|Review the brand book regularly, add examples as you go and use it as the starting point for new products and campaigns.
+
+@ux-ui-v-kommercheskikh-proektakh
+UX/UI в коммерческих проектах. Как дизайн влияет на бизнес|How UX and UI affect business results
+Дизайн помогает человеку выбрать продукт, оформить заказ и вернуться за следующей покупкой. Разбираем, как это связано с конверсией и лояльностью клиентов.|Design helps people choose a product, place an order and come back for another purchase. Here’s how those choices affect conversion and loyalty.
+Хороший дизайн незаметен, но его отсутствие сразу бросается в глаза.|Good design often goes unnoticed. Its absence is much easier to spot.
+# Что такое UX и UI|What are UX and UI?
+UX (User Experience) — это опыт взаимодействия пользователя с продуктом. UI (User Interface) — визуальная оболочка, через которую этот опыт реализуется. В коммерческих проектах они работают вместе. Например, UX определяет последовательность шагов при заказе, а UI помогает увидеть цену, выбрать доставку и найти кнопку оплаты.|User experience (UX) is what someone experiences while using a product. The user interface (UI) is the visual layer they interact with. At checkout, UX defines the sequence of steps. UI helps the customer see the price, choose delivery and find the payment button.
+# Почему это важно для бизнеса|Why it matters to a business
+- Удобный интерфейс помогает довести покупку до конца.|A clear interface helps people complete a purchase.
+- Понятные действия снижают риск, что человек уйдёт из-за раздражения.|Clear actions reduce the chance of someone leaving in frustration.
+- Клиенты охотнее возвращаются к продукту, с которым удобно работать.|People are more likely to return to a product they find easy to use.
+- Чем меньше затруднений, тем меньше обращений в поддержку и исправлений после запуска.|Fewer obstacles mean fewer support requests and fixes after launch.
+У каждого решения должна быть цель. Для одного проекта это рост продаж, для другого — удержание клиентов или повышение вовлечённости.|Give each design decision a goal. One project might focus on sales, another on customer retention or engagement.
+# Как UX/UI влияет на коммерческие показатели|Measuring the impact of design
+Чтобы понять, помогли ли изменения, выберите показатель для каждого сценария и сравните его до и после обновления.|Choose a metric for each journey and compare it before and after the change.
+- После упрощения регистрации проверьте, какая доля пользователей заполняет форму до конца.|After simplifying registration, check how many people finish the form.
+- После изменения навигации измерьте, сколько времени занимает поиск нужного товара.|After changing navigation, measure how long it takes to find a product.
+- После персонализации интерфейса сравните долю повторных покупок.|After personalising the interface, compare repeat purchase rates.
+* Анализ пользовательских сценариев помогает найти этап, на котором клиенту нужна помощь.|Following the customer journey reveals where people need help.
+# Наш подход в PYX Studio|Our approach at PYX Studio
+Мы начинаем с исследования. Проводим интервью с пользователями, анализируем конкурентов, составляем карту пути клиента. Затем собираем прототипы, тестируем и дорабатываем решения. После запуска следим за метриками.|We start with user interviews, competitor research and a customer journey map. We then prototype, test and refine our decisions. After launch we keep track of the results.
+> Дизайн — это то, как работает продукт.|Design is how it works.
+# Ключевые принципы UX/UI в коммерции|Core principles for commercial products
+- Простота. Оставляйте на экране то, что помогает выполнить задачу.|Simplicity. Keep the elements that help people finish the task.
+- Последовательность. Сохраняйте единый стиль на всех платформах.|Consistency. Use a shared visual language across platforms.
+- Доступность. Учитывайте потребности людей с ограниченными возможностями.|Accessibility. Design for people with different abilities.
+- Адаптивность. Проверяйте ключевые сценарии на разных устройствах.|Responsive design. Test important journeys on different devices.
+- Аналитика. Регулярно измеряйте результат и улучшайте интерфейс.|Analytics. Measure outcomes regularly and improve the interface.
+Вклад дизайна в рост бизнеса виден по тому, насколько эффективно клиенты решают свои задачи и насколько они довольны результатом.|You can see the value of design in how efficiently customers complete their tasks and how satisfied they are with the outcome.
+
+@seo-prodvizhenie-statya
+Что такое SEO-продвижение сайта. Понятная инструкция|A practical guide to search engine optimisation
+SEO — систематическая работа с сайтом, которая помогает людям находить его в поиске. Разбираем основы, этапы продвижения и способы оценить результат.|Search engine optimisation helps people find your website through search. This guide covers the essentials, the stages of the work and ways to evaluate results.
+SEO-стратегия должна быть тесно связана с бизнес-целями.|A search strategy should follow the goals of the business.
+# Почему SEO важно|Why search matters
+SEO (Search Engine Optimization) — это комплекс действий, направленных на улучшение видимости сайта в органической выдаче Google, Яндекса и других поисковых систем. Пользователи сами ищут решение. Если страница отвечает на их вопрос, они могут перейти на сайт и обратиться в компанию.|SEO is the work that makes a site more visible in organic results on Google, Yandex and other search engines. People are already looking for a solution. A page that answers their question can bring them to your business.
+# Ключевые свойства SEO|How organic search works
+- Полезная страница может привлекать посетителей месяцами и годами.|Useful pages can bring in visitors for months or years.
+- За каждый переход из органической выдачи не нужно платить рекламной площадке. Подготовка и поддержка сайта требуют ресурсов.|There is no advertising fee per organic click. Creating and maintaining pages still takes time and money.
+- По запросу можно понять, готов ли человек к покупке или пока изучает вопрос.|A search query can tell you whether someone is ready to buy or still researching.
+- На результат влияют интерфейс, контент, техническое состояние сайта и ссылки.|The interface, content, technical performance and links all play a role.
+Нужно регулярно тестировать сайт, обновлять контент и проверять технические параметры.|Test the site, update its content and check its technical health regularly.
+# Что входит в SEO-продвижение|What the work involves
+Работу часто делят на три блока.|The work usually falls into three areas.
++ Техническое SEO охватывает скорость, корректный HTML, структуру сайта, микроразметку, карту sitemap.xml, правила robots.txt и HTTPS.|Technical SEO covers speed, valid HTML, site structure, structured data, sitemap.xml, robots.txt and HTTPS.
++ Работа с контентом включает сбор запросов, структуру текста, заголовки H1–H3, метатеги, уникальность и удобство чтения.|Content work includes keyword research, page structure, H1–H3 headings, metadata, originality and readability.
++ Внешние факторы включают ссылки на сайт, упоминания бренда и качество площадок, на которых они размещены.|Off-site factors include inbound links, brand mentions and the quality of the sites they come from.
+* Группировка поисковых запросов помогает определить, какие страницы нужны сайту.|Grouping related queries helps you decide which pages to build.
+# Как мы делаем на практике|How we approach SEO
+В PYX Studio мы стартуем с аудита сайта, формируем портрет пользователя и карту конверсий. Это помогает выбрать правильные темы для страниц и составить план технических работ.|At PYX Studio, we begin with a site audit, build a picture of the audience and map the actions that lead to enquiries. This helps us choose topics for pages and plan technical work.
+> Начните с вопроса, который человек вводит в поиск. Найдёт ли он ответ на вашей странице?|Start with the question someone types into search. Can they find the answer on your page?
+# Этапы продвижения|Stages of an SEO project
++ Собираем данные о целях бизнеса, особенностях ниши и сценариях аудитории.|Research business goals, the market and audience journeys.
++ Собираем поисковые запросы, группируем их по темам и определяем приоритеты.|Gather queries, group them by topic and decide which to address first.
++ Исправляем технические ошибки и улучшаем стабильность сайта.|Fix technical issues and improve stability.
++ Создаём страницы, тексты, изображения и внутренние ссылки.|Create pages, copy, images and internal links.
++ Работаем над естественными ссылками и упоминаниями бренда.|Build relationships that lead to relevant links and mentions.
++ Анализируем клики, позиции и действия конкурентов, корректируем план.|Review clicks, rankings and competitors, then adjust the plan.
+# Показатели эффективности|How to measure results
+Мы оцениваем несколько показателей вместе.|We look at several measures together.
+- Органический трафик.|Organic traffic.
+- Позиции по ключевым запросам.|Rankings for priority searches.
+- Доля кликов от числа показов в поиске (CTR).|The share of impressions that turn into clicks (CTR).
+- Конверсии и стоимость привлечения заявки.|Conversions and cost per enquiry.
+- Скорость и стабильность сайта.|Site speed and stability.
+Главная цель для бизнеса — обращения потенциальных клиентов. Если посещаемость растёт, а заявок больше не становится, проверьте, по каким запросам приходят люди и что мешает им сделать следующий шаг.|For a business, the goal is to reach potential customers. If visits rise while enquiries stay flat, check which queries bring people in and what might prevent them from taking the next step.

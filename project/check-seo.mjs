@@ -1,11 +1,13 @@
+import {checkJournal} from "./check-journal.mjs";
 // Static SEO regression tests. Run after render.mjs, or with --github after github-pages.mjs.
 import {readFileSync,globSync,statSync,existsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
-import {github,primary,indexGithub,retained} from './seo.mjs';
+import {github,primary,indexGithub} from './seo.mjs';
 import {projects,services} from './content.mjs';
 
 export function checkSEO(root,base,indexable){
+ checkJournal(root,base);
  const read=name=>readFileSync(join(root,name),'utf8');
  const files=globSync('**/index.html',{cwd:root}).sort();
  const addresses=new Set(files.map(name=>base+name.slice(0,-10)));
@@ -81,7 +83,7 @@ export function checkSEO(root,base,indexable){
      assert(read(demo[0]).includes('name="robots" content="noindex,nofollow"'));
      continue;
     }
-    assert(addresses.has(link.href)||(base===primary&&retained.includes(link.href.slice(base.length))),name+' '+link.href);
+    assert(addresses.has(link.href),name+' '+link.href);
     if(addresses.has(link.href))outbound.add(link.href);
    }
   }
@@ -108,7 +110,7 @@ export function checkSEO(root,base,indexable){
  }
  if(indexable){
   const links=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  const expected=[...addresses,...(base===primary?retained.map(s=>base+s):[])];
+  const expected=[...addresses];
   assert.deepEqual(links.sort(),expected.sort(),'sitemap differs from canonical URL set');
  }else assert(!existsSync(join(root,'sitemap.xml')),'Remove outdated preview sitemap');
  console.log(base,files.length+' distinct titles, descriptions, headings and linked-data graphs. All pages reachable.');

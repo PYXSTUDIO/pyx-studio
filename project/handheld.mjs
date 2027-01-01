@@ -13,10 +13,8 @@ const process={
   style_logo:['table','iceflow','sign'],ux_ui:['range','product','phones'],
   packages:['table','posters','label']
 };
-const editorial=['table','screens','sign','fashion','search'];
 const artwork=key=>`<span class="phone-only mobile-art art-${key}" aria-hidden="true"></span>`;
 export const topicArt=slug=>artwork(formats[slug]);
-export const articleArt=i=>artwork(editorial[i]);
 export const questionArt=k=>artwork(directions[k]);
 export function routeArt(path){
  const [category,slug]=path.split('/').filter(Boolean);
