@@ -4,7 +4,6 @@
  if(!nav)return;
  const disclosure=nav.querySelector('details');
  const language=document.querySelector('.language');
- const original=language.getAttribute('href');
  const sections=Array.from(document.querySelectorAll('.story-copy section[id]'));
  const links=Array.from(nav.querySelectorAll('a[href]'));
  const sectionByHash=new Map(sections.map(el=>['#'+el.id,el]));
@@ -17,7 +16,7 @@
    if(a.getAttribute('href')===anchor)a.setAttribute('aria-current','location');
    else a.removeAttribute('aria-current');
   }
-  language.setAttribute('href',original+anchor);
+  language.hash=anchor;
  }
  function fromURL(){mark(sectionByHash.get(location.hash)||null)}
  fromURL();
