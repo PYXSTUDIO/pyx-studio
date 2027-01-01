@@ -1,3 +1,4 @@
+import {staticAliases,previewAliases} from './migration.mjs';
 import {checkJournal} from "./check-journal.mjs";
 // Static SEO regression tests. Run after render.mjs, or with --github after github-pages.mjs.
 import {readFileSync,globSync,statSync,existsSync} from 'node:fs';
@@ -7,9 +8,10 @@ import {github,primary,indexGithub} from './seo.mjs';
 import {projects,services} from './content.mjs';
 
 export function checkSEO(root,base,indexable){
- checkJournal(root,base);
+ const aliases=base===github?previewAliases:staticAliases;
+ checkJournal(root,base,aliases);
  const read=name=>readFileSync(join(root,name),'utf8');
- const files=globSync('**/index.html',{cwd:root}).sort();
+ const files=globSync('**/index.html',{cwd:root}).filter(f=>!aliases.has(f)).sort();
  const addresses=new Set(files.map(name=>base+name.slice(0,-10)));
  const next=new Map(),titles=new Set(),descriptions=new Set(),headings=new Set();
  const value=(html,regex,context)=>{

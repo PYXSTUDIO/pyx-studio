@@ -56,11 +56,33 @@ const time=p=>`<time datetime="${p.date}">${p.dateText}</time>`;
 const topic=p=>`<div class="story-meta"><span>${p.theme}</span>${time(p)}</div>`;
 const arrow='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>';
 
+// The archive, home selection and related links use the same image, date and title.
+export function storyCard(p,mode='archive'){
+ const catalog=mode==='archive',tag=catalog?'h2':'h3';
+ const titleId='read-'+p.key;
+ const description=catalog?`<p>${p.desc}</p><span class="story-open">${t('Читать статью','Read article')} ${arrow}</span>`:'';
+ return `<a class="story-card" href="/${p.slug}/" aria-labelledby="${titleId}">
+  ${pic(p.cover,'',catalog&&p.i===0)}
+  <div>${topic(p)}<${tag} id="${titleId}">${p.short}</${tag}>${description}</div>
+ </a>`;
+}
 export function journalGrid(){
- return `<div class="story-grid">${posts.map(p=>`<a class="story-card" href="/${p.slug}/">
-  ${pic(p.cover,'',p.i===0)}
-  <div>${topic(p)}<h2>${p.short}</h2><p>${p.desc}</p><span class="story-open">${t('Читать статью','Read article')} ${arrow}</span></div>
- </a>`).join('')}</div>`;
+ return `<div class="story-grid">${posts.map(p=>storyCard(p)).join('')}</div>`;
+}
+const companions={
+ brief:['redesign','interface'],
+ redesign:['brief','seo'],
+ brand:['interface','redesign'],
+ interface:['brand','brief'],
+ seo:['redesign','brief']
+};
+const byKey=new Map(posts.map(p=>[p.key,p]));
+function recommendations(p){
+ const cards=companions[p.key].map(key=>storyCard(byKey.get(key),'related'));
+ return `<section class="story-more" aria-labelledby="related-title">
+  <h2 id="related-title">${t('Читайте также','Related articles')}</h2>
+  <div class="story-pair">${cards.join('')}</div>
+ </section>`;
 }
 function block({kind,rows},p){
  if(kind==='*')return `<figure>${pic(p.detail,p.detailAlt)}<figcaption>${rows[0]}</figcaption></figure>`;
@@ -72,7 +94,6 @@ function block({kind,rows},p){
  return `<p>${rows[0]}</p>`;
 }
 export function story(p){
- const next=posts[(p.i+1)%posts.length];
  const contents=t('В этой статье','In this article');
  const index=p.sections.map(({heading,id},i)=>`<a href="#${id}"><span aria-hidden="true">${num(i)}</span>${heading}</a>`).join('');
  const sources=p.sources.length?`<section class="story-sources"><h2>${t('Источники','Sources')}</h2>${p.sources.map(([label,url])=>`<a class="under" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`).join('')}</section>`:'';
@@ -94,5 +115,5 @@ export function story(p){
   </div>
  </div>
  </article>
- <a class="story-next" href="/${next.slug}/">${pic(next.cover)}<div><span>${t('Следующая статья','Next article')}</span><h2>${next.short}</h2></div>${arrow}</a>`;
+ ${recommendations(p)}`;
 }

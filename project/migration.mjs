@@ -16,6 +16,11 @@ for(const [,,slug] of articles){
  for(const prefix of ['','articles/'])staticAliases.set(prefix+slug+'.html',slug);
 }
 
+// The preview server does not read the live host's 301 table. A directory index
+// also handles legacy /articles/slug/ requests without the .html suffix.
+export const articleFolders=new Map(articles.map(([,,slug])=>['articles/'+slug+'/index.html',slug]));
+export const previewAliases=new Map([...staticAliases,...articleFolders]);
+
 export function redirectList(root){
  const rules=new Map();
  function add(from,to){
@@ -28,8 +33,9 @@ export function redirectList(root){
   if(target!=='/')add(target.slice(0,-1),target);
  }
  for(const [file,target] of staticAliases)add('/'+file,'/'+target+'/');
- for(const [,,slug] of articles){
-  for(const end of ['','/','/index.html'])add('/articles/'+slug+end,'/'+slug+'/');
+ for(const [index,slug] of articleFolders){
+  const folder='/'+index.slice(0,-11);
+  for(const end of ['','/','/index.html'])add(folder+end,'/'+slug+'/');
  }
  return ['from,to,status',...[...rules].sort(([a],[b])=>a<b?-1:1).map(([from,to])=>[from,to,301].join(',')),''].join('\n');
 }

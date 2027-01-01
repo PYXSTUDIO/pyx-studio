@@ -1,6 +1,6 @@
 import {conceptProof} from './concepts.mjs';
-import {posts} from './journal.mjs';
-import {projects,articles,services} from './content.mjs';
+import {posts,storyCard} from './journal.mjs';
+import {projects,services} from './content.mjs';
 import {choice} from './details.mjs';
 
 const highlights=['arh','mario-mikke','nastoyashchiy-pozitiv','xport'];
@@ -61,10 +61,7 @@ export function featured(media,motion,home=false){
 }
 export function reading(){
  return `<section class="section selected-reading"><div class="section-top"><h2>Статьи</h2><a class="pill" href="/articles/">Все статьи</a></div>
- <div class="reading" data-rail="articles">${[0,2,4].map(i=>{
-  const [theme,title,slug,desc]=articles[i];
-  return `<a href="/${slug}/"><img class="phone-only mobile-art" src="/pyx-assets/${posts[i].cover}" alt="" loading="lazy"><span class="topic">${theme}</span><div><h3>${title}</h3><p>${desc}</p></div><span class="under">Читать</span></a>`;
- }).join('')}</div></section>`
+ <div class="story-picks" data-rail="articles">${[0,2,4].map(i=>storyCard(posts[i],'home')).join('')}</div></section>`
 }
 export const reviewBlock=`<section class="section split" hidden id="reviews"><h2>Отзывы</h2><div data-reviews></div></section>`;
 export const proof={

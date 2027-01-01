@@ -2,13 +2,17 @@
 import { readFileSync, writeFileSync, mkdirSync, globSync, copyFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import assert from 'node:assert/strict';
-import {staticAliases} from './migration.mjs';
+import {previewAliases,articleFolders} from './migration.mjs';
 import {checkSEO} from './check-seo.mjs';
 import {github as origin,indexGithub,localHead,crawlFiles,legacy,errorPage} from './seo.mjs';
 
 const dest = resolve('..', 'pages-build');
 mkdirSync(dest, {recursive:true});
 const files = globSync('**/*', {cwd:'dist'}).filter(f => !['_headers','robots.txt','sitemap.xml'].includes(f) && statSync(join('dist',f)).isFile());
+for(const file of articleFolders.keys()){
+  assert(!files.includes(file),'Article alias would replace an existing page: '+file);
+  files.push(file);
+}
 const targets = new Set(files);
 let checked = 0;
 for (const name of files) {
@@ -35,7 +39,7 @@ for (const name of files) {
     checked++;
     return result;
   };
-  const old=staticAliases.get(name);
+  const old=previewAliases.get(name);
   const route=old?old.replace(/^en\//,''):name.replace(/^en\//,'').replace(/\/?index\.html$/,'');
   const raw=readFileSync(join('dist',old?old+'/index.html':name),'utf8');
   const translated=localHead(raw,route,name.startsWith('en/')?'en':'ru',origin,indexGithub);
