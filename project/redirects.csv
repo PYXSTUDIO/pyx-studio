@@ -50,6 +50,9 @@ from,to,status
 /en/packages/product/index.html,/en/packages/product/,301
 /en/packages/range,/en/packages/range/,301
 /en/packages/range/index.html,/en/packages/range/,301
+/en/privacy,/en/privacy/,301
+/en/privacy.html,/en/privacy/,301
+/en/privacy/index.html,/en/privacy/,301
 /en/projects,/en/projects/,301
 /en/projects/arh,/en/projects/arh/,301
 /en/projects/arh/index.html,/en/projects/arh/,301
@@ -178,7 +181,9 @@ from,to,status
 /pages/services/style_logo.html,/style_logo/,301
 /pages/services/ux_ui.html,/ux_ui/,301
 /pages/services/websites.html,/websites/,301
-/privacy.html,/privacy,301
+/privacy,/privacy/,301
+/privacy.html,/privacy/,301
+/privacy/index.html,/privacy/,301
 /projects,/projects/,301
 /projects/arh,/projects/arh/,301
 /projects/arh/index.html,/projects/arh/,301

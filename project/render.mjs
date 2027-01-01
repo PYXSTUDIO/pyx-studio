@@ -1,3 +1,4 @@
+import {cookieNotice,privacyPage,policyTitle,summary as privacySummary} from './privacy.mjs';
 import {redirectList} from './migration.mjs';
 import {prepareSearch,primary,crawlFiles,legacy,errorPage} from './seo.mjs';
 import policy from './policy.cjs';
@@ -155,7 +156,7 @@ function header(active,service='',path=''){
 function footer(cta,service){
  return `<footer class="wrap"${service?' id="contacts"':''}>${cta?`<div class="closing"><h2>${cta===true?'Создаёте новый проект <br>и хотите связаться с нами?':cta}</h2><a href="${contactLink(service)}" class="closing-link">Связаться</a></div>`:''}
  <a class="phone-only signoff" href="/" aria-label="PYX Studio, главная">${logo}</a>
- <div class="end">${direct()}<div class="legal"><nav aria-label="Меню в подвале">${Object.keys(pages).map(k=>entry(k)).join('')}</nav><p>© 2026 PYX Studio <span>Все права защищены</span> <a href="/about/#requisites">Реквизиты компании</a> <a href="${home}/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a></p></div></div>
+ <div class="end">${direct()}<div class="legal"><nav aria-label="Меню в подвале">${Object.keys(pages).map(k=>entry(k)).join('')}</nav><p>© 2027 PYX Studio <span>Все права защищены</span> <a href="/about/#requisites">Реквизиты компании</a> <a href="/privacy/">Политика конфиденциальности</a></p></div></div>
  </footer>`;
 }
 function render(path,title,description,content,{active=path,cta=true,service='',cover='iceflow-small'}={}){
@@ -193,6 +194,8 @@ ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
 ${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=30"><script defer src="/pyx-assets/studies.js?v=30"></script>':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=27">
+<link rel="stylesheet" href="/pyx-assets/privacy.css?v=35">
+<script defer src="/pyx-assets/privacy.js?v=35"></script>
 ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"></script>':''}
 ${service==='automation'&&!study?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
@@ -208,6 +211,7 @@ ${path.startsWith('projects/')&&concepts[path.slice(9)]&&!concepts[path.slice(9)
 ${header(active,service,path)}
 <main class="wrap" id="main"><span id="main-content" class="visually-hidden"></span>${content}</main>
 ${footer(cta,service)}
+${cookieNotice()}
 <dialog id="lightbox" class="lightbox" aria-label="Просмотр макета"><form method="dialog"><button class="x-close" aria-label="Закрыть"></button></form><img alt=""></dialog>
 </body></html>`;
  mkdirSync(dir+'/'+path,{recursive:true});
@@ -377,7 +381,7 @@ function briefFields(){return `<noscript><style>${briefFallback}</style><p>Чт�
    <div id="server-contact"><label class="field" id="direct-email" hidden><span>Электронная почта</span><input type="email" name="email" autocomplete="email" maxlength="160" placeholder="Если хотите получить ответ на почту"></label>
    <label class="trap" aria-hidden="true">Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
    <label class="permission"><input type="checkbox" name="consent" value="brief-v1" required><span>Даю PYX Studio согласие на обработку моего имени, контактных данных и сведений из брифа, чтобы обсудить проект и получить предложение.</span></label>
-   <p class="form-detail brief-policy"><a class="under" href="${home}/privacy" target="_blank" rel="noopener">Политика конфиденциальности</a><span> · </span><a class="under" href="mailto:${email}?subject=Отзыв%20согласия">Отозвать согласие</a></p>
+   <p class="form-detail brief-policy"><a class="under" href="/privacy/" target="_blank" rel="noopener">Политика конфиденциальности</a><span> · </span><a class="under" href="mailto:${email}?subject=Отзыв%20согласия">Отозвать согласие</a></p>
    <button type="button" class="pill accent" id="deliver" hidden disabled>Отправить заявку</button><p class="form-detail" id="server-status" role="status"></p></div>
    <button type="submit" class="pill accent" id="prepare">Выбрать способ отправки</button>
   </form>`}
@@ -390,6 +394,7 @@ function draftDialog(){return `<dialog id="draft" aria-labelledby="draft-title">
    <p id="copy-status" role="status"></p>
  </div></dialog>`}
 
+render('privacy',policyTitle,privacySummary,privacyPage(),{cta:false});
 localize();
 prepareSearch(dir);
 crawlFiles(dir,primary);

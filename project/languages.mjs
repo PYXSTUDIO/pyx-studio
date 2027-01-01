@@ -1,3 +1,4 @@
+import {privacyCopy} from './privacy.mjs';
 import {automationCopy} from './automation.mjs';
 import {dictionary} from './concepts.mjs';
 import {readFileSync,writeFileSync,mkdirSync,globSync} from 'node:fs';
@@ -17,7 +18,7 @@ export function inventory(){
  return Array.from(strings);
 }
 export function localize(){
- const map={...JSON.parse(readFileSync('en.json','utf8')),...translations,...dictionary,...automationCopy};
+ const map={...JSON.parse(readFileSync('en.json','utf8')),...translations,...dictionary,...automationCopy,...privacyCopy};
  const missing=new Set();
  for(const name of pages()){
    const slug=name.slice(0,-10);

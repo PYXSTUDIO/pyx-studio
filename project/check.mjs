@@ -1,3 +1,4 @@
+import "./check-privacy.mjs";
 import {redirectList} from './migration.mjs';
 // Run from the project directory with Node.js 24 after render.mjs.
 import {globSync, readFileSync, statSync} from 'node:fs';
@@ -105,6 +106,16 @@ for(const name of globSync('**/*.html',{cwd:root})){
    assert.equal(a.includes('data-collection="'+service+'"'),projects[id].tags.includes(service),name+' collection for '+id);
   }
  }
+ const policyPath=(name.startsWith('en/')?'/en/':'/')+'privacy/';
+ assert.equal((html.match(/id="cookie-notice"/g)||[]).length,1,name+' one cookie notice');
+ assert(html.includes('href="'+policyPath+'#cookies"'),name+' cookie details');
+ assert(html.includes('href="'+policyPath+'"'),name+' internal policy');
+ if(name.endsWith('privacy/index.html')){
+  assert(!html.includes('id="brief"')&&html.includes('aria-controls="policy-index"'),name+' policy navigation');
+  assert(html.includes('id="notice-reset"')&&html.includes('id="cookies"'),name+' privacy settings');
+  assert(html.includes(name.startsWith('en/')?'Radim Irekovich Rakhmatullin':'Рахматуллин Радим Ирекович'),name+' controller');
+  assert(html.includes('mailto:'+email+'?subject='+(name.startsWith('en/')?'Withdraw%20consent':'Отзыв%20согласия')),name+' revocation');
+ }
  const home=name==='index.html'||name==='en/index.html';
  const about=name==='about/index.html'||name==='en/about/index.html';
  const project=name.match(/^(?:en\/)?projects\/([^/]+)\/index\.html$/)?.[1];
@@ -138,7 +149,7 @@ for(const name of globSync('**/*.html',{cwd:root})){
  if(home||name.endsWith('contacts/index.html')){
   const consent=html.match(/<label class="permission">([\s\S]*?)<\/label>/)?.[1];
   assert(consent && consent.includes('name="consent" value="brief-v1" required')&&!/checked|<a /.test(consent),name+' separate consent');
-  assert(html.includes('class="form-detail brief-policy"><a class="under" href="https://pyxstudio.ru/privacy"'),name+' policy');
+  assert(html.includes('class="form-detail brief-policy"><a class="under" href="'+policyPath+'"'),name+' policy');
   assert(html.includes('mailto:'+email+'?subject='+(name.startsWith('en/')?'Withdraw%20consent':'Отзыв%20согласия')),name+' withdrawal');
   assert.deepEqual(attrs(html,'data-reference'),Object.keys(projects),name+' case presets');
   const services=attrs(html,'data-option');
@@ -233,5 +244,5 @@ for(const row of routes.trim().split('\n').slice(1)){
 }
 assert.equal(redirects.get('/services/websites.html'),'/websites/');
 assert.equal(redirects.get('/articles/articles.html'),'/articles/');
-assert.equal(redirects.get('/privacy.html'),'/privacy');
+for(const base of ['/privacy','/en/privacy'])for(const suffix of ['','.html','/index.html'])assert.equal(redirects.get(base+suffix),base+'/');
 console.log(redirects.size+' aliases with a single hop to a canonical destination.');

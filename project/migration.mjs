@@ -19,6 +19,8 @@ export function redirectList(root){
   for(const prefix of ['/','/services/','/pages/services/'])add(prefix+key+'.html','/'+key+'/');
  }
  add('/articles/articles.html','/articles/');
+ add('/privacy.html','/privacy/');
+ add('/en/privacy.html','/en/privacy/');
  for(const slug of retained)add('/'+slug+'.html','/'+slug);
  return ['from,to,status',...[...rules].sort(([a],[b])=>a<b?-1:1).map(([from,to])=>[from,to,301].join(',')),''].join('\n');
 }

@@ -8,7 +8,7 @@ export const primary='https://pyxstudio.ru/';
 export const github='https://pyxstudio.github.io/pyx-studio/';
 // A public preview may be visited and shared without competing with the production domain.
 export const indexGithub=false;
-export const retained=[...articles.map(([, ,slug])=>slug),'privacy'];
+export const retained=articles.map(([, ,slug])=>slug);
 const escape=str=>str.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const json=data=>JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
 const read=f=>readFileSync(f,'utf8');
@@ -18,7 +18,7 @@ const paths=route=>route?route+'/':'';
 const asset='pyx-assets/';
 const social='pyx-social.png';
 const images={
- '/':social,projects:social,contacts:social,faq:social,services:social,articles:social,
+ '/':social,projects:social,contacts:social,privacy:social,faq:social,services:social,articles:social,
  'websites/corporate':'arh-studio.webp','websites/developer':'mir-hero.webp','websites/landing':'spur.webp',
  'packages/label':'iskra.webp','packages/range':'pik.webp','style_logo/identity':'katok.webp',
  'automation/chatbots':'rama.webp','automation/assistants':'loft.webp','ux_ui/prototype':'depo.webp',
@@ -106,7 +106,7 @@ export function prepareSearch(root){
 }
 export function crawlFiles(root,base){
  const urls=globSync('**/index.html',{cwd:root}).sort().map(f=>base+f.slice(0,-10));
- // Existing editorial and privacy pages are served by the .ru host outside the static build.
+ // Existing editorial pages are served by the .ru host outside the static build.
  if(base===primary)urls.push(...retained.map(slug=>base+slug));
  const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...urls.sort().map(s=>'  <url><loc>'+escape(s)+'</loc></url>'),'</urlset>',''].join('\n');
