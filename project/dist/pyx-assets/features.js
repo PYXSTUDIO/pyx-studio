@@ -24,7 +24,7 @@ if(team&&get('member')){
  const info=q('[data-person-text]');
  insert(info,'h3',get('member'));if(get('bio'))insert(info,'p',get('bio'));
  if(get('team'))insert(info,'p',get('team'));
- if(studio.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(studio.photo)){
+ if(studio.photo&&(/^\/pyx-assets\/uploads\/[a-f0-9]{64}\.webp$/.test(studio.photo)||/^data:image\/(jpeg|png|webp);base64,/.test(studio.photo))){
   let pic=q('img',team);pic.src=studio.photo;pic.alt=get('member');pic.hidden=false;
  }
  team.hidden=false;

@@ -66,8 +66,8 @@ export function storyCard(p,mode='archive'){
   <div>${topic(p)}<${tag} id="${titleId}">${p.short}</${tag}>${description}</div>
  </a>`;
 }
-export function journalGrid(){
- return `<div class="story-grid">${posts.map(p=>storyCard(p)).join('')}</div>`;
+export function journalGrid(items=posts){
+ return `<div class="story-grid">${items.map(p=>storyCard(p)).join('')}</div>`;
 }
 const companions={
  brief:['redesign','interface'],
@@ -77,8 +77,9 @@ const companions={
  seo:['redesign','brief']
 };
 const byKey=new Map(posts.map(p=>[p.key,p]));
-function recommendations(p){
- const cards=companions[p.key].map(key=>storyCard(byKey.get(key),'related'));
+function recommendations(p,related){
+ const cards=(related??companions[p.key].map(key=>byKey.get(key))).map(item=>storyCard(item,'related'));
+ if(!cards.length)return '';
  return `<section class="story-more" aria-labelledby="related-title">
   <h2 id="related-title">${t('Читайте также','Related articles')}</h2>
   <div class="story-pair">${cards.join('')}</div>
@@ -86,14 +87,14 @@ function recommendations(p){
 }
 function block({kind,rows},p){
  if(kind==='*')return `<figure>${pic(p.detail,p.detailAlt)}<figcaption>${rows[0]}</figcaption></figure>`;
- if(kind==='>')return `<blockquote><p>${rows[0]}</p><cite>${p.key==='interface'?t('Стив Джобс','Steve Jobs'):'PYX Studio'}</cite></blockquote>`;
+ if(kind==='>')return `<blockquote><p>${rows[0]}</p><cite>${p.cite||(p.key==='interface'?t('Стив Джобс','Steve Jobs'):'PYX Studio')}</cite></blockquote>`;
  if(kind==='+'||kind==='-'){
   const tag=kind==='+'?'ol':'ul';
   return `<${tag}>${rows.map(s=>`<li>${s}</li>`).join('')}</${tag}>`;
  }
  return `<p>${rows[0]}</p>`;
 }
-export function story(p){
+export function story(p,related){
  const contents=t('В этой статье','In this article');
  const index=p.sections.map(({heading,id},i)=>`<a href="#${id}"><span aria-hidden="true">${num(i)}</span>${heading}</a>`).join('');
  const sources=p.sources.length?`<section class="story-sources"><h2>${t('Источники','Sources')}</h2>${p.sources.map(([label,url])=>`<a class="under" href="${url}" target="_blank" rel="noopener noreferrer">${label} <span aria-hidden="true">↗</span></a>`).join('')}</section>`:'';
@@ -111,9 +112,9 @@ export function story(p){
   <div class="story-copy">
   ${p.sections.map(({heading,id,blocks},i)=>`<section id="${id}" tabindex="-1"><h2><span aria-hidden="true">${num(i)}</span>${heading}</h2>${blocks.map(b=>block(b,p)).join('')}</section>`).join('\n')}
   ${sources}
-  <a class="pill story-service" href="/${p.service}/">${({'websites':t('Разработка сайтов','Web development'),'style_logo/brandbook':t('Создание брендбука','Brand guidelines'),'ux_ui':t('Дизайн интерфейсов','Interface design')})[p.service]} ${arrow}</a>
+  <a class="pill story-service" href="/${p.service}/">${({'websites':t('Разработка сайтов','Web development'),'style_logo/brandbook':t('Создание брендбука','Brand guidelines'),'ux_ui':t('Дизайн интерфейсов','Interface design'),'packages':t('Дизайн упаковки','Packaging design'),'automation':t('Автоматизация','Automation'),'style_logo':t('Фирменный стиль','Visual identity')})[p.service]} ${arrow}</a>
   </div>
  </div>
  </article>
- ${recommendations(p)}`;
+ ${recommendations(p,related)}`;
 }

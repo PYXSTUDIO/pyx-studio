@@ -25,10 +25,10 @@ const images={
  'automation/chatbots':'rama.webp','automation/assistants':'loft.webp','ux_ui/prototype':'depo.webp',
  'projects/nastoyashchiy-pozitiv':'positive-bag.webp','projects/miracon':'mir-hero.webp'
 };
-function details(route,en){
+function details(route,en,lookup=bySlug){
  const key=route||'/';
  const id=route.startsWith('projects/')?route.slice(9):'';
- const post=bySlug[key];
+ const post=lookup[key];
  const entry=post?post.titles.map((title,i)=>[title,post.descriptions[i]]):id?cases[id]:sections[key];
  if(!entry)throw Error('Missing search copy for '+key);
  const [label,description]=entry[en?1:0];
@@ -37,7 +37,7 @@ function details(route,en){
  const name=id?projectName+' · '+label:label;
  return {name,title:name+' — PYX Studio',label,description,projectName,id};
 }
-function linkedData(route,lang,url,base,image,d){
+function linkedData(route,lang,url,base,image,d,posts,bySlug){
  const en=lang==='en',path=base+(en?'en/':''),org=base+'#organization',site=base+'#website';
  const category=route.split('/')[0],isService=Object.hasOwn(services,category);
  const kind=({contacts:'ContactPage',about:'AboutPage',articles:'CollectionPage',projects:'CollectionPage',services:'CollectionPage'})[route]||'WebPage';
@@ -55,7 +55,7 @@ function linkedData(route,lang,url,base,image,d){
   trail.push(route);
   page.breadcrumb=item(url+'#breadcrumbs');
   graph.push({'@type':'BreadcrumbList','@id':page.breadcrumb['@id'],itemListElement:trail.map((key,i)=>({
-    '@type':'ListItem',position:i+1,name:key?details(key,en).name:(en?'Home':'Главная'),item:path+paths(key)
+    '@type':'ListItem',position:i+1,name:key?details(key,en,bySlug).name:(en?'Home':'Главная'),item:path+paths(key)
   }))});
  }
  if(isService)page.mainEntity={'@type':'Service','@id':url+'#service',name:d.name,serviceType:details(category,en).label,description:d.description,url,provider:item(org),
@@ -67,16 +67,18 @@ function linkedData(route,lang,url,base,image,d){
  if(route==='projects'||route==='services'||route==='articles'){
   const keys=route==='articles'?posts.map(p=>p.slug):route==='projects'?Object.keys(projects).map(k=>'projects/'+k):Object.keys(services);
   page.mainEntity={'@type':'ItemList',numberOfItems:keys.length,itemListElement:keys.map((key,i)=>({
-   '@type':'ListItem',position:i+1,name:details(key,en).name,url:path+paths(key)
+   '@type':'ListItem',position:i+1,name:details(key,en,bySlug).name,url:path+paths(key)
   }))};
  }
  return json({'@context':'https://schema.org','@graph':graph});
 }
 // Build each language's head from its actual route. No JavaScript is needed to read the metadata.
-export function metadata(route,lang,cover,base,indexable=true){
+const compiledJournal={posts,bySlug};
+export function metadata(route,lang,cover,base,indexable=true,catalog=compiledJournal){
+ const {posts,bySlug}=catalog;
  const en=lang==='en',ru=base+paths(route),english=base+'en/'+paths(route),url=en?english:ru;
- const d=details(route,en),file=images[route||'/']||cover,image=base+asset+file;
- if(!existsSync(join('dist',asset,file)))throw Error('Missing social image '+file);
+ const d=details(route,en,bySlug),file=bySlug[route]?.cover||images[route||'/']||cover,image=base+asset+file;
+ if(catalog===compiledJournal&&!existsSync(join('dist',asset,file)))throw Error('Missing social image '+file);
  const alt=file===social?'PYX Studio':d.name;
  const tags=[
   '<title>'+escape(d.title)+'</title>',
@@ -95,7 +97,8 @@ export function metadata(route,lang,cover,base,indexable=true){
  for(const [k,v] of Object.entries(props))tags.push('<meta property="'+k+'" content="'+escape(v)+'">');
  for(const [k,v] of Object.entries({card:'summary_large_image',title:d.title,description:d.description,image,'image:alt':alt}))
   tags.push('<meta name="twitter:'+k+'" content="'+escape(v)+'">');
- tags.push('<script type="application/ld+json">'+linkedData(route,lang,url,base,image,d)+'</script>');
+ tags.push('<script type="application/ld+json">'+linkedData(route,lang,url,base,image,d,posts,bySlug)+'</script>');
+ if(bySlug[route]?.hasEnglish===false)return tags.filter(line=>!line.includes('hreflang="en"')&&!line.includes('property="og:locale:alternate"')).join('\n');
  return tags.join('\n');
 }
 export function localHead(html,route,lang,base,indexable){

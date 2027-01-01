@@ -1,0 +1,10 @@
+.pyx-private/
+.pyx-studio/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.env
+.env.*
+node_modules/
+pages-build/
