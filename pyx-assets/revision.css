@@ -354,3 +354,7 @@ body[data-page="websites"]{overflow-x:clip}
 .mobile-cover .all-preview{gap:2px}
 .mobile-cover .all-preview .media{border-radius:1px}
 .mobile-cover .all-preview .mario-type{display:none}
+
+#brief #server-contact .permission{margin-bottom:.55rem}
+#brief #server-contact .brief-policy{margin:0 0 1.4rem;line-height:1.75}
+#brief .brief-policy a{display:inline-block}
