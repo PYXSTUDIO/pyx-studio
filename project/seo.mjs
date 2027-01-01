@@ -121,7 +121,8 @@ export function crawlFiles(root,base){
 }
 export function legacy(html,category,base){
  // Static fallback for hosts without server redirects. A 301 is preferable on the main domain.
- return html.replace('<title>','<meta http-equiv="refresh" content="0;url='+base+category+'/">\n<title>');
+ return html.replace(/<meta name="robots" content="[^"]+">/,'<meta name="robots" content="noindex,follow">')
+  .replace('<title>','<meta http-equiv="refresh" content="0;url='+base+category+'/">\n<title>');
 }
 export function errorPage(base){
  const root=new URL(base).pathname;

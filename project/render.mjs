@@ -1,6 +1,6 @@
 import {posts,journalImages,journalGrid,story} from './journal.mjs';
 import {cookieNotice,privacyPage,policyTitle,summary as privacySummary} from './privacy.mjs';
-import {redirectList} from './migration.mjs';
+import {redirectList,staticAliases} from './migration.mjs';
 import {prepareSearch,primary,crawlFiles,legacy,errorPage} from './seo.mjs';
 import policy from './policy.cjs';
 const {arrival,labFallback,briefFallback,meta,headers}=policy;
@@ -147,7 +147,7 @@ function header(active,service='',path=''){
       <div class="dropbox" id="service-menu"><a href="/services/">Все услуги</a>${Object.entries(services).map(([k,s])=>`<a href="/${k}/" ${service===k?'aria-current="page"':''}>${s.name}</a>`).join('')}</div>
      </div>
      ${entry('about',active)}
-     <div class="mobile-faq">${entry('articles',active)}</div>
+     ${entry('articles',active)}
      <div class="mobile-faq">${entry('faq',active)}</div>
    </nav>
    <div class="side"><a class="language" lang="en" hreflang="en" href="/en/${path?path+'/':''}" aria-label="English">EN</a>${go(enquiry,'Обсудить проект '+cornerMark,'connect')}
@@ -196,7 +196,7 @@ ${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=30"><script defe
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=27">
 <link rel="stylesheet" href="/pyx-assets/privacy.css?v=35">
-${active==='articles'||!path?'<link rel="stylesheet" href="/pyx-assets/journal.css?v=36">\n':''}<script defer src="/pyx-assets/privacy.js?v=35"></script>
+${active==='articles'||!path?'<link rel="stylesheet" href="/pyx-assets/journal.css?v=37">\n':''}${active==='articles'&&path!=='articles'?'<script defer src="/pyx-assets/journal.js?v=37"></script>\n':''}<script defer src="/pyx-assets/privacy.js?v=35"></script>
 ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"></script>':''}
 ${service==='automation'&&!study?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
@@ -404,10 +404,8 @@ writeFileSync('redirects.csv',redirectList(dir));
 writeFileSync(dir+'/404.html',errorPage(primary));
 copyFileSync('dist/index.html','integration/index.html');
 
-mkdirSync('dist/pages/services',{recursive:true});
-for(const key of Object.keys(services))writeFileSync('dist/pages/services/'+key+'.html',legacy(readFileSync('dist/'+key+'/index.html','utf8'),key,primary));
-
-for(const {slug} of posts){
- const page=legacy(readFileSync(dir+'/'+slug+'/index.html','utf8'),slug,primary);
- for(const prefix of ['','articles/'])writeFileSync(dir+'/'+prefix+slug+'.html',page);
+for(const [alias,route] of staticAliases){
+ const page=readFileSync(dir+'/'+route+'/index.html','utf8');
+ mkdirSync(dir+'/'+alias.split('/').slice(0,-1).join('/'),{recursive:true});
+ writeFileSync(dir+'/'+alias,legacy(page,route,primary));
 }

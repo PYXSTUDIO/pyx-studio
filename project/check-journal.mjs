@@ -1,6 +1,7 @@
 import {readFileSync,globSync} from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
+import {staticAliases} from './migration.mjs';
 import {posts} from './journal.mjs';
 import {email} from './content.mjs';
 
@@ -24,9 +25,19 @@ export function checkJournal(root,base){
   for(const [,href] of page.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)){
    assert(!/^(?:https?:)?\/\/(?:www\.)?pyxstudio\.ru(?:\/|$)/i.test(href),file+' legacy link '+href);
   }
+  const nav=page.match(/<nav class="navigation"[\s\S]*?<\/nav>/)?.[0]||'';
+  const accessible=nav.replace(/<div class="mobile-faq">[\s\S]*?<\/div>/g,'');
+  const journal=[...accessible.matchAll(/<a class="nav-link" href="([^"]+)"/g)]
+   .filter(([,href])=>resolve(file,href)===base+(file.startsWith('en/')?'en/':'')+'articles/');
+  assert.equal(journal.length,1,file+' journal in main navigation');
   loaded.add(file);
  }
  assert.equal(loaded.size,files.length-demos.length-1);
+ for(const [alias,route] of staticAliases){
+  const html=read(alias),url=base+route+'/';
+  assert(loaded.has(alias)&&html.includes('content="0;url='+url+'"'),alias+' static redirect');
+  assert(html.includes('rel="canonical" href="'+url+'"')&&html.includes('name="robots" content="noindex,follow"'),alias+' alias indexing');
+ }
  for(const prefix of ['','en/']){
   const name=prefix+'articles/index.html',listing=read(name);
   const links=[...listing.matchAll(/<a class="story-card" href="([^"]+)"/g)].map(([,href])=>resolve(name,href));

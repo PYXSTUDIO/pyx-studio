@@ -2,6 +2,7 @@ from,to,status
 /about,/about/,301
 /about/index.html,/about/,301
 /articles,/articles/,301
+/articles.html,/articles/,301
 /articles/articles.html,/articles/,301
 /articles/brendbuki-kotorye-rabotayut,/brendbuki-kotorye-rabotayut/,301
 /articles/brendbuki-kotorye-rabotayut.html,/brendbuki-kotorye-rabotayut/,301

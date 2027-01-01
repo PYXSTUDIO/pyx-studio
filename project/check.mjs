@@ -1,3 +1,4 @@
+import "./check-reader.mjs";
 import "./check-privacy.mjs";
 import {redirectList} from './migration.mjs';
 // Run from the project directory with Node.js 24 after render.mjs.

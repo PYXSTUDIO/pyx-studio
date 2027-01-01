@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, globSync, copyFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import assert from 'node:assert/strict';
-import {bySlug} from './journal.mjs';
+import {staticAliases} from './migration.mjs';
 import {checkSEO} from './check-seo.mjs';
 import {github as origin,indexGithub,localHead,crawlFiles,legacy,errorPage} from './seo.mjs';
 
@@ -35,12 +35,11 @@ for (const name of files) {
     checked++;
     return result;
   };
-  const alias=name.match(/^(?:articles\/)?([a-z0-9-]+)\.html$/);
-  const old=alias&&bySlug[alias[1]]?alias:name.match(/^pages\/services\/([a-z_]+)\.html$/);
-  const route=old?old[1]:name.replace(/^en\//,'').replace(/\/?index\.html$/,'');
-  const raw=readFileSync(join('dist',old?route+'/index.html':name),'utf8');
+  const old=staticAliases.get(name);
+  const route=old?old.replace(/^en\//,''):name.replace(/^en\//,'').replace(/\/?index\.html$/,'');
+  const raw=readFileSync(join('dist',old?old+'/index.html':name),'utf8');
   const translated=localHead(raw,route,name.startsWith('en/')?'en':'ru',origin,indexGithub);
-  const page = (old?legacy(translated,route,origin):translated)
+  const page = (old?legacy(translated,old,origin):translated)
     .replace(/\b(href|src|poster|data-zoom|data-wide|data-portrait)="(\/[^"]*)"/g,
       (_,attr,value)=>attr+'="'+link(value)+'"')
     .replace(/\bsrcset="([^"]+)"/g,(_,list)=>'srcset="'+list.replace(/\/pyx-assets\/[^,\s]+/g,link)+'"');
