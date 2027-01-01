@@ -196,7 +196,7 @@ ${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=30"><script defe
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=27">
 <link rel="stylesheet" href="/pyx-assets/privacy.css?v=35">
-${active==='articles'||!path?'<link rel="stylesheet" href="/pyx-assets/journal.css?v=37">\n':''}${active==='articles'&&path!=='articles'?'<script defer src="/pyx-assets/journal.js?v=37"></script>\n':''}<script defer src="/pyx-assets/privacy.js?v=35"></script>
+${active==='articles'||!path?'<link rel="stylesheet" href="/pyx-assets/journal.css?v=38">\n':''}${active==='articles'&&path!=='articles'?'<script defer src="/pyx-assets/journal.js?v=38"></script>\n':''}<script defer src="/pyx-assets/privacy.js?v=35"></script>
 ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"></script>':''}
 ${service==='automation'&&!study?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
