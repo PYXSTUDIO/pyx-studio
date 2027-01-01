@@ -17,15 +17,21 @@
 html:has(#cookie-notice:not([hidden])){scroll-padding-bottom:10rem}
 body:has(#cookie-notice:not([hidden])){padding-bottom:calc(10rem + env(safe-area-inset-bottom))}
 body:has(dialog[open],input:focus,textarea:focus,select:focus) #cookie-notice{visibility:hidden}
-.policy-page .policy-title{--size:min(6.23vw,7.36rem);letter-spacing:-.018em;line-height:1.04;overflow-wrap:anywhere}
-:lang(en).policy-title{--size:min(9.8vw,11.57rem)}
+/* Keep the long Russian word intact even under the shared phone display rule. */
+.policy-page{container-type:inline-size}
+#main .policy-title{
+ --size:min(6.23vw,7.36rem);font-size:var(--size);font-size:min(var(--size),6.8cqi);
+ letter-spacing:-.018em;line-height:1.04;overflow-wrap:normal;word-break:normal;hyphens:none;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+#main .policy-title:lang(en){--size:min(9.8vw,11.57rem);font-size:min(var(--size),10.75cqi)}
 .policy-rule{border-block:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;padding:1.1em 0;font-size:var(--caption)}
 .policy-rule time{color:var(--muted)}
 .policy-body{display:grid;grid-template-columns:37% minmax(0,1fr);align-items:start;gap:3%;margin-top:calc(var(--section)*.65)}
 .policy-body nav{position:sticky;top:calc(var(--bar) + 2rem);font-size:var(--caption);max-height:calc(100svh - var(--bar) - 4rem);overflow:auto;padding:.45rem;margin:-.45rem}
 .policy-body nav a{display:flex;gap:1.1em;padding:.57em 0;color:#d4d5d4}
 .policy-body nav a:first-child{padding-top:0}
-.policy-number{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.875em;line-height:1.6}
+.policy-number{flex:none;min-inline-size:2ch;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.875em;line-height:1.6}
 .policy-body nav a:hover,.policy-body nav a:focus-visible,.policy-body h2 .policy-number{color:var(--hot)}
 .policy-body section{padding-block:clamp(2rem,4vw,4.75rem)}
 .policy-body section:first-child{padding-top:0}

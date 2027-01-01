@@ -49,7 +49,9 @@
 .story-index{position:sticky;top:calc(var(--bar) + 2rem);font-size:var(--caption)}
 .story-index p{margin-bottom:1em;font-size:1.15em;font-weight:520}
 .story-index a{display:flex;gap:1em;overflow-wrap:anywhere;padding:.6em 0;max-width:32ch;line-height:1.38;color:#dcdfde}
-.story-index a span,.story-copy h2 span,.story-copy ol li::before{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.875em;line-height:1.65}
+/* Keep the two digits together while the adjacent heading wraps. */
+.story-index a span,.story-copy h2 span{flex:none;min-inline-size:2ch}
+.story-index a span,.story-copy h2 span,.story-copy ol li::before{white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.875em;line-height:1.65}
 .story-index a[aria-current="location"],.story-index a[aria-current="location"] span{color:var(--hot)}
 .story-index a[aria-current="location"] span{box-shadow:inset 0 -1px var(--hot);align-self:flex-start}
 .story-index details{display:none}

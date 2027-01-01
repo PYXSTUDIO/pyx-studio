@@ -195,8 +195,8 @@ ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
 ${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=30"><script defer src="/pyx-assets/studies.js?v=30"></script>':''}
 ${labStyles?'<link rel="stylesheet" href="/pyx-assets/automation.css?v=19">':''}
 <link rel="stylesheet" href="/pyx-assets/opening.css?v=27">
-<link rel="stylesheet" href="/pyx-assets/privacy.css?v=35">
-${active==='articles'||!path?'<link rel="stylesheet" href="/pyx-assets/journal.css?v=39">\n':''}${active==='articles'&&path!=='articles'?'<script defer src="/pyx-assets/journal.js?v=38"></script>\n':''}<script defer src="/pyx-assets/privacy.js?v=35"></script>
+<link rel="stylesheet" href="/pyx-assets/privacy.css?v=${path==='privacy'?40:35}">
+${active==='articles'||!path?'<link rel="stylesheet" href="/pyx-assets/journal.css?v=40">\n':''}${active==='articles'&&path!=='articles'?'<script defer src="/pyx-assets/journal.js?v=38"></script>\n':''}<script defer src="/pyx-assets/privacy.js?v=35"></script>
 ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"></script>':''}
 ${service==='automation'&&!study?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
