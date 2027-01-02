@@ -24,7 +24,7 @@ if(team&&get('member')){
  const info=q('[data-person-text]');
  insert(info,'h3',get('member'));if(get('bio'))insert(info,'p',get('bio'));
  if(get('team'))insert(info,'p',get('team'));
- if(studio.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(studio.photo)){
+ if(studio.photo&&(/^\/pyx-assets\/uploads\/[a-f0-9]{64}\.webp$/.test(studio.photo)||/^data:image\/(jpeg|png|webp);base64,/.test(studio.photo))){
   let pic=q('img',team);pic.src=studio.photo;pic.alt=get('member');pic.hidden=false;
  }
  team.hidden=false;
@@ -73,7 +73,7 @@ if(brief){
   for(const item of brief.querySelectorAll('input[name=service]'))item.addEventListener('change',()=>{if(!subject.hidden&&item.value===service&&!item.checked)change.click()});
  }
  const live=(location.hostname==='pyxstudio.ru'||location.hostname==='www.pyxstudio.ru')&&location.protocol==='https:';
- if(live){
+ if(live&&brief.dataset.delivery!=='manual'){
   const send=q('#deliver'),consent=brief.elements.consent,report=q('#server-status');
   q('#direct-email').hidden=false;send.type='submit';send.hidden=false;send.disabled=false;
   q('#prepare').classList.remove('accent');
@@ -116,7 +116,7 @@ if(brief){
       cache:'no-store',referrerPolicy:'no-referrer',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:cancel.signal
     });
-    if(!res.ok||!(await res.json()).success)throw Error('delivery');
+    if(!res.ok||(await res.json()).success!==true)throw Error('delivery');
     goal('request_sent');report.textContent=t('Заявка отправлена. Спасибо!','Thank you. Your request was sent.');
     if(edited){
      report.textContent=t('Заявка отправлена. Последние правки остались в форме и не вошли в заявку.','Request sent. Your latest changes are still in the form and were not submitted.');
