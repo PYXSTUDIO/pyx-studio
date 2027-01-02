@@ -12,7 +12,11 @@
 #brief #prepare{white-space:normal;max-width:100%}
 /* Keep the section heading aligned with the page. Only the logos reach the viewport edges. */
 body[data-page=home]{overflow-x:clip}
-#partners .logo-window{overflow:hidden;margin-inline:calc(50% - 50vw)}
+#partners .logo-window{overflow:hidden}
+@supports (width:1cqi){
+ body[data-page="home"]{container-type:inline-size}
+ #partners .logo-window{margin-inline:calc(50% - 50cqi)}
+}
 .logo-ribbon{display:flex;width:max(100%,56rem);animation:partner-flow 43s linear infinite}
 #partners .partners{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:0;flex:0 0 100%;width:100%;padding:0}
 #partners .partners img{width:77%;height:clamp(5rem,7vw,8rem);justify-self:center;object-fit:contain}

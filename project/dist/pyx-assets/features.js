@@ -73,7 +73,7 @@ if(brief){
   for(const item of brief.querySelectorAll('input[name=service]'))item.addEventListener('change',()=>{if(!subject.hidden&&item.value===service&&!item.checked)change.click()});
  }
  const live=(location.hostname==='pyxstudio.ru'||location.hostname==='www.pyxstudio.ru')&&location.protocol==='https:';
- if(live){
+ if(live&&brief.dataset.delivery!=='manual'){
   const send=q('#deliver'),consent=brief.elements.consent,report=q('#server-status');
   q('#direct-email').hidden=false;send.type='submit';send.hidden=false;send.disabled=false;
   q('#prepare').classList.remove('accent');
@@ -116,7 +116,7 @@ if(brief){
       cache:'no-store',referrerPolicy:'no-referrer',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:cancel.signal
     });
-    if(!res.ok||!(await res.json()).success)throw Error('delivery');
+    if(!res.ok||(await res.json()).success!==true)throw Error('delivery');
     goal('request_sent');report.textContent=t('Заявка отправлена. Спасибо!','Thank you. Your request was sent.');
     if(edited){
      report.textContent=t('Заявка отправлена. Последние правки остались в форме и не вошли в заявку.','Request sent. Your latest changes are still in the form and were not submitted.');

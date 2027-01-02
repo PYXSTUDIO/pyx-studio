@@ -48,6 +48,15 @@ function leave(){return !dirty||confirm('Выйти из редактора бе
 addEventListener('beforeunload',event=>{
  if(dirty){event.preventDefault();event.returnValue=''}
 });
+let lockTimer;
+function lock(){
+ clearTimeout(lockTimer);csrf='';
+ if(!dirty){doc=state=null;main.replaceChildren();nav.replaceChildren()}
+ signIn();
+}
+const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('pyx-admin'):null;
+if(channel)channel.onmessage=()=>lock();
+addEventListener('pageshow',e=>{if(e.persisted){lock();operate(boot)}});
 function signIn(){
  q('#workspace').hidden=true;q('#login').hidden=false;
  q('#error').textContent='';q('#enter').elements.password.focus();
@@ -58,10 +67,27 @@ async function request(path,data){
   headers['Content-Type']=upload?'image/webp':'application/json';
   if(csrf)headers['X-PYX-CSRF']=csrf;
  }
- const resp=await fetch('/admin/api/'+path,{method:data===undefined?'GET':'POST',headers,cache:'no-store',
-  body:upload?data:JSON.stringify(data)});
- const result=await resp.json().catch(()=>({error:'Сервер не ответил. Проверьте соединение.'}));
- if(resp.status===401&&path!=='login'){csrf='';signIn()}
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
+ let resp,result;
+ try{
+  resp=await fetch('/admin/api/'+path,{method:data===undefined?'GET':'POST',headers,cache:'no-store',
+   redirect:'error',signal:controller.signal,body:upload?data:JSON.stringify(data)});
+  result=await resp.json();
+  if(!result||typeof result!=='object'||Array.isArray(result))throw Error();
+  if(resp.ok){
+   if(['state','login'].includes(path)&&!result.csrf)throw Error();
+   if(path==='upload'&&!result.file)throw Error();
+   if(path==='delete'&&!result.deleted)throw Error();
+   if((path.startsWith('doc?')||['save','new','archive','publish','discard','restore'].includes(path))&&
+      (!result.id||!Number.isSafeInteger(result.version)||!result.data))throw Error();
+  }
+ }catch{
+  throw Error('Нет подтверждения от сервера. Проверьте соединение и состояние материала.');
+ }finally{clearTimeout(timeout)}
+ if((resp.status===401||resp.status===403)&&path!=='login')lock();
+ if(resp.ok&&path!=='logout'&&path!=='login'){
+  clearTimeout(lockTimer);lockTimer=setTimeout(lock,30*60*1000);
+ }
  if(!resp.ok)throw Error(result.error||'Ошибка сервера.');
  return result;
 }
@@ -69,6 +95,7 @@ async function operate(fn){
  if(busy)return;
  busy=true;const before=main.inert;main.inert=true;nav.inert=true;
  try{await fn()}catch(err){
+  if(q('#workspace').hidden&&q('#login').hidden)signIn();
   if(q('#login').hidden)feedback(err.message,true);
   else q('#error').textContent=err.message;
  }finally{busy=false;main.inert=before;nav.inert=false}
@@ -84,7 +111,7 @@ q('#enter').onsubmit=e=>{
 q('#logout').onclick=()=>operate(async()=>{
  if(!leave())return;
  await request('logout',{});
- csrf='';doc=state=null;dirty=false;main.replaceChildren();nav.replaceChildren();signIn();
+ dirty=false;lock();channel?.postMessage('logout');
 });
 function navBar(){
  nav.replaceChildren();
@@ -142,8 +169,10 @@ async function openDoc(id){
  doc=loaded;locale='ru';dirty=false;section=state.panels[id]?id:'articles';navBar();edit();
 }
 async function commit(action,revision){
- if(!doc.id&&action==='publish'){doc=await request('new',{data:doc.data})}
- const value=await request(doc.id?action:'new',{id:doc.id,version:doc.version,data:doc.data,revision});
+ const value=await request(doc.id?action:'new',{
+  id:doc.id,version:doc.version,data:doc.data,revision,
+  publish:action==='publish',keepEdits:action==='archive'&&dirty
+ });
  dirty=false;
  if(value.deleted){await list();feedback('Черновик удалён.');return}
  doc=value;
@@ -157,7 +186,7 @@ async function preview(){
  const href='/admin/preview?id='+encodeURIComponent(doc.id)+'&lang='+(doc.data.hasEnglish?locale:'ru');
  const tab=window.open(href,'_blank');
  if(tab)tab.opener=null;
- else{const a=link('Открыть предпросмотр ↗',href);q('.actions').prepend(a)}
+ else{q('.actions a')?.remove();const a=link('Открыть предпросмотр ↗',href);q('.actions').prepend(a)}
 }
 async function upload(file,obj,key,image){
  if(!file)return;
@@ -279,7 +308,7 @@ function edit(scroll=true){
   if(confirm('Заменить черновик опубликованной версией?'))await commit('discard');
  },'quiet'));
  if(isArticle&&doc.published)extra.append(btn('Снять с публикации',async()=>{
-  if(confirm('Убрать статью с сайта? Сохранённый текст останется в панели.'))await commit('archive');
+  if(confirm('Снять статью с публикации и сохранить текущие правки в черновике?'))await commit('archive');
  },'quiet'));
  if(isArticle&&doc.id&&!doc.lockedSlug)extra.append(btn('Удалить черновик',async()=>{
   if(confirm('Удалить этот черновик без возможности восстановления?'))await commit('delete');

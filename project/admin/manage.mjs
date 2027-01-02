@@ -11,7 +11,7 @@ try{
  const db=database(dataDir(),action==='init');
  if(action==='export'){
   if(!process.argv[3])throw Error('Укажите новую папку для выгрузки.');
-  console.log('Готовый сайт сохранён в '+exportSite(db,process.argv[3]));
+  console.log('Готовый сайт сохранён в '+exportSite(db,process.argv[3],{direct:process.env.PYX_CONTACT_PHP==='1'}));
  }else if(action==='backup'){
   const dest=join(dataDir(),'backup-'+Date.now()+'.sqlite');
   await backup(db,dest);console.log('Копия сохранена в '+dest);

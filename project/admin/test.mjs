@@ -1,12 +1,13 @@
 import {exportSite} from './export.mjs';
+import {backup} from 'node:sqlite';
 import {test} from 'node:test';
 import {once} from 'node:events';
 import assert from 'node:assert/strict';
-import {mkdtempSync,rmSync,readFileSync,existsSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,rmSync,readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {application} from './server.mjs';
-import {database,provision} from './store.mjs';
+import {database,provision,makeStore} from './store.mjs';
 import {posts} from '../journal.mjs';
 
 test('Edit, preview, publish, restore and archive using an isolated local database',async t=>{
@@ -36,7 +37,16 @@ test('Edit, preview, publish, restore and archive using an isolated local databa
    });
    req.on('error',fail);req.end(opts.body);
   });
+  if(path.startsWith('/admin/')){
+   assert.equal(response.headers['cache-control'],'no-store');
+   assert.match(response.headers['x-robots-tag'],/noindex/);
+   assert.match(response.headers['content-security-policy'],/frame-ancestors 'none'/);
+  }else if(status===200){
+   assert.match(response.headers['x-robots-tag'],/noindex/);
+   assert.match(response.headers['content-security-policy'],/frame-ancestors 'self'/);
+  }
   assert.equal(response.code,status,path+' '+response.code+' '+response.body.slice(0,90));
+  if(status===301)return response.headers.location;
   if(response.headers['set-cookie']){
    const header=response.headers['set-cookie'][0];
    assert.match(header,/HttpOnly; Path=\/; SameSite=Strict/);
@@ -60,6 +70,28 @@ test('Edit, preview, publish, restore and archive using an isolated local databa
  await api('save',{},403,{'x-pyx-csrf':''});
  await get('/admin/store.mjs',404);
  const listing=await get('/articles/');
+ const directSite=makeStore(db,{direct:true}).site;
+ for(const route of ['/','/en/','/contacts/','/en/contacts/']){
+  assert.match(await get(route),/id="brief" data-delivery="manual"/);
+  assert(!directSite.pages.get(route.slice(1)+'index.html').includes('data-delivery="manual"'));
+ }
+ const sitemap=await get('/sitemap.xml');
+ const urls=[...sitemap.matchAll(/<loc>(.*?)<\x2floc>/g)].map(m=>new URL(m[1]));
+ assert(urls.length>150);
+ for(const url of urls){
+  const html=await get(url.pathname);
+  assert(html.includes('rel="canonical" href="'+url.href+'"'),url.pathname);
+  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,url.pathname);
+  assert(!html.includes('/pyx-assets/editor.js'));
+  assert(!html.includes('mc.yandex.ru'));
+  assert(!html.includes('data-delivery="manual"')||html.includes('id="brief"'));
+ }
+ const redirects=readFileSync(join(import.meta.dirname,'../redirects.csv'),'utf8').trim().split('\n').slice(1);
+ for(const line of redirects){
+  const [from,to]=line.split(',');
+  assert.equal(await get(from+'?source=test',301),to+'?source=test',from);
+ }
+ t.diagnostic(urls.length+' canonical pages and '+redirects.length+' redirects');
  for(const p of posts)for(const prefix of ['/','/en/']){
   const page=await get(prefix+p.slug+'/');
   assert.match(page,/class="story-index"/);
@@ -86,9 +118,22 @@ test('Edit, preview, publish, restore and archive using an isolated local databa
  const data=structuredClone(restored.data);
  data.featured=true;data.hasEnglish=false;data.slug='novaya-statya';data.date='2027-01-02';
  data.ru.title='Новая статья & студия';data.ru.short='Тест <макет>';data.ru.body='# Начало\nТекст черновика\n- Пример\n# Финал\nГотово';
+ // A failed first publication must not leave an orphan draft or overwrite the next edit.
+ await api('new',{publish:true,data:{...data,slug:''}},422);
+ assert.equal((await api('state')).rows.length,state.rows.length);
+ const one=await api('new',{publish:true,data:{...data,slug:'one-step',ru:{...data.ru,body:'# Заголовок & текст\n> Цитата <текст>'}}});
+ assert.equal(one.version,1);assert(one.published&&!one.changed);
+ const single=await get('/one-step/');
+ assert.match(single,/<blockquote><p>Цитата &lt;текст&gt;<\/p>/);
+ assert.match(single,/Заголовок &amp; текст/);
+ one.data.ru.title='Последние правки перед снятием';
+ const archived=await act('archive',one,200,{keepEdits:true});
+ assert.equal(archived.data.ru.title,one.data.ru.title);
+ assert(!archived.published&&archived.changed);
+ await get('/one-step/',404);
  const fresh=await api('new',{data});
  await get('/novaya-statya/',404);
- await get('/admin/preview?id='+fresh.id+'&lang=en',422);
+ assert.match(await get('/admin/preview?id='+fresh.id+'&lang=en',422),/Перевод отключён/);
  await act('publish',fresh,422,{data:{...data,slug:'admin'}});
  await act('publish',fresh,409,{data:{...data,slug:restored.data.slug}});
  await api('upload',Buffer.from('not a picture'),422,{'content-type':'image/webp'});
@@ -123,7 +168,23 @@ test('Edit, preview, publish, restore and archive using an isolated local databa
  const pending=await doc('seo');
  pending.data.ru.title='Черновик для проверки экспорта';
  await act('save',pending);
+ const copy=join(dir,'restored');
+ mkdirSync(copy);
+ await backup(db,join(copy,'content.sqlite'));
+ const restoredDB=database(copy);
+ try{
+  const restoredSite=makeStore(restoredDB);
+  assert.equal(restoredSite.doc('seo').data.ru.title,pending.data.ru.title);
+  assert(!restoredSite.site.pages.get(pending.data.slug+'/index.html').includes(pending.data.ru.title));
+  assert(restoredSite.site.pages.get('novaya-statya/index.html').includes('Текст черновика'));
+  if(process.env.PYX_TEST_PHOTO)assert(restoredSite.file(live.data.cover).length);
+  await provision(restoredDB,false);
+  assert.equal(restoredDB.prepare('SELECT count(*) n FROM sessions').get().n,0);
+ }finally{restoredDB.close()}
  const out=exportSite(db,join(dir,'output'));
+ assert(!existsSync(join(out,'one-step'))&&!existsSync(join(out,'pyx-assets','editor.js')));
+ assert(existsSync(join(out,'_headers')));
+ assert(readFileSync(join(out,'en','contacts','index.html'),'utf8').includes('data-delivery="manual"'));
  assert(!existsSync(join(out,'admin'))&&!existsSync(join(out,'content.sqlite')));
  assert(!readFileSync(join(out,pending.data.slug,'index.html'),'utf8').includes(pending.data.ru.title));
  assert(readFileSync(join(out,'novaya-statya','index.html'),'utf8').includes('Текст черновика'));
@@ -134,6 +195,12 @@ test('Edit, preview, publish, restore and archive using an isolated local databa
  assert(!(await get('/sitemap.xml')).includes('novaya-statya'));
  const fresh2=await api('new',{data:{...data,slug:''}});await act('delete',fresh2);
  await api('logout',{});await get('/admin/api/state',401);
+ csrf=(await api('login',{password})).csrf;
+ db.exec('UPDATE sessions SET last_seen=unixepoch()-1801');
+ await get('/admin/api/state',401);
+ csrf=(await api('login',{password})).csrf;
+ db.exec('UPDATE sessions SET expires=unixepoch()-1');
+ await get('/admin/api/state',401);
  csrf=(await api('login',{password})).csrf;
  await provision(db,false);await get('/admin/api/state',401);
 })

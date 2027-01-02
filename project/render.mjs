@@ -189,7 +189,7 @@ ${meta()}
 <link rel="stylesheet" href="${base}style.css?v=27">
 <link rel="stylesheet" href="${base}projects.css?v=27">
 <link rel="stylesheet" href="${base}studio.css?v=27">
-<link rel="stylesheet" href="/pyx-assets/revision.css?v=${hasBrief?32:27}">
+<link rel="stylesheet" href="/pyx-assets/revision.css?v=${content.includes('id="partners"')?42:hasBrief?32:27}">
 <link rel="stylesheet" href="/pyx-assets/mobile.css?v=27">
 ${conceptStyles?'<link rel="stylesheet" href="/pyx-assets/concepts.css">':''}
 ${study?'<link rel="stylesheet" href="/pyx-assets/studies.css?v=30"><script defer src="/pyx-assets/studies.js?v=30"></script>':''}
@@ -201,7 +201,7 @@ ${(path===''||path==='about')?'<script defer src="/pyx-assets/opening.js?v=27"><
 ${service==='automation'&&!study?'<script defer src="/pyx-assets/automation.js?v=27"></script><noscript><style>'+labFallback+'</style></noscript>':''}
 <script defer src="/pyx-assets/studio.js"></script>
 ${path==='about'?'<script defer src="/pyx-assets/editor.js?v=27"></script>':''}
-<script defer src="/pyx-assets/features.js?v=${hasBrief?32:27}"></script>
+<script defer src="/pyx-assets/features.js?v=${hasBrief?42:27}"></script>
 ${path==='about'?'<script defer src="/pyx-assets/company.js"></script><script defer src="/pyx-assets/card.js"></script>':''}
 <script defer src="${base}main.js?v=${hasBrief?32:30}"></script>
 <script defer src="${base}mobile.js?v=27"></script>

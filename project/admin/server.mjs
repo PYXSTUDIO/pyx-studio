@@ -1,12 +1,13 @@
 import {createServer} from 'node:http';
-import {createReadStream,globSync,statSync,readFileSync} from 'node:fs';
+import {createReadStream,statSync,readFileSync} from 'node:fs';
 import {join,extname,resolve} from 'node:path';
 import {database,makeStore} from './store.mjs';
 import {root,read,check,panels,services,presets,filePattern} from './content.mjs';
 import {primary} from '../seo.mjs';
+import {types,publicFiles} from './public-files.mjs';
+import {isIP} from 'node:net';
 
-const types={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',svg:'image/svg+xml',webp:'image/webp',avif:'image/avif',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',ttf:'font/ttf',woff2:'font/woff2',mp4:'video/mp4',ico:'image/x-icon',xml:'application/xml',txt:'text/plain; charset=utf-8',webm:'video/webm',pdf:'application/pdf'};
-const files=new Set(globSync('**/*',{cwd:root}).filter(f=>!f.startsWith('.')&&Object.hasOwn(types,extname(f).slice(1))&&statSync(join(root,f)).isFile()));
+const files=publicFiles();
 const redirects=new Map(readFileSync(join(import.meta.dirname,'../redirects.csv'),'utf8').trim().split('\n').slice(1).map(l=>l.split(',').slice(0,2)));
 const ui=new Map(['index.html','app.js','style.css'].map(name=>[name,readFileSync(join(import.meta.dirname,'ui',name))]));
 async function body(req,limit){
@@ -14,8 +15,8 @@ async function body(req,limit){
  for await(const buf of req){total+=buf.length;check(total<=limit,'Слишком большой файл или текст.',413);chunks.push(buf)}
  return Buffer.concat(chunks);
 }
-export function application(db,origin){
- const api=makeStore(db);
+export function application(db,origin,{direct=false,trustProxy=false}={}){
+ const api=makeStore(db,{direct});
  const url=new URL(origin),secure=url.protocol==='https:';
  check(url.origin===origin&&(secure||url.hostname==='127.0.0.1'||url.hostname==='localhost'),'Укажите HTTPS-адрес без пути или localhost.');
  const cookie=secure?'__Host-pyxAdmin':'pyxLocal';
@@ -31,7 +32,7 @@ export function application(db,origin){
   res.setHeader('Referrer-Policy','no-referrer');
   res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
   res.setHeader('Cache-Control','no-store');
-  let isAdmin=false;
+  let isAdmin=false,preview=false;
   try{
    check(req.headers.host===url.host,'Неверный адрес.',400);
    const target=new URL(req.url,origin);
@@ -52,23 +53,27 @@ export function application(db,origin){
      check(req.headers['content-type']?.split(';')[0]===(key==='api/upload'?'image/webp':'application/json'),'Неверный формат.',415);
     }
     const input=async()=>{
-     const raw=await body(req,1100000);let item;
+     const raw=await body(req,key==='api/login'?4096:1100000);let item;
      try{item=JSON.parse(raw.toString())}catch{}
      check(item&&typeof item==='object'&&!Array.isArray(item),'Проверьте данные.',400);return item;
     };
     if(key==='api/login'&&!safe){
      const {password}=await input();
-     const {token:next,csrf}=await api.login(password,req.socket.remoteAddress);
+     const remote=req.headers['x-real-ip'];
+     const ip=trustProxy&&req.socket.remoteAddress==='127.0.0.1'&&isIP(remote)?remote:req.socket.remoteAddress;
+     const {token:next,csrf}=await api.login(password,ip);
      if(session)api.logout(token);
      res.setHeader('Set-Cookie',cookie+'='+next+attributes);
      return json({csrf});
     }
     check(session,'Войдите в панель.',401);
     if(!safe)check(req.headers['x-pyx-csrf']===session.csrf,'Обновите страницу и повторите вход.',403);
+    const recheck=()=>check(api.session(token)?.csrf===session.csrf,'Войдите в панель.',401);
     if(safe){
      if(key==='api/state')return json({csrf:session.csrf,rows:api.list(),panels,presets,services});
      if(key==='api/doc')return json(api.doc(target.searchParams.get('id')));
      if(key==='preview'){
+      preview=true;
       res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
       return send(200,'html',api.preview(target.searchParams.get('id'),target.searchParams.get('lang')==='en'?'en':'ru'));
      }
@@ -81,15 +86,19 @@ export function application(db,origin){
      if(key==='api/logout'){
       api.logout(token);res.setHeader('Set-Cookie',cookie+'='+attributes+'; Max-Age=0');return json({ok:true});
      }
-     if(key==='api/upload')return json({file:api.image(await body(req,2000000))});
+     if(key==='api/upload'){
+      const bytes=await body(req,2000000);recheck();
+      return json({file:api.image(bytes)});
+     }
      if(/^api\/(save|new|publish|archive|discard|restore|delete)$/.test(key)){
-      const params=await input();
+      const params=await input();recheck();
       check(key==='api/new'||(typeof params.id==='string'&&Number.isSafeInteger(params.version)),'Нужна версия документа.',400);
       return json(api.change(key.slice(4),params));
      }
     }
     return json({error:'Раздел не найден.'},404);
    }
+   res.setHeader('Content-Security-Policy',"frame-ancestors 'self'; object-src 'none'; base-uri 'self'");
    check(safe,'Метод недоступен.',405);
    if(origin!==primary.slice(0,-1))res.setHeader('X-Robots-Tag','noindex, nofollow');
    let name;
@@ -109,7 +118,7 @@ export function application(db,origin){
    }
    const photo=name.replace(/^pyx-assets\//,'');
    if(name.startsWith('pyx-assets/')&&site.assets.has(photo))return send(200,'webp',api.file(photo));
-   if(!files.has(name)||name==='pyx-assets/editor.js')return send(404,'html',read('404.html'));
+   if(!files.has(name))return send(404,'html',read('404.html'));
    const file=join(root,name),size=statSync(file).size;
    res.setHeader('Content-Type',types[type]);
    if(type!=='html'&&type!=='xml'&&type!=='txt')res.setHeader('Cache-Control','public, max-age=3600');
@@ -128,6 +137,10 @@ export function application(db,origin){
    if(res.headersSent)return res.destroy();
    const message=error.status?error.message:'Не удалось выполнить операцию.';
    if(!error.status)console.error(error.name,error.code||'');
+   if(preview){
+    const detail=message.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    return send(error.status||500,'html','<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Предпросмотр · PYX</title><link rel="stylesheet" href="/admin/style.css"><main><h1>Проверьте статью</h1><p>'+detail+'</p><p>Вернитесь во вкладку редактора и повторите предпросмотр.</p></main></html>');
+   }
    if(isAdmin)json({error:message},error.status||500);else send(error.status||500,'txt',message);
   }
  });
@@ -135,5 +148,5 @@ export function application(db,origin){
 }
 if(resolve(process.argv[1]||'')===import.meta.filename){
  const port=Number(process.env.PORT||3080),origin=process.env.PYX_ORIGIN||'http://127.0.0.1:'+port;
- application(database(),origin).listen(port,'127.0.0.1',()=>console.log('PYX Studio · '+origin+'/admin/'));
+ application(database(),origin,{direct:process.env.PYX_CONTACT_PHP==='1',trustProxy:process.env.PYX_TRUST_PROXY==='1'}).listen(port,'127.0.0.1',()=>console.log('PYX Studio · '+origin+'/admin/'));
 }

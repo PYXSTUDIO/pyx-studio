@@ -32,7 +32,7 @@ function publicPost(key,p,lang){
   titles:[p.ru.title,p.en.title],descriptions:[p.ru.intro,p.en.intro].map(t=>t.slice(0,170)),
   short:esc(l.short||l.title),desc:esc(l.desc||l.intro),theme:esc(l.theme),caption:esc(l.caption),
   heading:esc(l.title),intro:esc(l.intro),coverAlt:esc(l.coverAlt||l.title),detailAlt:esc(l.detailAlt),
-  cite:esc(l.cite||'PYX Studio'),sources:sources(l.sources).map(pair=>pair.map(esc)),sections:parseBody(esc(l.body))};
+  cite:esc(l.cite||'PYX Studio'),sources:sources(l.sources).map(pair=>pair.map(esc)),sections:parseBody(l.body,esc)};
 }
 function ready(markup,lang){
  if(lang==='en'){
@@ -50,7 +50,7 @@ function ready(markup,lang){
 const program=(name,data)=>'window.PYX_'+name+' = '+JSON.stringify(data).replaceAll('<','\\u003c')+';\n';
 const basePaths=new Set(originals.flatMap(p=>[p.slug,'en/'+p.slug]));
 const sitemap=source('sitemap.xml').split('\n').filter(l=>![...basePaths].some(p=>l.includes('<loc>'+primary+p+'/</loc>'))).join('\n');
-export function renderSite(live,preview=false){
+export function renderSite(live,preview=false,direct=false){
  const pages=new Map(),assets=new Set(),paths=new Set(),studio={};
  const rows=Object.entries(live).filter(([id])=>!Object.hasOwn(panels,id)).sort(([,a],[,b])=>b.date.localeCompare(a.date));
  for(const [id,p] of rows){
@@ -79,7 +79,10 @@ export function renderSite(live,preview=false){
   const homeCards=ready(picks.map(p=>storyCard(p,'home')).join(''),lang);
   const main=picks.length?inject(home,opening,'</div></section>',opening+homeCards):
     home.replace(/<section class="section selected-reading">[\s\S]*?<\/section>/,'');
-  pages.set(prefix+'index.html',main);
+  const contactMode=html=>direct?html:html.replace('<form id="brief"','<form id="brief" data-delivery="manual"');
+  pages.set(prefix+'index.html',contactMode(main));
+  const contactPage=prefix+'contacts/index.html';
+  pages.set(contactPage,contactMode(source(contactPage)));
   const grid=posts.length?journalGrid(posts):'<p>'+(lang==='ru'?'Публикации скоро появятся.':'New articles coming soon.')+'</p>';
   pages.set(prefix+'articles/index.html',pageFor('articles',lang,catalog,ready(grid,lang),preview));
   for(const p of posts){

@@ -62,12 +62,13 @@ function field(input,max){
  check(typeof s==='string'&&s.length<=max&&!/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(s),'Проверьте длину и формат полей.');
  return s.trim();
 }
-export function parseBody(body){
+export function parseBody(body,format=value=>value){
  const sections=[];
  for(const raw of body.split(/\r?\n/)){
   const line=raw.trim();
   if(!line)continue;
-  const [,kind='',value]=line.match(/^(?:([#*+>\-]) +)?(.+)$/);
+  const [,kind='',rawValue]=line.match(/^(?:([#*+>\-]) +)?(.+)$/);
+  const value=format(rawValue);
   if(kind==='#'){sections.push({heading:value,blocks:[],id:'section-'+(sections.length+1)});continue}
   check(sections.length,'Начните текст с заголовка раздела. Например «# Введение».');
   const blocks=sections.at(-1).blocks;

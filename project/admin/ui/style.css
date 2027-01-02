@@ -3,6 +3,9 @@
 :root{color-scheme:dark;--bg:#111414;--paper:#fbfbfa;--muted:#aeb3b2;--line:#393f3e;--accent:#ff6035;--pad:clamp(18px,4vw,82px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+html{scroll-padding-bottom:calc(10rem + env(safe-area-inset-bottom))}
+main,.row>div,.stack,.pair>*{min-width:0}
+.row strong,.hint,label,.meta,#status{overflow-wrap:anywhere}
 body{margin:0;background:var(--bg);color:var(--paper);font:450 16px/1.48 Montserrat,Arial,sans-serif}
 input,select,textarea,button{font:inherit;color:inherit;min-width:0}
 button,a{cursor:pointer;text-decoration:none;color:inherit;touch-action:manipulation}
@@ -33,7 +36,6 @@ nav{display:grid;gap:.2rem;position:sticky;top:1.5rem}
 nav button{justify-content:flex-start;border:0;border-radius:.35rem;color:#c0c6c5;min-height:48px;white-space:nowrap;padding:.75rem 1rem}
 nav button[aria-current]{background:#252928;color:var(--accent)}
 nav button:hover{color:var(--paper)}
-main{min-width:0}
 .title,.actions,.tools,.meta,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
 .title{justify-content:space-between;gap:1.2rem;margin-bottom:1.8rem}
 .title sup{font-size:.38em;vertical-align:top;letter-spacing:0;color:var(--accent);margin-left:.5em}
