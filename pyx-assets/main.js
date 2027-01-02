@@ -15,12 +15,46 @@ const compact=window.matchMedia('(max-width:975px)');
 const canHover=window.matchMedia('(hover:hover)');
 let hoverOnly=false;
 function isOpen(b){return b.getAttribute('aria-expanded')==='true'}
+const topbar=one('.topbar');
+let lastY=Math.max(0,window.scrollY),downFrom=lastY,barHidden=false;
+function showBar(){
+  lastY=downFrom=Math.max(0,window.scrollY);
+  if(barHidden){
+    barHidden=false;
+    topbar.classList.remove('is-away');
+  }
+}
+window.addEventListener('scroll',()=>{
+  const y=Math.max(0,window.scrollY);
+  if(y===lastY)return;
+  const up=y<lastY;
+  lastY=y;
+  if(up){
+    // Ignore elastic rebound beyond the page end, but reveal on the first real upward pixel.
+    if(barHidden&&y>0&&y>=document.documentElement.scrollHeight-document.documentElement.clientHeight)return;
+    showBar();
+    return;
+  }
+  if(barHidden||y-downFrom<6)return;
+  const focus=document.activeElement;
+  if(isOpen(burger)||isOpen(trigger)||(topbar.contains(focus)&&focus.matches(':focus-visible'))){
+    downFrom=y;
+    return;
+  }
+  barHidden=true;
+  topbar.classList.add('is-away');
+},{passive:true});
+topbar.addEventListener('focusin',showBar);
+window.addEventListener('pageshow',showBar);
+window.addEventListener('pagehide',showBar);
 function servicesOpen(open,byHover=false){
+  if(open)showBar();
   hoverOnly=open&&byHover;
   drop.classList.toggle('open',open);
   trigger.setAttribute('aria-expanded',String(open));
 }
 function menuOpen(open){
+  if(open)showBar();
   if(open&&!isOpen(burger))nav.scrollTop=0;
   nav.classList.toggle('active',open);
   burger.setAttribute('aria-expanded',String(open));
